@@ -3,8 +3,10 @@
 사용: python3 build.py [PNG 폴더]
  - PNG 폴더가 주어지면 <id>.png 를 img/<id>.webp (600px)로 변환한다.
  - assets.js (그림이 있는 단어 id 목록)와 sw.js (오프라인 캐시 목록)를 다시 만든다.
+ - video/epNN.mp4 (+ epNN.jpg 포스터)를 찾아 videos.js (영상 강의 목록)를 만든다.
+   영상은 용량이 커서 오프라인 캐시에 넣지 않고, 서비스 워커가 손대지 않는다(스트리밍·구간 이동 유지).
 """
-import hashlib, json, os, sys
+import hashlib, json, os, shutil, subprocess, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -22,9 +24,23 @@ if len(sys.argv) > 1:
 ids = sorted(p.stem for p in IMG.glob("*.webp"))
 (ROOT / "assets.js").write_text("window.IMGS=" + json.dumps(ids, separators=(",", ":")) + ";\n", encoding="utf-8")
 
-core = ["./", "index.html", "words.js", "assets.js", "manifest.webmanifest",
+VID = ROOT / "video"
+vids = []
+for p in sorted(VID.glob("ep*.mp4")):
+    n = int(p.stem[2:])
+    v = {"n": n}
+    if shutil.which("ffprobe"):
+        out = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(p)],
+                             capture_output=True, text=True).stdout.strip()
+        if out:
+            sec = round(float(out))
+            v.update(s=sec, t="%d:%02d" % (sec // 60, sec % 60))
+    vids.append(v)
+(ROOT / "videos.js").write_text("window.VIDS=" + json.dumps(vids, separators=(",", ":")) + ";\n", encoding="utf-8")
+
+core = ["./", "index.html", "words.js", "assets.js", "videos.js", "manifest.webmanifest",
         "icon-192.png", "icon-512.png", "apple-touch-icon.png"]
-files = core + ["img/%s.webp" % i for i in ids]
+files = core + ["img/%s.webp" % i for i in ids] + ["video/ep%02d.jpg" % v["n"] for v in vids]
 h = hashlib.sha1()
 for f in files[1:]:
     p = ROOT / f
@@ -40,7 +56,8 @@ async function ensure(){const c=await caches.open(CACHE);const have=new Set((awa
   for(let i=0;i<miss.length;i+=8){await Promise.all(miss.slice(i,i+8).map(p=>c.add(p).catch(()=>{})))}}
 self.addEventListener("message",e=>{if(e.data==="ensure")e.waitUntil(ensure())});
 self.addEventListener("fetch",e=>{const u=new URL(e.request.url);if(e.request.method!=="GET"||u.origin!==location.origin)return;
-  if(e.request.mode==="navigate"||/\/(index\.html|words\.js|assets\.js)$/.test(u.pathname)){
+  if(/\.mp4$/.test(u.pathname))return;
+  if(e.request.mode==="navigate"||/\/(index\.html|words\.js|assets\.js|videos\.js)$/.test(u.pathname)){
     const key=e.request.mode==="navigate"?"index.html":e.request;
     e.respondWith((async()=>{const c=await caches.open(CACHE);
       try{const ctl=new AbortController();const t=setTimeout(()=>ctl.abort(),4000);

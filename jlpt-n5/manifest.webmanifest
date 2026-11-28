@@ -1,13 +1,13 @@
 {
- "name": "N5 단어 200 — JLPT N5 그림 단어장",
+ "name": "N5 단어 500 — JLPT N5 그림 단어장",
  "short_name": "N5 단어",
- "description": "JLPT N5 핵심 단어 200개를 그림·발음·복습 주기로 외우는 단어장",
+ "description": "JLPT N5 핵심 단어 500개를 그림·발음·복습 주기로 외우는 단어장",
  "lang": "ko",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
- "background_color": "#F6F3EC",
- "theme_color": "#2B4C9B",
+ "background_color": "#1C1C24",
+ "theme_color": "#1C1C24",
  "icons": [
   {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
   {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},
