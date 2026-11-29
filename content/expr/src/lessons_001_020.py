@@ -52,10 +52,10 @@ L[2] = {
  "examples": [
   E("I almost missed my flight.","Я чуть не опоздал на рейс.","비행기 놓칠 뻔했어요."),
   E("I almost forgot your birthday.","Я чуть не забыл про твой день рождения.","네 생일 깜빡할 뻔했어."),
-  E("We're almost there.","Мы почти приехали.","거의 다 왔어요."),
+  E("Hang on, we're almost there.","Потерпи, мы почти приехали.","조금만 참아요, 거의 다 왔어요."),
   E("The report is almost done.","Отчёт почти готов.","보고서 거의 다 끝났어요."),
   E("I almost fell asleep in the meeting.","Я чуть не уснул на совещании.","회의 중에 잠들 뻔했어요."),
-  E("It's almost midnight.","Уже почти полночь.","벌써 자정이 다 됐어요."),
+  E("Wow, it's almost midnight already.","Ого, уже почти полночь.","와, 벌써 자정이 다 됐네요."),
  ],
  "more": [
   E("Almost everyone came to the seminar.","На семинар пришли почти все.","세미나에 거의 다 왔어요."),
