@@ -26,7 +26,7 @@ L[81] = {
   D("A","Our meeting with the hospital got canceled again.","Встречу с больницей опять отменили.","병원이랑 하기로 한 미팅이 또 취소됐어요."),
   D("B","Again? That's so annoying.","Опять? Вот досада.","또요? 진짜 짜증 나네요."),
   D("A","Yeah, but at least they apologized.","Да, но хоть извинились.","네, 그래도 사과는 하더라고요."),
-  D("B","Well, at least you have a free afternoon now.","Ну, зато у тебя теперь свободный вечер.","그래도 이제 오후 시간은 비었네요.",True),
+  D("B","Well, at least you have a free afternoon now.","Ну, зато у тебя теперь свободна вторая половина дня.","그래도 이제 오후 시간은 비었네요.",True),
  ],
  "notes": [
   N("Не путайте at least и at last. At last — «наконец-то» о долгожданном: At last, they signed the contract!",
