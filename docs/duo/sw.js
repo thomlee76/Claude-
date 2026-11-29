@@ -3,9 +3,9 @@
    из корня (../data.js, ../app.css, ../fonts, ../images, ../icons).
    Код и данные — сначала сеть (3 с), картинки и шрифты — сначала кэш.
    Удаляет только свои старые кэши duo100-*. */
-var CACHE = "duo100-v1";
+var CACHE = "duo100-v2";
 var CORE = ["./", "./index.html", "./app.js", "./duo.css", "./expr-data.js", "./manifest.webmanifest",
-  "../data.js", "../app.css", "../fonts.css", "../icons/alt/duo-180.png"];
+  "./fonts/bhs.css", "./fonts/BlackHanSans-subset.woff2", "../data.js", "../fonts.css", "../icons/alt/duo-180.png"];
 
 self.addEventListener("install", function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
@@ -50,7 +50,8 @@ self.addEventListener("fetch", function (e) {
   var p = url.pathname;
   if (p.indexOf(own) === 0) {
     var rel = p.slice(own.length);
-    if (/^(|index\.html|app\.js|duo\.css|expr-data\.js|manifest\.webmanifest)$/.test(rel)) return e.respondWith(networkFirst(e.request));
+    if (/^(|index\.html|app\.js|duo\.css|expr-data\.js|manifest\.webmanifest|fonts\/bhs\.css)$/.test(rel)) return e.respondWith(networkFirst(e.request));
+    if (/^fonts\/[^\/]+$/.test(rel)) return e.respondWith(cacheFirst(e.request));
     return;
   }
   if (p.indexOf(root) === 0) {

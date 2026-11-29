@@ -8,7 +8,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="동사×표현">
-<meta name="theme-color" content="#FBF8F6">
+<meta name="theme-color" content="#FFE14D">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" sizes="180x180" href="../icons/alt/duo-180.png">
 <script>/* Ярлык: ?icon=duo1…duo10 (시안, ../icons/alt/) — iOS берёт картинку при «홈 화면에 추가» */
@@ -17,13 +17,13 @@ if(m)localStorage.setItem("duo.icon",ic);
 if(/^duo([1-9]|10)$/.test(ic))document.querySelectorAll('link[rel="apple-touch-icon"]').forEach(function(l){l.href="../icons/alt/"+ic+"-180.png"});}catch(e){}</script>
 <link rel="icon" type="image/png" sizes="192x192" href="../icons/alt/duo-192.png">
 <link rel="stylesheet" href="../fonts.css">
-<link rel="stylesheet" href="../app.css">
+<link rel="stylesheet" href="fonts/bhs.css">
 <link rel="stylesheet" href="duo.css">
 </head>
 <body>
 
-<header class="bar"><div class="bar-in" id="bar"></div><nav class="steps" id="steps" hidden></nav></header>
-<main class="wrap" id="view"></main>
+<main id="view"></main>
+<nav id="tabbar" hidden></nav>
 
 <script>window.IMG_BASE = "../images/";</script>
 <script src="../data.js"></script>
