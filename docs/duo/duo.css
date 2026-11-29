@@ -1,0 +1,58 @@
+/* 동사 × 표현 100 — дополнения к ../app.css (общий стиль с Verb 100 и фразовыми глаголами).
+   Цвета курсов: ① 기본 동사 — коралл (как обложка книги), ② 빨모쌤 — синий и жёлтый (как обложка). */
+:root{ --c-verb:#E9683A; --c-verb-bg:#FDEEE6; --c-expr:#2F4FB3; --c-expr-bg:#FFF6C7; --c-expr-on:#1E2F6B }
+@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]){ --c-verb:#F2A58C; --c-verb-bg:#3A2721; --c-expr:#9DB2FF; --c-expr-bg:#332E16; --c-expr-on:#FFE27A }}
+:root[data-theme="dark"]{ --c-verb:#F2A58C; --c-verb-bg:#3A2721; --c-expr:#9DB2FF; --c-expr-bg:#332E16; --c-expr-on:#FFE27A }
+
+.eyebrow.plan{margin:4px 0 8px}
+.pair{display:grid; gap:12px}
+.today.verb{border-top:4px solid var(--c-verb)}
+.today.expr{border-top:4px solid var(--c-expr)}
+.today.did{opacity:.78}
+.today .pv{font-size:44px}
+.pv.expr{font-size:34px; line-height:1.1; letter-spacing:-.015em}
+.today .pv.expr{font-size:34px}
+.hero .pv.expr{font-size:40px}
+.pv.expr .p{color:var(--c-expr); font-weight:500}
+.ru.big{font-size:17px; color:var(--ink); font-weight:600}
+.row-top{display:flex; align-items:center; justify-content:space-between; gap:8px}
+.ctag{display:inline-block; font-size:11.5px; font-weight:700; letter-spacing:.04em; padding:3px 10px; border-radius:999px}
+.ctag.verb{background:var(--c-verb-bg); color:var(--c-verb)}
+.ctag.expr{background:var(--c-expr-bg); color:var(--c-expr)}
+.okmark{font-size:12px; font-weight:700; color:var(--good)}
+.mini-cite{font-size:12px; color:var(--muted)}
+.btn.verb{background:var(--btn); color:var(--on-btn)}
+.btn.expr{background:var(--c-expr); color:#fff}
+:root[data-theme="dark"] .btn.expr{color:#10182F}
+@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]) .btn.expr{color:#10182F} }
+.note.center{text-align:center; font-weight:600}
+
+/* цитата из книги */
+.cite{margin-top:14px; border-radius:var(--r); padding:14px 16px; border-left:4px solid}
+.cite.verb{background:var(--c-verb-bg); border-color:var(--c-verb)}
+.cite.expr{background:var(--c-expr-bg); border-color:var(--c-expr)}
+.cite-h{font-size:11px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--muted)}
+.cite-src{font-size:13px; font-weight:700; margin-top:2px}
+.cite.verb .cite-src{color:var(--c-verb)} .cite.expr .cite-src{color:var(--c-expr)}
+.cite blockquote{margin:8px 0 4px; font-size:18px; line-height:1.4}
+.cite blockquote .en{font-family:var(--f-en); font-weight:600}
+.cite blockquote .ko{font-size:15px; font-weight:600; color:var(--ink); margin-left:4px}
+.cite-tr{font-size:13.5px; color:var(--muted)}
+.cite-say{display:grid; grid-template-columns:1fr auto; gap:10px; align-items:center; cursor:pointer}
+.cite-say.playing .spk{background:var(--btn); color:var(--on-btn); border-color:transparent}
+.cite-n{margin:8px 0 0; font-size:12px; color:var(--muted); line-height:1.45}
+.fine.own{margin-top:10px}
+
+/* карта */
+.tabs{display:grid; grid-template-columns:1fr 1fr; gap:4px; padding:4px; border-radius:14px; background:var(--surface); border:1px solid var(--line); margin-bottom:8px}
+.tabs button{border:0; background:transparent; min-height:36px; border-radius:10px; font-size:13.5px; font-weight:600; color:var(--muted)}
+.tabs button.on{background:var(--btn); color:var(--on-btn)}
+.tabs button[data-tab="expr"].on{background:var(--c-expr); color:#fff}
+.chips.col{display:grid; gap:6px}
+.chips.col .chip{justify-content:flex-start; text-align:left; flex-wrap:wrap; align-items:baseline}
+.chip .pt{font-family:var(--f-en); font-weight:600; font-size:14px}
+.chip .gl{font-size:12px; color:var(--muted)}
+.chip.next{border-color:var(--accent)}
+.yt{display:flex; align-items:center; gap:10px}
+.yt .grow{flex:1; min-width:0; font-size:14px}
+.card .ctag{margin-bottom:4px}

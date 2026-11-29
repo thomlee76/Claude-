@@ -9,12 +9,12 @@ const OUT = process.argv[2];
 (async () => {
   fs.mkdirSync(OUT, { recursive: true });
   const b = await chromium.launch();
-  const p = await b.newPage({ viewport: { width: 512, height: 512 * 6 }, deviceScaleFactor: 2 });
+  const p = await b.newPage({ viewport: { width: 512, height: 512 * 7 }, deviceScaleFactor: 2 });
   await p.goto('http://localhost:8733/tools/icons/variants.html');
   await p.evaluate(() => Promise.all([
     '700 50px "Bricolage Grotesque"', '500 50px "Bricolage Grotesque"', '700 50px "Golos Text"',
     '600 50px Literata', '700 50px "Noto Sans KR"', '900 50px "Noto Sans KR"'
-  ].map(f => document.fonts.load(f, 'Verb 100+ have go out 동사구'))));
+  ].map(f => document.fonts.load(f, 'Verb 100+ have go out 동사구표현'))));
   await p.waitForTimeout(800);
   for (const el of await p.$$('.ic')) {
     const id = await el.getAttribute('id');
