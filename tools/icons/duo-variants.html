@@ -1,0 +1,130 @@
+<!doctype html><meta charset="utf-8">
+<!-- 10 вариантов ярлыка для docs/duo/ (동사 × 표현 100).
+     Рендер: node tools/make-icon-variants.js <папка> duo-variants.html && python3 tools/resize-icons.py <папка>
+     Цвета: коралл #E9683A (기본 동사), жёлтый #FFD43B и синий #2F4FB3 (обложка 빨모쌤). -->
+<link rel="stylesheet" href="../../docs/fonts.css">
+<link rel="stylesheet" href="fonts/noto-kr.css">
+<style>
+body{margin:0;background:#888}
+.ic{width:512px;height:512px;position:relative;overflow:hidden;font-family:"Bricolage Grotesque","Golos Text",sans-serif}
+.ko{font-family:"Noto Sans KR",sans-serif}
+text{font-family:"Bricolage Grotesque",sans-serif}
+</style>
+
+<!-- 1 · Две книги: коралловая (기본 동사) и жёлтая на пружине (빨모쌤) -->
+<div class="ic" id="duo1" style="background:#FBF3EA">
+  <svg width="512" height="512" viewBox="0 0 512 512">
+    <g transform="rotate(-7 160 260)">
+      <rect x="66" y="116" width="182" height="272" rx="14" fill="#000" opacity=".12" transform="translate(7 9)"/>
+      <rect x="66" y="116" width="182" height="272" rx="14" fill="#E9683A"/>
+      <rect x="66" y="116" width="26" height="272" rx="10" fill="#C24E24"/>
+      <text x="170" y="232" text-anchor="middle" class="ko" font-size="52" font-weight="900" fill="#fff">동사</text>
+      <text x="170" y="318" text-anchor="middle" font-size="64" font-weight="700" fill="#fff" letter-spacing="-2">100</text>
+    </g>
+    <g transform="rotate(6 360 260)">
+      <rect x="268" y="116" width="182" height="272" rx="14" fill="#000" opacity=".12" transform="translate(7 9)"/>
+      <rect x="268" y="116" width="182" height="272" rx="14" fill="#FFD43B"/>
+      <g fill="none" stroke="#2B2B2B" stroke-width="6" stroke-linecap="round">
+        <path d="M262 140h22M262 176h22M262 212h22M262 248h22M262 284h22M262 320h22M262 356h22"/>
+      </g>
+      <text x="368" y="232" text-anchor="middle" class="ko" font-size="52" font-weight="900" fill="#2F4FB3">표현</text>
+      <text x="368" y="318" text-anchor="middle" font-size="64" font-weight="700" fill="#E03A2F" letter-spacing="-2">100</text>
+    </g>
+  </svg>
+</div>
+
+<!-- 2 · Жёлтый блокнот на пружине -->
+<div class="ic" id="duo2" style="background:#FFD43B">
+  <svg width="512" height="512" viewBox="0 0 512 512">
+    <g fill="none" stroke="#1F1F1F" stroke-width="10" stroke-linecap="round">
+      <path d="M70 92v34M70 160v34M70 228v34M70 296v34M70 364v34M70 432v-0"/>
+    </g>
+    <g fill="#1F1F1F"><circle cx="70" cy="109" r="6"/><circle cx="70" cy="177" r="6"/><circle cx="70" cy="245" r="6"/><circle cx="70" cy="313" r="6"/><circle cx="70" cy="381" r="6"/></g>
+    <text x="118" y="196" class="ko" font-size="88" font-weight="900" fill="#E03A2F">동사</text>
+    <text x="118" y="300" class="ko" font-size="88" font-weight="900" fill="#2F4FB3">표현</text>
+    <text x="116" y="430" font-size="120" font-weight="700" fill="#2F4FB3" letter-spacing="-5">100</text>
+  </svg>
+</div>
+
+<!-- 3 · Два облачка диалога -->
+<div class="ic" id="duo3" style="background:#FFD43B">
+  <svg width="512" height="512" viewBox="0 0 512 512">
+    <path d="M62 86h296a32 32 0 0 1 32 32v92a32 32 0 0 1-32 32H150l-48 42v-42H62a32 32 0 0 1-32-32v-92a32 32 0 0 1 32-32z" fill="#E9683A"/>
+    <text x="210" y="196" text-anchor="middle" font-size="94" fill="#fff" style="font-family:Literata;font-weight:600">have</text>
+    <path d="M150 290h300a32 32 0 0 1 32 32v80a32 32 0 0 1-32 32h-36v40l-46-40H150a32 32 0 0 1-32-32v-80a32 32 0 0 1 32-32z" fill="#2F4FB3"/>
+    <text x="300" y="386" text-anchor="middle" font-size="70" fill="#fff" style="font-family:Literata;font-weight:600">just -ed</text>
+  </svg>
+</div>
+
+<!-- 4 · Вертикальное деление 동 | 표 -->
+<div class="ic" id="duo4">
+  <svg width="512" height="512" viewBox="0 0 512 512">
+    <rect width="256" height="512" fill="#E9683A"/><rect x="256" width="256" height="512" fill="#FFD43B"/>
+    <text x="128" y="290" text-anchor="middle" class="ko" font-size="190" font-weight="900" fill="#fff">동</text>
+    <text x="384" y="290" text-anchor="middle" class="ko" font-size="190" font-weight="900" fill="#2F4FB3">표</text>
+    <rect x="156" y="378" width="200" height="82" rx="41" fill="#fff"/>
+    <text x="256" y="438" text-anchor="middle" font-size="62" font-weight="700" fill="#2F2A33" letter-spacing="-2">100</text>
+  </svg>
+</div>
+
+<!-- 5 · 100 ×2 -->
+<div class="ic" id="duo5" style="background:#FFD43B">
+  <div style="position:absolute;left:0;right:0;top:118px;text-align:center;font-size:232px;font-weight:700;color:#2F4FB3;letter-spacing:-.05em;line-height:1">100</div>
+  <div style="position:absolute;right:52px;top:56px;width:150px;height:150px;border-radius:50%;background:#E9683A;display:grid;place-items:center;font:700 84px 'Bricolage Grotesque';color:#fff;letter-spacing:-.03em;transform:rotate(-10deg)">×2</div>
+  <div class="ko" style="position:absolute;left:0;right:0;bottom:56px;text-align:center;font-size:40px;font-weight:900;color:#2F2A33">동사 · 표현</div>
+</div>
+
+<!-- 6 · Пересечение двух кругов -->
+<div class="ic" id="duo6" style="background:#FBF8F6">
+  <svg width="512" height="512" viewBox="0 0 512 512">
+    <circle cx="188" cy="256" r="150" fill="#E9683A" opacity=".92"/>
+    <circle cx="324" cy="256" r="150" fill="#2F4FB3" opacity=".88" style="mix-blend-mode:multiply"/>
+    <text x="118" y="272" text-anchor="middle" class="ko" font-size="58" font-weight="900" fill="#fff">동사</text>
+    <text x="394" y="272" text-anchor="middle" class="ko" font-size="58" font-weight="900" fill="#fff">표현</text>
+    <text x="256" y="276" text-anchor="middle" font-size="52" font-weight="700" fill="#FFD43B" letter-spacing="-2">100</text>
+  </svg>
+</div>
+
+<!-- 7 · Чек-лист на день -->
+<div class="ic" id="duo7" style="background:#FFFFFF">
+  <svg width="512" height="512" viewBox="0 0 512 512">
+    <rect x="0" y="0" width="512" height="120" fill="#2F4FB3"/>
+    <text x="256" y="84" text-anchor="middle" font-size="62" font-weight="700" fill="#FFD43B" letter-spacing="-1">TODAY</text>
+    <rect x="70" y="178" width="86" height="86" rx="18" fill="#E9683A"/>
+    <path d="M90 222l20 20 30-40" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="184" y="246" class="ko" font-size="80" font-weight="900" fill="#2F2A33">동사</text>
+    <rect x="70" y="316" width="86" height="86" rx="18" fill="#FFD43B"/>
+    <path d="M90 360l20 20 30-40" fill="none" stroke="#2F4FB3" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="184" y="384" class="ko" font-size="80" font-weight="900" fill="#2F2A33">표현</text>
+  </svg>
+</div>
+
+<!-- 8 · Монограмма V·E -->
+<div class="ic" id="duo8" style="background:#FBF3EA">
+  <div style="position:absolute;left:52px;top:40px;font-size:400px;font-weight:700;color:#E9683A;letter-spacing:-.06em;line-height:1">V</div>
+  <div style="position:absolute;left:236px;top:112px;font-size:400px;font-weight:700;color:#2F4FB3;letter-spacing:-.06em;line-height:1;opacity:.92">E</div>
+  <div style="position:absolute;left:0;right:0;bottom:30px;text-align:center;font:700 44px 'Bricolage Grotesque';color:#2F2A33;letter-spacing:.2em">100·100</div>
+</div>
+
+<!-- 9 · Ночной -->
+<div class="ic" id="duo9" style="background:#17161B">
+  <div class="ko" style="position:absolute;left:60px;top:70px;font-size:116px;font-weight:900;color:#F2A58C;line-height:1">동사</div>
+  <div class="ko" style="position:absolute;left:60px;top:200px;font-size:116px;font-weight:900;color:#FFD43B;line-height:1">표현</div>
+  <div style="position:absolute;left:56px;top:330px;font-size:132px;font-weight:700;color:#EEEAF0;letter-spacing:-.05em;line-height:1">100</div>
+</div>
+
+<!-- 10 · Стопка карточек -->
+<div class="ic" id="duo10" style="background:#2F4FB3">
+  <svg width="512" height="512" viewBox="0 0 512 512">
+    <g transform="rotate(8 256 256)">
+      <rect x="96" y="96" width="320" height="220" rx="22" fill="#FFD43B"/>
+      <text x="256" y="190" text-anchor="middle" font-size="58" fill="#2F2A33" style="font-family:Literata;font-weight:600">just -ed</text>
+    </g>
+    <g transform="rotate(-6 256 300)">
+      <rect x="96" y="216" width="320" height="220" rx="22" fill="#000" opacity=".18" transform="translate(6 8)"/>
+      <rect x="96" y="216" width="320" height="220" rx="22" fill="#fff"/>
+      <rect x="96" y="216" width="320" height="16" rx="8" fill="#E9683A"/>
+      <text x="256" y="350" text-anchor="middle" font-size="86" fill="#2F2A33" style="font-family:Literata;font-weight:600">have</text>
+    </g>
+  </svg>
+</div>

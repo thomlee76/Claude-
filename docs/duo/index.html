@@ -11,6 +11,10 @@
 <meta name="theme-color" content="#FBF8F6">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" sizes="180x180" href="../icons/alt/duo-180.png">
+<script>/* Ярлык: ?icon=duo1…duo10 (시안, ../icons/alt/) — iOS берёт картинку при «홈 화면에 추가» */
+try{var m=location.search.match(/[?&]icon=(duo\d+)/),ic=m?m[1]:localStorage.getItem("duo.icon");
+if(m)localStorage.setItem("duo.icon",ic);
+if(/^duo([1-9]|10)$/.test(ic))document.querySelectorAll('link[rel="apple-touch-icon"]').forEach(function(l){l.href="../icons/alt/"+ic+"-180.png"});}catch(e){}</script>
 <link rel="icon" type="image/png" sizes="192x192" href="../icons/alt/duo-192.png">
 <link rel="stylesheet" href="../fonts.css">
 <link rel="stylesheet" href="../app.css">
