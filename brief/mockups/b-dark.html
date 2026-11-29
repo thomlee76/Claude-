@@ -1,0 +1,77 @@
+<!doctype html><meta charset="utf-8">
+<!--시안 B · 다크 링: 검은 배경, 운동 앱 같은 진행 링, 레슨은 한 문장씩 전체 화면 카드(스와이프). -->
+<link rel="stylesheet" href="../../docs/fonts.css"><link rel="stylesheet" href="fonts/kr.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:36px 40px 44px;width:960px;background:#2B2B2B;font-family:"Noto Sans KR","Golos Text",sans-serif;color:#fff}
+.hd{margin:0 0 22px}.hd b{font:900 30px "Noto Sans KR"}.hd span{display:block;opacity:.7;font-size:15px;margin-top:4px}
+.row{display:flex;gap:40px}
+.ph{width:390px;height:844px;border-radius:46px;overflow:hidden;background:#000;position:relative;box-shadow:0 0 0 10px #0d0d0d}
+.sb{height:44px;display:flex;justify-content:space-between;align-items:center;padding:0 28px;font:600 15px "Golos Text"}
+.in{padding:8px 22px}
+.hello{font:700 30px "Bricolage Grotesque";letter-spacing:-.02em;margin-top:6px}
+.sub{color:#8E8E93;font-size:14px;margin-top:2px}
+.rings{display:grid;place-items:center;margin:22px 0 10px}
+.leg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.lg{background:#1C1C1E;border-radius:18px;padding:14px}
+.lg .d{display:flex;align-items:center;gap:8px;font-size:13px;color:#8E8E93}.lg .d i{width:10px;height:10px;border-radius:50%}
+.lg b{display:block;font:700 30px "Bricolage Grotesque";margin-top:4px}.lg b small{font-size:15px;color:#8E8E93;font-weight:500}
+.nx{margin-top:12px;background:#1C1C1E;border-radius:18px;padding:16px;display:flex;align-items:center;gap:14px}
+.nx .c{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font:700 18px "Bricolage Grotesque"}
+.nx .t{flex:1}.nx .t div{font-size:12px;color:#8E8E93}.nx .t b{font:600 18px "Bricolage Grotesque"}
+.nx .a{color:#8E8E93;font-size:22px}
+/* flashcard */
+.fc-top{display:flex;justify-content:space-between;align-items:center;color:#8E8E93;font-size:14px}
+.dots{display:flex;gap:5px;margin:14px 0 0}.dots i{flex:1;height:4px;border-radius:2px;background:#2C2C2E}.dots i.on{background:#7FA3FF}
+.fc{margin-top:34px;height:470px;border-radius:30px;background:linear-gradient(160deg,#1E2A55,#101631);padding:28px 26px;position:relative}
+.fc .tag{font-size:12px;letter-spacing:.12em;color:#7FA3FF;font-weight:700}
+.fc .en{font:600 34px/1.25 Literata,serif;margin-top:70px}.fc .en mark{background:none;color:#7FA3FF}
+.fc .ko{margin-top:18px;color:#A9B4D8;font-size:17px}
+.fc .cite{position:absolute;left:26px;right:26px;bottom:24px;font-size:12px;color:#7C86A8;border-top:1px solid #2A355F;padding-top:12px}
+.ctr{display:flex;justify-content:center;gap:22px;margin-top:26px}
+.ctr div{width:66px;height:66px;border-radius:50%;background:#1C1C1E;display:grid;place-items:center;font-size:22px}
+.ctr div.m{width:80px;height:80px;background:#7FA3FF;color:#000;font-size:28px;margin-top:-7px}
+.hint{text-align:center;color:#636366;font-size:13px;margin-top:14px}
+</style>
+<div class="hd"><b>시안 B · 다크 링</b><span>운동 앱처럼 두 과정의 진도를 링으로 보여 줌. 레슨은 문장 하나씩 넘기는 플래시카드(스와이프)</span></div>
+<div class="row">
+ <div class="ph">
+  <div class="sb"><span>9:41</span><span>●●● 100%</span></div>
+  <div class="in">
+   <div class="sub">11월 29일 토요일</div>
+   <div class="hello">Good morning 👋</div>
+   <div class="rings">
+    <svg width="250" height="250" viewBox="0 0 250 250">
+     <circle cx="125" cy="125" r="105" fill="none" stroke="#3A1F17" stroke-width="22"/>
+     <circle cx="125" cy="125" r="105" fill="none" stroke="#FF7A4D" stroke-width="22" stroke-linecap="round" stroke-dasharray="660" stroke-dashoffset="145" transform="rotate(-90 125 125)"/>
+     <circle cx="125" cy="125" r="76" fill="none" stroke="#17223F" stroke-width="22"/>
+     <circle cx="125" cy="125" r="76" fill="none" stroke="#7FA3FF" stroke-width="22" stroke-linecap="round" stroke-dasharray="477" stroke-dashoffset="425" transform="rotate(-90 125 125)"/>
+     <text x="125" y="120" text-anchor="middle" fill="#fff" style="font:700 34px 'Bricolage Grotesque'">89</text>
+     <text x="125" y="146" text-anchor="middle" fill="#8E8E93" style="font:500 13px 'Noto Sans KR'">레슨 완료</text>
+    </svg>
+   </div>
+   <div class="leg">
+    <div class="lg"><div class="d"><i style="background:#FF7A4D"></i>기본 동사</div><b>78<small>/100</small></b></div>
+    <div class="lg"><div class="d"><i style="background:#7FA3FF"></i>기초표현</div><b>11<small>/100</small></b></div>
+   </div>
+   <div class="nx"><div class="c" style="background:#3A1F17;color:#FF7A4D">79</div><div class="t"><div>기본 동사 · 12분</div><b>sell — sells well</b></div><div class="a">›</div></div>
+   <div class="nx"><div class="c" style="background:#17223F;color:#7FA3FF">12</div><div class="t"><div>기초표현 · 10분</div><b>must have p.p.</b></div><div class="a">›</div></div>
+   <div class="nx"><div class="c" style="background:#2C2C2E">🃏</div><div class="t"><div>간격 반복</div><b>복습 카드 7장</b></div><div class="a">›</div></div>
+  </div>
+ </div>
+ <div class="ph">
+  <div class="sb"><span>9:41</span><span>●●● 100%</span></div>
+  <div class="in">
+   <div class="fc-top"><span>✕</span><span>기초표현 · Day 12</span><span>4 / 12</span></div>
+   <div class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+   <div class="fc">
+    <div class="tag">MUST HAVE P.P. · ~했나 보네</div>
+    <div class="en">She <mark>must have</mark> missed the bus.</div>
+    <div class="ko">걔 버스를 놓쳤나 봐요.</div>
+    <div class="cite">📖 빨모쌤의 영어회화 기초표현 100 · Day 12 · p.53–55</div>
+   </div>
+   <div class="ctr"><div>◀</div><div class="m">🔊</div><div>▶</div></div>
+   <div class="hint">탭하면 번역 숨기기 · 좌우로 넘기기</div>
+  </div>
+ </div>
+</div>
