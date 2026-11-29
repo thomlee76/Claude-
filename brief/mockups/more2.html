@@ -1,0 +1,410 @@
+<!doctype html><meta charset="utf-8">
+<!-- 동사 × 표현 100 — 추가 디자인 시안 N–W. 각 .sheet가 한 장의 이미지. -->
+<link rel="stylesheet" href="../../docs/fonts.css"><link rel="stylesheet" href="fonts/kr.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#2B2B2B;font-family:"Noto Sans KR","Golos Text",sans-serif}
+.sheet{width:960px;padding:36px 40px 44px;background:#2B2B2B}
+.hd{color:#fff;margin:0 0 22px}.hd b{font:900 30px "Noto Sans KR"}.hd span{display:block;opacity:.72;font-size:15px;margin-top:4px}
+.row{display:flex;gap:40px}
+.ph{width:390px;height:844px;border-radius:46px;overflow:hidden;position:relative;box-shadow:0 0 0 10px #0d0d0d}
+.sb{height:44px;display:flex;justify-content:space-between;align-items:center;padding:0 28px;font:600 15px "Golos Text"}
+.lit{font-family:Literata,serif}
+
+/* N · 지하철 노선도 */
+.N .ph{background:#fff;color:#1D1D1F}.N .in{padding:6px 20px}
+.N h1{font:900 26px "Noto Sans KR";margin:6px 0 2px}.N .sub{font-size:13px;color:#888}
+.N .map{position:relative;height:560px;margin-top:14px}
+.N .ln{position:absolute;width:12px;border-radius:6px}
+.N .st{position:absolute;display:flex;align-items:center;gap:10px;font-size:14px}
+.N .st i{width:26px;height:26px;border-radius:50%;background:#fff;border:5px solid;flex:none}
+.N .st.now i{width:34px;height:34px;border-width:7px;margin-left:-4px;box-shadow:0 0 0 6px rgba(0,0,0,.06)}
+.N .st b{font-weight:900}.N .st small{display:block;color:#888;font-size:12px}
+.N .xfer{position:absolute;left:150px;top:300px;background:#1D1D1F;color:#fff;border-radius:10px;padding:6px 10px;font-size:12px;font-weight:700}
+.N .tick{position:absolute;left:20px;right:20px;bottom:28px;background:#F5F5F7;border-radius:16px;padding:14px;display:flex;justify-content:space-between;align-items:center}
+.N .tick b{font-size:16px}.N .go{background:#1D1D1F;color:#fff;border-radius:12px;padding:10px 16px;font-weight:700}
+.N .sign{background:#E9683A;color:#fff;border-radius:14px;padding:14px 16px;margin-top:8px}.N .sign.b{background:#2F4FB3}
+.N .sign small{display:block;opacity:.85;font-size:12px}.N .sign b{font:700 26px "Bricolage Grotesque"}
+.N .stop{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #EEE;align-items:flex-start}.N .stop i{width:14px;height:14px;border-radius:50%;border:3px solid #2F4FB3;margin-top:6px;flex:none}
+.N .stop .e{font:500 17px Literata}.N .stop .t{font-size:13px;color:#888}
+
+/* O · 탑승권 */
+.O .ph{background:#E9EEF5;color:#0E1B33}.O .in{padding:6px 18px}
+.O h1{font:900 24px "Noto Sans KR";margin:6px 0 12px}
+.O .bp{background:#fff;border-radius:20px;overflow:hidden;margin-bottom:14px;box-shadow:0 6px 18px rgba(14,27,51,.1)}
+.O .bp .top{padding:12px 16px;color:#fff;display:flex;justify-content:space-between;font-size:12px;font-weight:700;letter-spacing:.08em}
+.O .bp .mid{padding:14px 16px;display:flex;justify-content:space-between;align-items:center}
+.O .ap{text-align:center}.O .ap b{display:block;font:700 30px "Bricolage Grotesque";letter-spacing:.02em}.O .ap small{font-size:11px;color:#6B7A99}
+.O .pl{flex:1;text-align:center;color:#9AA6BF;font-size:20px}
+.O .bp .bot{border-top:2px dashed #DCE2EC;padding:10px 16px;display:grid;grid-template-columns:1fr 1fr 1fr;font-size:11px;color:#6B7A99}.O .bot b{display:block;color:#0E1B33;font-size:14px}
+.O .gate{background:#0E1B33;color:#fff;border-radius:16px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center}
+.O .bar{height:54px;margin-top:10px;background:repeating-linear-gradient(90deg,#0E1B33 0 2px,transparent 2px 5px,#0E1B33 5px 9px,transparent 9px 11px)}
+.O .ex{background:#fff;border-radius:14px;padding:12px 14px;margin-top:10px;display:flex;justify-content:space-between;align-items:center}.O .ex .e{font:500 16px Literata}.O .ex .t{font-size:12.5px;color:#6B7A99}
+
+/* P · 포스트잇 보드 */
+.P .ph{background:#C79E6B;background-image:radial-gradient(rgba(0,0,0,.08) 1px,transparent 1.5px);background-size:9px 9px;color:#2B2117}.P .in{padding:8px 18px;position:relative;height:790px}
+.P h1{font:900 26px "Noto Sans KR";color:#fff;margin:4px 0 0;text-shadow:0 2px 0 rgba(0,0,0,.2)}
+.P .note{position:absolute;width:168px;padding:14px;box-shadow:4px 8px 14px rgba(0,0,0,.25);font-size:13px}
+.P .note b{display:block;font:700 26px "Bricolage Grotesque";margin:4px 0}.P .note .s{font:500 14px Literata}
+.P .pin{position:absolute;left:50%;top:-8px;width:16px;height:16px;border-radius:50%;margin-left:-8px;box-shadow:0 2px 3px rgba(0,0,0,.4)}
+.P .big{position:absolute;left:18px;right:18px;padding:16px;box-shadow:4px 8px 14px rgba(0,0,0,.25)}
+.P .big .e{font:500 18px Literata;margin-top:8px}.P .big .t{font-size:13px;color:#6B5A44}
+
+/* Q · 뉴모피즘 */
+.Q .ph{background:#E4E8EE;color:#3B4559}.Q .in{padding:8px 22px}
+.Q .nm{border-radius:24px;background:#E4E8EE;box-shadow:9px 9px 18px #C3C8D0,-9px -9px 18px #FFFFFF;padding:18px}
+.Q .in2{box-shadow:inset 6px 6px 12px #C3C8D0,inset -6px -6px 12px #FFFFFF}
+.Q h1{font:700 26px "Bricolage Grotesque";margin:6px 0 18px}
+.Q .g{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.Q .dial{width:110px;height:110px;border-radius:50%;margin:0 auto 10px;display:grid;place-items:center}
+.Q .dial b{font:700 26px "Bricolage Grotesque"}
+.Q .lab{text-align:center;font-size:13px;color:#7A859B}
+.Q .btn{margin-top:18px;border-radius:18px;padding:16px;display:flex;justify-content:space-between;align-items:center}
+.Q .btn b{font:700 20px "Bricolage Grotesque"}.Q .btn small{display:block;font-size:12px;color:#7A859B}
+.Q .ic{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:16px;color:#E9683A}
+.Q .ex{margin-top:16px;padding:14px 16px;border-radius:18px}.Q .ex .e{font:500 17px Literata}.Q .ex .t{font-size:13px;color:#7A859B;margin-top:2px}
+
+/* R · 음악 플레이어 */
+.R .ph{background:#121212;color:#fff}.R .in{padding:6px 18px}
+.R h1{font:700 24px "Bricolage Grotesque";margin:8px 0 14px}
+.R .pls{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.R .cv{border-radius:8px;aspect-ratio:1;padding:12px;display:flex;flex-direction:column;justify-content:flex-end;font:700 22px "Bricolage Grotesque";line-height:1}
+.R .cv small{font:600 11px "Noto Sans KR";opacity:.85;margin-bottom:auto}
+.R .pt{font-size:13px;margin-top:6px}.R .pt span{display:block;color:#A7A7A7;font-size:12px}
+.R .tr{display:flex;gap:12px;align-items:center;padding:9px 0}.R .tr .n{color:#A7A7A7;width:16px;font-size:13px}.R .tr .e{flex:1;font:500 15px Literata}.R .tr .e span{display:block;font:12px "Noto Sans KR";color:#A7A7A7}
+.R .tr.on .e{color:#1ED760}
+.R .np{position:absolute;left:10px;right:10px;bottom:14px;background:#3A2A6E;border-radius:10px;padding:10px 12px;display:flex;align-items:center;gap:10px;font-size:13px}
+.R .art{width:300px;height:300px;margin:18px auto 0;border-radius:10px;background:linear-gradient(140deg,#2F4FB3,#7C4DFF);display:flex;flex-direction:column;justify-content:flex-end;padding:20px;font:700 34px "Bricolage Grotesque";box-shadow:0 20px 40px rgba(0,0,0,.5)}
+.R .art small{font:600 12px "Noto Sans KR";opacity:.9;margin-bottom:auto}
+.R .ttl{margin-top:22px;font:600 22px Literata}.R .ttl span{display:block;font:14px "Noto Sans KR";color:#A7A7A7;margin-top:4px}
+.R .prog{height:4px;background:#4D4D4D;border-radius:2px;margin-top:20px}.R .prog i{display:block;width:35%;height:100%;background:#fff;border-radius:2px}
+.R .ctl{display:flex;justify-content:space-around;align-items:center;margin-top:20px;font-size:26px}.R .ctl .pp{width:64px;height:64px;border-radius:50%;background:#fff;color:#000;display:grid;place-items:center}
+.R .lyr{margin-top:20px;background:#2F4FB3;border-radius:10px;padding:12px;font-size:13px}
+
+/* S · 달력 */
+.S .ph{background:#fff;color:#1D1D1F}.S .in{padding:6px 18px}
+.S h1{font:700 30px "Bricolage Grotesque";margin:4px 0}.S h1 span{color:#E9683A}
+.S .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:10px;text-align:center}
+.S .cal .h{font-size:11px;color:#999;font-weight:700}
+.S .cal div{height:48px;border-radius:10px;font-size:13px;padding-top:6px;position:relative}
+.S .cal div i{position:absolute;bottom:7px;width:7px;height:7px;border-radius:50%}.S .cal div i.a{left:calc(50% - 9px);background:#E9683A}.S .cal div i.b{left:calc(50% + 2px);background:#2F4FB3}
+.S .cal .td{background:#1D1D1F;color:#fff;font-weight:700}
+.S .cal .mu{color:#CCC}
+.S .agenda{margin-top:14px}.S .ag{display:flex;gap:12px;padding:12px 0;border-top:1px solid #EEE}.S .ag .tm{width:50px;font:700 13px "Golos Text";color:#999}
+.S .ag .bl{flex:1;border-left:4px solid;padding-left:10px}.S .ag b{font-size:15px}.S .ag small{display:block;color:#888;font-size:12px}
+
+/* T · 한지와 도장 */
+.T .ph{background:#F2EBDD;background-image:radial-gradient(rgba(120,90,50,.07) 1px,transparent 1.5px);background-size:6px 6px;color:#2A241C}.T .in{padding:8px 24px;position:relative;height:790px}
+.T .ink{font:900 40px "Noto Sans KR";letter-spacing:.06em}
+.T .seal{position:absolute;width:74px;height:74px;background:#B5302A;color:#F2EBDD;border-radius:8px;display:grid;place-items:center;font:900 20px "Noto Sans KR";line-height:1.1;text-align:center;transform:rotate(-6deg);box-shadow:inset 0 0 0 4px #F2EBDD,inset 0 0 0 6px #B5302A}
+.T .brush{height:10px;background:#2A241C;border-radius:5px 40px 5px 40px;margin:14px 0;opacity:.85;width:70%}
+.T .scroll{border-top:2px solid #2A241C;border-bottom:2px solid #2A241C;padding:14px 0;margin-top:14px}
+.T .scroll small{font-size:12px;color:#7A6A52;letter-spacing:.1em}.T .scroll b{display:block;font:600 32px Literata;margin:4px 0}
+.T .ex{padding:12px 0;border-bottom:1px solid #D8CCB4}.T .ex .e{font:500 18px Literata}.T .ex .t{font-size:13px;color:#7A6A52}
+
+/* U · 스토리 */
+.U .ph{background:#fff;color:#111}.U .in{padding:6px 16px}
+.U .rings{display:flex;gap:12px;margin:10px 0 16px}.U .rg{text-align:center;font-size:11px;width:68px}
+.U .rg div{width:64px;height:64px;border-radius:50%;padding:3px;margin:0 auto 4px}.U .rg div span{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;border:3px solid #fff;font:700 15px "Bricolage Grotesque";color:#fff}
+.U .feed{border-radius:18px;overflow:hidden;margin-bottom:12px}.U .feed .im{height:210px;display:flex;flex-direction:column;justify-content:flex-end;padding:16px;color:#fff;font:700 30px "Bricolage Grotesque"}
+.U .feed .im small{font:600 12px "Noto Sans KR";opacity:.9}
+.U .feed .cap{padding:10px 4px;font-size:13px}.U .feed .cap b{margin-right:6px}
+.U .st{position:absolute;inset:0;background:linear-gradient(160deg,#2F4FB3,#141E4A);color:#fff;padding:52px 20px}
+.U .bars{display:flex;gap:4px}.U .bars i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.35)}.U .bars i.on{background:#fff}
+.U .who{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:13px}.U .who span{width:30px;height:30px;border-radius:50%;background:#FFD43B;color:#2F4FB3;display:grid;place-items:center;font-weight:900;font-size:12px}
+.U .big{font:600 36px/1.25 Literata;margin-top:140px}.U .big mark{background:#FFD43B;color:#141E4A;padding:0 4px}
+.U .ko{font-size:17px;margin-top:14px;opacity:.85}
+.U .poll{margin-top:40px;background:#fff;color:#111;border-radius:14px;padding:12px;font-size:14px}.U .poll div{border:1.5px solid #DDD;border-radius:10px;padding:9px;margin-top:8px;font-family:Literata}
+
+/* V · 노션 문서 */
+.V .ph{background:#fff;color:#37352F}.V .in{padding:6px 22px}
+.V .ic{font-size:40px;margin-top:10px}.V h1{font:700 28px "Noto Sans KR";margin:6px 0 10px}
+.V .prop{display:grid;grid-template-columns:90px 1fr;font-size:13px;row-gap:6px;color:#787774}.V .prop b{color:#37352F;font-weight:400}
+.V .tag{display:inline-block;border-radius:4px;padding:1px 6px;font-size:12px}.V .t1{background:#FDECC8}.V .t2{background:#D3E5EF}.V .t3{background:#DBEDDB}
+.V hr{border:0;border-top:1px solid #E9E9E7;margin:14px 0}
+.V .todo{display:flex;gap:10px;align-items:flex-start;padding:5px 0;font-size:15px}.V .todo i{width:16px;height:16px;border:1.5px solid #37352F;border-radius:3px;margin-top:3px;flex:none}.V .todo i.ok{background:#2383E2;border-color:#2383E2}
+.V .todo s{color:#9B9A97}
+.V .cal{background:#F1F1EF;border-radius:6px;padding:12px 14px;font-size:14px;display:flex;gap:10px}
+.V .tg{font-size:15px;padding:4px 0}.V .tg .e{font-family:Literata}
+.V h3{font:700 18px "Noto Sans KR";margin:14px 0 6px}
+.V .q{border-left:3px solid #37352F;padding-left:12px;font-size:15px}
+
+/* W · 잠금화면 & 위젯 */
+.W .ph{color:#fff}.W .lock{background:linear-gradient(170deg,#1B2A4A,#3B2357 60%,#7A3B4A)}
+.W .tm{text-align:center;font:600 84px "Golos Text";letter-spacing:-.02em;margin-top:10px;line-height:1}.W .dt{text-align:center;font-size:17px;opacity:.85;margin-top:28px}
+.W .lw{display:flex;justify-content:center;gap:12px;margin-top:14px}.W .lw div{width:72px;height:72px;border-radius:50%;background:rgba(255,255,255,.18);display:grid;place-items:center;text-align:center;font:700 15px "Golos Text";line-height:1.1}.W .lw small{font:500 10px "Noto Sans KR";display:block;opacity:.8}
+.W .la{position:absolute;left:14px;right:14px;bottom:120px;background:rgba(20,20,24,.82);border-radius:26px;padding:16px 18px}
+.W .la .r{display:flex;justify-content:space-between;align-items:center}.W .la b{font:600 18px Literata}.W .la small{font-size:12px;opacity:.75}
+.W .la .bar{height:6px;border-radius:3px;background:rgba(255,255,255,.2);margin-top:12px}.W .la .bar i{display:block;height:100%;width:60%;border-radius:3px;background:#FFD43B}
+.W .home{background:linear-gradient(160deg,#F7C6A3,#C9B6F2)}
+.W .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px 14px;padding:16px 22px}
+.W .app{text-align:center;font-size:11px;color:#2A2140}.W .app div{width:62px;height:62px;border-radius:15px;margin:0 auto 4px}
+.W .wd{margin:6px 22px 6px;border-radius:24px;background:rgba(255,255,255,.75);backdrop-filter:blur(10px);padding:16px;color:#1D1D1F}
+.W .wd small{font-size:11px;font-weight:700;color:#888;letter-spacing:.06em}.W .wd b{display:block;font:700 22px "Bricolage Grotesque";margin-top:2px}.W .wd .e{font:500 14px Literata;margin-top:4px}
+.W .two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0 22px}.W .two .wd{margin:0}
+</style>
+
+<!-- N -->
+<div class="sheet N" id="N">
+ <div class="hd"><b>N · 지하철 노선도</b><span>두 과정을 두 노선(코랄·파랑)으로, 레슨은 역. 오늘 역이 크게 표시되고 「환승」에서 두 노선이 만남</span></div>
+ <div class="row">
+  <div class="ph"><div class="sb"><span>9:41</span><span>●●● 100%</span></div><div class="in">
+   <h1>오늘의 노선</h1><div class="sub">기본 동사선 79역 · 기초표현선 12역</div>
+   <div class="map">
+    <div class="ln" style="left:23px;top:10px;height:300px;background:#E9683A"></div>
+    <div class="ln" style="left:23px;top:300px;height:250px;background:#2F4FB3"></div>
+    <div class="st" style="left:10px;top:0"><i style="border-color:#E9683A"></i><div>77 · lose<small>완료</small></div></div>
+    <div class="st" style="left:10px;top:80px"><i style="border-color:#E9683A"></i><div>78 · handle<small>완료</small></div></div>
+    <div class="st now" style="left:10px;top:180px"><i style="border-color:#E9683A"></i><div><b>79 · sell</b><small>기본 동사 · 오늘 · 12분</small></div></div>
+    <div class="xfer">환승 · 오늘의 두 번째 노선</div>
+    <div class="st" style="left:10px;top:360px"><i style="border-color:#2F4FB3"></i><div>11 · It's probably just~<small>완료</small></div></div>
+    <div class="st now" style="left:10px;top:440px"><i style="border-color:#2F4FB3"></i><div><b>12 · must have p.p.</b><small>기초표현 · 오늘 · 10분</small></div></div>
+    <div class="st" style="left:10px;top:520px;opacity:.4"><i style="border-color:#2F4FB3"></i><div>13 · I bet~</div></div>
+   </div>
+  </div><div class="tick"><div><small style="color:#888">다음 역</small><b>79 · sell</b></div><div class="go">출발 ▶</div></div></div>
+  <div class="ph"><div class="sb"><span>9:41</span><span>●●● 100%</span></div><div class="in">
+   <div class="sign b"><small>기초표현선 · 12번 역 · 📖 책 p.53</small><b>must have p.p.</b><div>~했나 보네</div></div>
+   <div style="font-size:12px;color:#888;margin:10px 0 0">이번 역에서 들을 문장 12개</div>
+   <div class="stop"><i></i><div><div class="e">You must have been tired.</div><div class="t">피곤했나 보네요.</div></div></div>
+   <div class="stop"><i></i><div><div class="e">I must have left my keys in the car.</div><div class="t">차에 열쇠를 두고 왔나 봐요.</div></div></div>
+   <div class="stop"><i></i><div><div class="e">It must have rained last night.</div><div class="t">어젯밤에 비가 왔나 봐요.</div></div></div>
+   <div class="stop"><i></i><div><div class="e">She must have missed the bus.</div><div class="t">걔 버스를 놓쳤나 봐요.</div></div></div>
+  </div><div class="tick"><div><small style="color:#888">다음 정차</small><b>Small talk</b></div><div class="go" style="background:#2F4FB3">다음 ▶</div></div></div>
+ </div>
+</div>
+
+<!-- O -->
+<div class="sheet O" id="O">
+ <div class="hd"><b>O · 탑승권</b><span>출장이 잦은 분을 위해: 레슨 하나가 탑승권 한 장. 「출발→도착」이 「모름→앎」, 게이트를 통과하면 레슨 완료</span></div>
+ <div class="row">
+  <div class="ph"><div class="sb"><span>9:41</span><span>●●● 100%</span></div><div class="in">
+   <h1>오늘의 탑승권 2장 ✈️</h1>
+   <div class="bp"><div class="top" style="background:#E9683A"><span>BASIC VERBS AIR</span><span>DAY 79</span></div>
+    <div class="mid"><div class="ap"><b>KOR</b><small>판다</small></div><div class="pl">· · · ✈ · · ·</div><div class="ap"><b>ENG</b><small>sell</small></div></div>
+    <div class="bot"><div>GATE<b>79</b></div><div>BOARDING<b>12분</b></div><div>SEAT<b>1A</b></div></div></div>
+   <div class="bp"><div class="top" style="background:#2F4FB3"><span>PPALMO EXPRESS</span><span>DAY 12 · p.53</span></div>
+    <div class="mid"><div class="ap"><b>~했나 보네</b><small>한국어</small></div><div class="pl">✈</div><div class="ap"><b style="font-size:22px">must have p.p.</b><small>English</small></div></div>
+    <div class="bot"><div>GATE<b>12</b></div><div>BOARDING<b>10분</b></div><div>SEAT<b>2B</b></div></div></div>
+   <div class="gate"><div><small style="opacity:.7">마일리지</small><div style="font:700 22px Golos Text">89 레슨 · 12일 연속</div></div><div style="font-size:26px">🛂</div></div>
+  </div></div>
+  <div class="ph"><div class="sb"><span>9:41</span><span>●●● 100%</span></div><div class="in">
+   <div class="bp" style="margin-top:6px"><div class="top" style="background:#2F4FB3"><span>📖 빨모쌤의 영어회화 기초표현 100</span><span>p.53–55</span></div>
+    <div class="mid"><div class="ap" style="text-align:left"><b style="font-size:30px">must have p.p.</b><small>~했나 보네 · 단서로 지난 일을 추측</small></div></div>
+    <div class="bot"><div>FLIGHT<b>Day 12</b></div><div>예문<b>12</b></div><div>테스트<b>2</b></div></div></div>
+   <div class="ex"><div><div class="e">You must have been tired.</div><div class="t">피곤했나 보네요.</div></div><span>🔊</span></div>
+   <div class="ex"><div><div class="e">I must have left my keys in the car.</div><div class="t">차에 열쇠를 두고 왔나 봐요.</div></div><span>🔊</span></div>
+   <div class="ex"><div><div class="e">It must have rained last night.</div><div class="t">어젯밤에 비가 왔나 봐요.</div></div><span>🔊</span></div>
+   <div class="bp" style="margin-top:12px;padding:12px 16px"><div style="font-size:12px;color:#6B7A99">테스트를 통과하면 탑승 완료</div><div class="bar"></div></div>
+  </div></div>
+ </div>
+</div>
+
+<!-- P -->
+<div class="sheet P" id="P">
+ <div class="hd"><b>P · 포스트잇 보드</b><span>코르크 보드에 붙인 포스트잇. 오늘 할 것, 복습, 진도를 메모처럼 붙이고 다 하면 떼어 냄</span></div>
+ <div class="row">
+  <div class="ph"><div class="sb"><span>9:41</span><span>●●● 100%</span></div><div class="in">
+   <h1>11/29 보드 📌</h1>
+   <div class="note" style="left:18px;top:62px;background:#FFE66D;transform:rotate(-3deg)"><span class="pin" style="background:#E5322D"></span>① 기본 동사 · DAY 79<b>sell</b><div class="s">Iced coffee sells year-round.</div></div>
+   <div class="note" style="left:200px;top:80px;background:#9AD0F5;transform:rotate(4deg)"><span class="pin" style="background:#2F4FB3"></span>② 기초표현 · Day 12<b style="font-size:22px">must have p.p.</b><div>~했나 보네 · p.53</div></div>
+   <div class="note" style="left:40px;top:300px;background:#FFB3C7;transform:rotate(2deg)"><span class="pin" style="background:#333"></span>복습 카드<b>7장</b><div>어제 틀린 문장 2개!</div></div>
+   <div class="note" style="left:212px;top:320px;background:#B8F2B0;transform:rotate(-5deg)"><span class="pin" style="background:#E5322D"></span>진도<b>78 / 11</b><div>동사 / 표현 · 🔥12일</div></div>
+   <div class="note" style="left:110px;top:520px;background:#fff;transform:rotate(1deg);width:180px"><span class="pin" style="background:#2F4FB3"></span>✔ 어제 완료<div class="s">DAY 78 handle<br>Day 11 It's probably just~</div></div>
+  </div></div>
+  <div class="ph"><div class="sb"><span>9:41</span><span>●●● 100%</span></div><div class="in">
+   <h1>Day 12 📌 p.53</h1>
+   <div class="big" style="top:60px;background:#9AD0F5;transform:rotate(-1deg)"><span class="pin" style="background:#2F4FB3"></span><b style="font:700 30px Bricolage Grotesque">must have p.p.</b><div>~했나 보네 — 단서로 지난 일 추측</div></div>
+   <div class="big" style="top:200px;background:#FFE66D;transform:rotate(1.5deg)"><span class="pin" style="background:#E5322D"></span><div class="e">You must have been tired.</div><div class="t">피곤했나 보네요.</div></div>
+   <div class="big" style="top:320px;background:#FFE66D;transform:rotate(-1.5deg)"><span class="pin" style="background:#E5322D"></span><div class="e">I must have left my keys in the car.</div><div class="t">차에 열쇠를 두고 왔나 봐요.</div></div>
+   <div class="big" style="top:450px;background:#FFE66D;transform:rotate(1deg)"><span class="pin" style="background:#E5322D"></span><div class="e">It must have rained last night.</div><div class="t">어젯밤에 비가 왔나 봐요.</div></div>
+   <div class="big" style="top:590px;background:#fff;transform:rotate(-2deg)"><span class="pin" style="background:#333"></span>✍️ 써 보기: 그 사람 집에 갔나 봐요<div class="e" style="color:#2F4FB3">He must have gone home.</div></div>
+  </div></div>
+ </div>
+</div>
+
+<!-- Q -->
+<div class="sheet Q" id="Q">
+ <div class="hd"><b>Q · 뉴모피즘</b><span>회색 한 가지 색에 부드러운 그림자로 버튼이 튀어나오거나 눌린 듯 보임. 조용하고 고급스러운 느낌</span></div>
+ <div class="row">
+  <div class="ph"><div class="sb"><span>9:41</span><span>●●● 100%</span></div><div class="in">
+   <h1>Today · 11.29</h1>
+   <div class="g">
+    <div class="nm"><div class="dial in2"><b style="color:#E9683A">78</b></div><div class="lab">기본 동사</div></div>
+    <div class="nm"><div class="dial in2"><b style="color:#2F4FB3">11</b></div><div class="lab">기초표현</div></div>
+   </div>
+   <div class="nm btn"><div><small>기본 동사 · DAY 79</small><b>sell</b></div><div class="ic nm">▶</div></div>
+   <div class="nm btn"><div><small>기초표현 · Day 12 · p.53</small><b>must have p.p.</b></div><div class="ic nm" style="color:#2F4FB3">▶</div></div>
+   <div class="nm btn"><div><small>간격 반복</small><b>복습 7장</b></div><div class="ic nm" style="color:#7A859B">▶</div></div>
+  </div></div>
+  <div class="ph"><div class="sb"><span>9:41</span><span>●●● 100%</span></div><div class="in">
+   <div class="nm" style="margin-top:6px"><small style="color:#7A859B;font-size:12px">📖 빨모쌤의 영어회화 기초표현 100 · Day 12 · p.53</small><div style="font:700 30px Bricolage Grotesque;margin-top:6px">must have p.p.</div><div>~했나 보네</div></div>
+   <div class="ex in2"><div class="e">You must have been tired.</div><div class="t">피곤했나 보네요.</div></div>
+   <div class="ex nm"><div class="e">I must have left my keys in the car.</div><div class="t">차에 열쇠를 두고 왔나 봐요.</div></div>
+   <div class="ex nm"><div class="e">It must have rained last night.</div><div class="t">어젯밤에 비가 왔나 봐요.</div></div>
+   <div style="display:flex;justify-content:center;gap:22px;margin-top:26px"><div class="ic nm" style="width:60px;height:60px">◀</div><div class="ic in2" style="width:60px;height:60px;color:#2F4FB3">🔊</div><div class="ic nm" style="width:60px;height:60px">▶</div></div>
+  </div></div>
+ </div>
+</div>
+
+<!-- R -->
+<div class="sheet R" id="R">
+ <div class="hd"><b>R · 음악 플레이어</b><span>레슨 = 플레이리스트, 예문 = 트랙. 이어폰 끼고 출퇴근·비행기에서 듣기 중심. 가사 자리에 번역</span></div>
+ <div class="row">
+  <div class="ph"><div class="sb"><span>9:41</span><span>●●● 100%</span></div><div class="in">
+   <h1>오늘의 플레이리스트</h1>
+   <div class="pls">
+    <div><div class="cv" style="background:linear-gradient(140deg,#E9683A,#8E2B12)"><small>기본 동사 · DAY 79</small>sell</div><div class="pt">Daily Mix 79<span>예문 12곡 · 12분</span></div></div>
+    <div><div class="cv" style="background:linear-gradient(140deg,#2F4FB3,#7C4DFF)"><small>기초표현 · Day 12</small>must have p.p.</div><div class="pt">빨모쌤 Day 12<span>예문 12곡 · 10분</span></div></div>
+   </div>
+   <div style="font:700 17px Bricolage Grotesque;margin:18px 0 4px">복습 믹스 · 7곡</div>
+   <div class="tr"><span class="n">1</span><div class="e">This model sells well in Central Asia.<span>이 모델은 중앙아시아에서 잘 나가요</span></div><span>⋯</span></div>
+   <div class="tr"><span class="n">2</span><div class="e">It's probably just a bug.<span>아마 그냥 버그일 거예요</span></div><span>⋯</span></div>
+   <div class="tr"><span class="n">3</span><div class="e">I can't handle people like her.<span>저런 사람은 감당이 안 돼요</span></div><span>⋯</span></div>
+  </div><div class="np"><span style="width:38px;height:38px;border-radius:6px;background:#2F4FB3;display:block"></span><div style="flex:1">You must have been tired.<div style="color:#C9C3E8;font-size:12px">빨모쌤 Day 12</div></div><span style="font-size:20px">⏸</span></div></div>
+  <div class="ph" style="background:linear-gradient(#2A3A7A,#121212 60%)"><div class="sb"><span>9:41</span><span>●●● 100%</span></div><div class="in">
+   <div style="text-align:center;font-size:12px;color:#C9C3E8">재생 중 · 빨모쌤 Day 12 · 4 / 12</div>
+   <div class="art"><small>📖 빨모쌤의 영어회화 기초표현 100 · p.53</small>must have p.p.</div>
+   <div class="ttl">She must have missed the bus.<span>걔 버스를 놓쳤나 봐요.</span></div>
+   <div class="prog"><i></i></div>
+   <div class="ctl"><span>🔀</span><span>⏮</span><span class="pp">▶</span><span>⏭</span><span>🔁</span></div>
+   <div class="lyr"><b>번역 · 따라 말하기</b><div style="margin-top:4px;opacity:.9">버스를 놓친 게 분명한 상황을 추측할 때 — have 뒤엔 p.p.</div></div>
+  </div></div>
+ </div>
+</div>
+
+<!-- S -->
+<div class="sheet S" id="S">
+ <div class="hd"><b>S · 캘린더</b><span>홈이 달력. 날마다 점 두 개(코랄=동사, 파랑=표현)로 어느 날 무엇을 했는지 한눈에. 아래는 오늘 일정표</span></div>
+ <div class="row">
+  <div class="ph"><div class="sb"><span>9:41</span><span>●●● 100%</span></div><div class="in">
+   <h1>11월 <span>2026</span></h1><div style="font-size:13px;color:#888">● 기본 동사 &nbsp;● 기초표현</div>
+   <div class="cal">
+    <div class="h">일</div><div class="h">월</div><div class="h">화</div><div class="h">수</div><div class="h">목</div><div class="h">금</div><div class="h">토</div>
+    <div>16<i class="a"></i></div><div>17<i class="a"></i></div><div>18<i class="a"></i><i class="b"></i></div><div>19<i class="a"></i><i class="b"></i></div><div>20<i class="a"></i><i class="b"></i></div><div>21<i class="a"></i></div><div>22<i class="a"></i><i class="b"></i></div>
+    <div>23<i class="a"></i><i class="b"></i></div><div>24<i class="a"></i><i class="b"></i></div><div>25<i class="a"></i><i class="b"></i></div><div>26<i class="a"></i><i class="b"></i></div><div>27<i class="a"></i><i class="b"></i></div><div>28<i class="a"></i><i class="b"></i></div><div class="td">29</div>
+    <div class="mu">30</div><div class="mu">1</div><div class="mu">2</div><div class="mu">3</div><div class="mu">4</div><div class="mu">5</div><div class="mu">6</div>
+   </div>
+   <div class="agenda">
+    <div class="ag"><div class="tm">10:00</div><div class="bl" style="border-color:#E9683A"><b>기본 동사 DAY 79 · sell</b><small>12분 · 김재우의 기본 동사 100</small></div></div>
+    <div class="ag"><div class="tm">10:15</div><div class="bl" style="border-color:#2F4FB3"><b>기초표현 Day 12 · must have p.p.</b><small>10분 · 빨모쌤 p.53</small></div></div>
+    <div class="ag"><div class="tm">21:00</div><div class="bl" style="border-color:#34C759"><b>복습 카드 7장</b><small>3분</small></div></div>
+   </div>
+  </div></div>
+  <div class="ph"><div class="sb"><span>9:41</span><span>●●● 100%</span></div><div class="in">
+   <div style="font-size:13px;color:#888">11월 29일 토요일 · 10:15</div>
+   <h1 style="font-size:32px">must have p.p.</h1><div>~했나 보네 · 📖 빨모쌤 기초표현 100 · p.53</div>
+   <div class="agenda" style="margin-top:20px">
+    <div class="ag"><div class="tm">1분</div><div class="bl" style="border-color:#2F4FB3"><b>의미</b><small>단서로 지난 일을 강하게 추측. have 뒤에는 p.p.</small></div></div>
+    <div class="ag"><div class="tm">4분</div><div class="bl" style="border-color:#2F4FB3"><b class="lit">You must have been tired.</b><small>예문 12개 · 듣고 따라 하기</small></div></div>
+    <div class="ag"><div class="tm">2분</div><div class="bl" style="border-color:#2F4FB3"><b>Small talk</b><small>통관이 빨리 됐나 보네요</small></div></div>
+    <div class="ag"><div class="tm">3분</div><div class="bl" style="border-color:#2F4FB3"><b>테스트 2문제</b><small>He must have gone home.</small></div></div>
+   </div>
+  </div></div>
+ </div>
+</div>
+
+<!-- T -->
+<div class="sheet T" id="T">
+ <div class="hd"><b>T · 한지와 도장</b><span>한지 질감, 먹 붓 획, 붉은 도장. 레슨을 끝내면 그날 칸에 도장이 찍힘. 차분한 한국적 감성</span></div>
+ <div class="row">
+  <div class="ph"><div class="sb"><span>9:41</span><span>●●● 100%</span></div><div class="in">
+   <div class="ink" style="margin-top:16px">오늘의<br>두 문장</div>
+   <div class="brush"></div>
+   <div class="scroll"><small>一 · 기본 동사 · DAY 79</small><b>sell</b><div class="lit" style="font-size:16px">Iced coffee sells year-round.</div></div>
+   <div class="scroll" style="border-top:0"><small>二 · 기초표현 · Day 12 · p.53</small><b>must have p.p.</b><div>~했나 보네</div></div>
+   <div style="margin-top:18px;font-size:13px;color:#7A6A52">이번 주 도장</div>
+   <div style="display:flex;gap:8px;margin-top:8px">
+    <div class="seal" style="position:static;width:40px;height:40px;font-size:11px;transform:rotate(-4deg)">完</div><div class="seal" style="position:static;width:40px;height:40px;font-size:11px;transform:rotate(3deg)">完</div><div class="seal" style="position:static;width:40px;height:40px;font-size:11px">完</div><div class="seal" style="position:static;width:40px;height:40px;font-size:11px;transform:rotate(-2deg)">完</div><div class="seal" style="position:static;width:40px;height:40px;font-size:11px;transform:rotate(5deg)">完</div><div style="width:40px;height:40px;border:1.5px dashed #B5302A;border-radius:8px"></div>
+   </div>
+   <div class="seal" style="right:24px;top:20px">十二<br>日</div>
+  </div></div>
+  <div class="ph"><div class="sb"><span>9:41</span><span>●●● 100%</span></div><div class="in">
+   <div style="font-size:12px;color:#7A6A52;letter-spacing:.1em;margin-top:10px">《빨모쌤의 영어회화 기초표현 100》 第十二日 · p.53</div>
+   <div class="ink" style="font:600 36px Literata;margin-top:8px">must have p.p.</div>
+   <div style="font:900 20px Noto Sans KR">~했나 보네</div>
+   <div class="brush" style="width:45%"></div>
+   <div class="ex"><div class="e">You must have been tired.</div><div class="t">피곤했나 보네요.</div></div>
+   <div class="ex"><div class="e">I must have left my keys in the car.</div><div class="t">차에 열쇠를 두고 왔나 봐요.</div></div>
+   <div class="ex"><div class="e">It must have rained last night.</div><div class="t">어젯밤에 비가 왔나 봐요.</div></div>
+   <div class="seal" style="left:50%;margin-left:-37px;bottom:60px;width:90px;height:90px;font-size:22px">完了</div>
+  </div></div>
+ </div>
+</div>
+
+<!-- U -->
+<div class="sheet U" id="U">
+ <div class="hd"><b>U · 스토리</b><span>인스타그램 스토리처럼: 위의 동그라미가 오늘 레슨, 누르면 전체 화면 스토리로 한 문장씩. 화면 오른쪽을 탭하면 다음</span></div>
+ <div class="row">
+  <div class="ph"><div class="sb"><span>9:41</span><span>●●● 100%</span></div><div class="in">
+   <div style="font:700 24px Bricolage Grotesque">dongsa×pyohyeon</div>
+   <div class="rings">
+    <div class="rg"><div style="background:linear-gradient(45deg,#FFB547,#E9683A,#C13584)"><span style="background:#E9683A">79</span></div>sell</div>
+    <div class="rg"><div style="background:linear-gradient(45deg,#FFD43B,#2F4FB3)"><span style="background:#2F4FB3">12</span></div>must have</div>
+    <div class="rg"><div style="background:linear-gradient(45deg,#34C759,#0A84FF)"><span style="background:#34C759">7</span></div>복습</div>
+    <div class="rg"><div style="background:#DDD"><span style="background:#bbb">11</span></div>어제</div>
+   </div>
+   <div class="feed"><div class="im" style="background:linear-gradient(160deg,#E9683A,#7A2510)"><small>기본 동사 · DAY 79 · 김재우의 기본 동사 100</small>sell</div><div class="cap"><b>오늘의 문장</b>Iced coffee sells year-round. ☕</div></div>
+   <div class="feed"><div class="im" style="background:linear-gradient(160deg,#2F4FB3,#141E4A);height:170px"><small>기초표현 · Day 12 · 빨모쌤 p.53</small>must have p.p.</div><div class="cap"><b>오늘의 패턴</b>~했나 보네 🔎</div></div>
+  </div></div>
+  <div class="ph"><div class="st">
+   <div class="bars"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+   <div class="who"><span>빨모</span><b>기초표현 Day 12</b><span style="background:none;width:auto;opacity:.7;font-weight:400">p.53</span></div>
+   <div class="big">She <mark>must have</mark> missed the bus.</div>
+   <div class="ko">걔 버스를 놓쳤나 봐요.</div>
+   <div class="poll"><b>❓ "그 사람 집에 갔나 봐요"</b><div>He must have gone home.</div><div>He must have went home.</div></div>
+  </div></div>
+ </div>
+</div>
+
+<!-- V -->
+<div class="sheet V" id="V">
+ <div class="hd"><b>V · 노션 문서</b><span>노션 페이지처럼: 속성(날짜·책·상태), 체크박스, 토글, 인용 블록. 메모를 직접 추가할 수 있는 노트형</span></div>
+ <div class="row">
+  <div class="ph"><div class="sb"><span>9:41</span><span>●●● 100%</span></div><div class="in">
+   <div class="ic">📒</div><h1>11월 29일 영어</h1>
+   <div class="prop"><span>날짜</span><b>2026-11-29 (토)</b><span>상태</span><b><span class="tag t1">진행 중</span></b><span>책</span><b><span class="tag t2">기본 동사 100</span> <span class="tag t3">빨모쌤 기초표현</span></b><span>연속</span><b>🔥 12일</b></div>
+   <hr>
+   <div class="todo"><i></i><span><b>DAY 79 · sell</b> — Iced coffee sells year-round.</span></div>
+   <div class="todo"><i></i><span><b>Day 12 · must have p.p.</b> — ~했나 보네 (p.53)</span></div>
+   <div class="todo"><i class="ok"></i><s>복습 카드 7장</s></div>
+   <hr>
+   <div class="cal">💡<div>진도 — 기본 동사 <b>78/100</b> · 기초표현 <b>11/100</b></div></div>
+   <h3>지난 페이지</h3>
+   <div class="tg">📄 11월 28일 영어 <span style="color:#9B9A97">· handle · It's probably just~</span></div>
+   <div class="tg">📄 11월 27일 영어 <span style="color:#9B9A97">· lose · I have a feeling~</span></div>
+  </div></div>
+  <div class="ph"><div class="sb"><span>9:41</span><span>●●● 100%</span></div><div class="in">
+   <div class="ic">🔎</div><h1>must have p.p.</h1>
+   <div class="prop"><span>출처</span><b>빨모쌤의 영어회화 기초표현 100 · Day 12 · p.53</b><span>뜻</span><b>~했나 보네</b></div>
+   <hr>
+   <div class="q">단서를 보고 지난 일을 강하게 추측할 때. have 뒤에는 p.p.</div>
+   <h3>▾ 예문 (12)</h3>
+   <div class="tg">• <span class="e">You must have been tired.</span> <span style="color:#9B9A97">피곤했나 보네요.</span></div>
+   <div class="tg">• <span class="e">I must have left my keys in the car.</span></div>
+   <div class="tg">• <span class="e">It must have rained last night.</span></div>
+   <h3>▸ Small talk</h3><h3>▸ 테스트</h3>
+   <h3>📝 내 메모</h3>
+   <div class="cal" style="background:#FBF3DB">타슈켄트 통관 건 — "Customs must have cleared it fast." 써먹기</div>
+  </div></div>
+ </div>
+</div>
+
+<!-- W -->
+<div class="sheet W" id="W">
+ <div class="hd"><b>W · 잠금화면 & 위젯</b><span>앱을 열지 않아도 공부: 잠금화면에 오늘 문장과 진행 막대(라이브 액티비티), 홈 화면엔 두 과정 위젯</span></div>
+ <div class="row">
+  <div class="ph lock"><div class="sb"><span></span><span>●●● 100%</span></div>
+   <div class="dt">11월 29일 토요일</div><div class="tm">9:41</div>
+   <div class="lw"><div>78<small>동사</small></div><div>11<small>표현</small></div><div>🔥12<small>연속</small></div></div>
+   <div class="la"><div class="r"><small>동사×표현 · 기초표현 Day 12</small><small>4/12</small></div><b>She must have missed the bus.</b><div style="font-size:13px;opacity:.8;margin-top:2px">걔 버스를 놓쳤나 봐요.</div><div class="bar"><i></i></div></div>
+  </div>
+  <div class="ph home"><div class="sb" style="color:#2A2140"><span>9:41</span><span>●●● 100%</span></div>
+   <div class="wd"><small>오늘의 문장 · DAY 79</small><b>sell</b><div class="e">Iced coffee sells year-round.</div><div style="font-size:12px;color:#888;margin-top:4px">📖 김재우의 기본 동사 100</div></div>
+   <div class="two"><div class="wd"><small>기초표현 · Day 12</small><b style="font-size:18px">must have p.p.</b><div style="font-size:12px">~했나 보네 · p.53</div></div><div class="wd"><small>복습</small><b>7장</b><div style="font-size:12px">탭해서 3분</div></div></div>
+   <div class="grid">
+    <div class="app"><div style="background:linear-gradient(135deg,#E9683A 50%,#FFD43B 50%)"></div>동사×표현</div><div class="app"><div style="background:#fff"></div>캘린더</div><div class="app"><div style="background:#34C759"></div>메시지</div><div class="app"><div style="background:#0A84FF"></div>메일</div>
+    <div class="app"><div style="background:#FEE500"></div>카카오톡</div><div class="app"><div style="background:#1D1D1F"></div>카메라</div><div class="app"><div style="background:#FF9500"></div>지도</div><div class="app"><div style="background:#5856D6"></div>설정</div>
+   </div>
+  </div>
+ </div>
+</div>
