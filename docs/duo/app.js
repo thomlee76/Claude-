@@ -832,7 +832,8 @@ function sceneHTML(sc) {
   var ko = S.lang === "ko";
   function img(d) {
     var b = COURSES.expr.base(d);
-    return b.image ? '<div class="pv-img"><img src="' + esc(b.image) + '" alt=""></div>'
+    // картинка целиком (fg) + размытая копия на весь кадр (bg): без растяжения и обрезки
+    return b.image ? '<div class="pv-img"><img class="bg" src="' + esc(b.image) + '" alt=""><img class="fg" src="' + esc(b.image) + '" alt=""></div>'
       : '<div class="pv-img ph"><span>' + esc(b.pattern) + "</span></div>";
   }
   if (sc.type === "title" || sc.type === "outro") {
