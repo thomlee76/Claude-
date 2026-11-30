@@ -169,3 +169,50 @@ body.hide-tr .t.show{filter:none; opacity:1}
 
 .toast{position:fixed; left:50%; bottom:calc(110px + env(safe-area-inset-bottom,0px)); transform:translateX(-50%); z-index:50; background:#111; color:#FFE14D; font-weight:900; font-size:13px; padding:10px 16px; border-radius:999px; border:3px solid #FFE14D; max-width:90vw; text-align:center}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* ---------- 챕터 영상 (плеер) ---------- */
+.vbtn{display:flex; flex-direction:column; align-items:flex-start; gap:2px; width:100%; margin-top:14px; padding:12px 54px 12px 14px; position:relative; text-align:left; background:var(--ink); color:var(--bg)}
+.vbtn b{font-size:17px}.vbtn span{font-size:12.5px; opacity:.85}
+.vbtn i{position:absolute; right:14px; top:50%; transform:translateY(-50%); font-style:normal; width:30px; height:30px; border-radius:50%; background:var(--red); color:#fff; display:grid; place-items:center; font-size:13px}
+.vchip{margin-left:4px; padding:1px 8px}
+.vrow{display:flex; flex-wrap:wrap; gap:8px; margin-top:14px}.vrow .ytl{margin-top:0}
+body.noscroll{overflow:hidden}
+#player{position:fixed; inset:0; z-index:50; background:var(--bg); display:flex; flex-direction:column; padding:max(10px,env(safe-area-inset-top)) 16px max(12px,env(safe-area-inset-bottom)); max-width:720px; margin:0 auto}
+#player[hidden]{display:none}
+.pv-top{display:flex; align-items:center; gap:10px}
+.pv-x{width:40px; height:40px; flex:none; border:3px solid var(--ink); border-radius:12px; background:var(--card); font-weight:900; font-size:16px; box-shadow:3px 3px 0 var(--ink); color:var(--ink)}
+.pv-ttl{font-weight:900; font-size:14px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.pv-bar{height:10px; border:2.5px solid var(--ink); border-radius:99px; background:var(--card); overflow:hidden; margin:10px 0}
+.pv-bar i{display:block; height:100%; background:var(--blue); transition:width .4s}
+.pv-stage{flex:1; min-height:0; display:flex; flex-direction:column; gap:12px; overflow:auto}
+.pv-stage.enter{animation:pvIn .45s ease-out}
+@keyframes pvIn{from{opacity:0; transform:translateY(10px)}to{opacity:1; transform:none}}
+.pv-img{flex:none; aspect-ratio:3/2; max-height:42vh; border:3px solid var(--ink); border-radius:14px; box-shadow:5px 5px 0 var(--ink); overflow:hidden; background:var(--card)}
+.pv-img img{width:100%; height:100%; object-fit:cover; display:block; animation:kb 14s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1.02) translate(0,0)}to{transform:scale(1.14) translate(-2%,-2%)}}
+.pv-img.ph{display:grid; place-items:center; background:var(--blue); color:#fff; font:900 30px var(--f-en); text-align:center; padding:10px}
+.pv-txt{display:flex; flex-direction:column; gap:8px; align-items:flex-start}
+.pv-pat{font:800 34px/1.1 var(--f-en)}.pv-pat .p{color:var(--red)}
+.pv-ko{font-weight:900; font-size:20px}
+.pv-mean{font-size:15px; color:var(--muted)}
+.pv-en{font:700 26px/1.25 var(--f-en)}.pv-en.ok{color:var(--blue)}
+.pv-tr{font-size:17px; color:var(--muted)}
+.pv-q{font-weight:900; font-size:20px}
+.pv-wait{font-size:16px; padding:10px 14px; border:3px dashed var(--ink); border-radius:12px; animation:blink 1.2s ease-in-out infinite}
+@keyframes blink{50%{opacity:.4}}
+.pv-center{margin:auto 0; display:flex; flex-direction:column; align-items:flex-start; gap:12px}
+.pv-h{font-family:var(--f-head); font-size:40px; line-height:1.1; word-break:keep-all}
+.pv-sub{font-size:14px; font-weight:700; color:var(--muted)}.pv-sub.big{font-size:22px; color:var(--blue); font-weight:900}
+.pv-list{display:flex; flex-direction:column; gap:8px}
+.pv-li{display:flex; gap:10px; align-items:center; padding:6px; border:3px solid var(--ink); border-radius:12px; background:var(--card); opacity:.55; transition:all .3s}
+.pv-li.on{opacity:1; box-shadow:4px 4px 0 var(--ink); transform:translateX(4px)}
+.pv-li img,.pv-li>i{width:64px; height:44px; object-fit:cover; border-radius:8px; flex:none; background:var(--soft)}
+.pv-li b{display:block; font:800 17px var(--f-en)}.pv-li span{font-size:13px; font-weight:700}
+.pv-ctl{display:flex; justify-content:center; gap:18px; margin-top:12px}
+.pv-ctl button{width:52px; height:52px; border:3px solid var(--ink); border-radius:50%; background:var(--card); font-size:20px; box-shadow:3px 3px 0 var(--ink); color:var(--ink)}
+.pv-ctl .pp{width:64px; height:64px; background:var(--red); color:#fff; font-size:24px}
+.pv-chips{display:flex; gap:6px; justify-content:center; flex-wrap:wrap; margin-top:10px}
+.pv-chips button{min-width:38px; padding:4px 8px; border:2.5px solid var(--ink); border-radius:99px; background:var(--card); font-weight:900; font-size:13px; color:var(--ink)}
+.pv-chips button.on{background:var(--ink); color:var(--bg)}
+@media (max-height:700px){.pv-img{max-height:34vh}.pv-pat{font-size:28px}.pv-en{font-size:22px}}
+.pv-en b.v{color:var(--red); background:linear-gradient(transparent 60%, var(--card) 60%); padding:0 2px}

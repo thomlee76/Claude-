@@ -21,6 +21,9 @@ L[1] = {
   E("My flight just got delayed again.","Мой рейс только что снова задержали.","비행기가 방금 또 지연됐어요."),
   E("Sorry, what did you just say?","Прости, что ты сейчас сказал?","죄송한데, 방금 뭐라고 하셨어요?"),
   E("My mom just texted me.","Мама только что написала мне.","엄마한테서 방금 문자 왔어요."),
+  E("My sister just had a baby girl!","У сестры только что родилась дочка!","언니가 방금 딸을 낳았어요!"),
+  E("Oh no, we just missed the bus.","Ну вот, мы только что упустили автобус.","아, 방금 버스 놓쳤어요."),
+  E("I just ordered pizza for everyone.","Я только что заказал всем пиццу.","방금 다 같이 먹을 피자 시켰어요."),
  ],
  "dialogue": [
   D("A","Hey, where are you?","Ты где?","어디예요?"),
@@ -64,6 +67,9 @@ L[2] = {
   E("My son almost cried at the dentist.","Сын чуть не расплакался у стоматолога.","아들이 치과에서 울 뻔했어요."),
   E("We almost never see each other these days.","Мы сейчас почти не видимся.","요즘 우리 거의 못 만나요."),
   E("I almost didn't recognize you!","Я тебя еле узнал!","못 알아볼 뻔했어요!"),
+  E("I almost burned the rice again.","Я опять чуть не сжёг рис.","또 밥 태울 뻔했어요."),
+  E("Almost all the tickets are sold out.","Почти все билеты уже распроданы.","표가 거의 다 매진됐어요."),
+  E("I almost bought the same sneakers twice.","Я чуть не купил одни и те же кроссовки второй раз.","똑같은 운동화를 두 번 살 뻔했어요."),
  ],
  "dialogue": [
   D("A","You look out of breath.","Ты запыхался.","숨차 보이네요."),
@@ -107,6 +113,9 @@ L[3] = {
   E("The kids aren't even awake yet.","Дети ещё даже не проснулись.","애들이 아직 일어나지도 않았어요."),
   E("I didn't get my luggage yet.","Я ещё не получил багаж.","아직 짐을 못 찾았어요."),
   E("It's not even Wednesday yet, and I'm exhausted.","Ещё даже не среда, а я уже без сил.","아직 수요일도 안 됐는데 벌써 지쳤어요."),
+  E("I haven't packed my suitcase yet.","Я ещё не собрал чемодан.","아직 짐 안 쌌어요."),
+  E("Have you tried the new ramen place yet?","Ты уже был в новой раменной?","새로 생긴 라멘집 벌써 가 봤어요?"),
+  E("My headache hasn't gone away yet.","Голова до сих пор не прошла.","두통이 아직 안 나았어요."),
  ],
  "dialogue": [
   D("A","How's the new proposal going?","Как продвигается новое предложение?","새 제안서는 어떻게 돼 가요?"),
@@ -150,6 +159,9 @@ L[4] = {
   E("I'd barely sat down when the phone rang.","Я только сел, как зазвонил телефон.","앉자마자 전화가 울렸어요."),
   E("I can barely keep my eyes open.","У меня глаза слипаются.","눈이 자꾸 감겨요."),
   E("There was barely anyone at the booth today.","Сегодня у стенда почти никого не было.","오늘 부스에 사람이 거의 없었어요."),
+  E("I can barely read the menu without my glasses.","Без очков я еле разбираю меню.","안경 없이는 메뉴판이 거의 안 보여요."),
+  E("My grandma barely uses her smartphone.","Бабушка почти не пользуется смартфоном.","할머니는 스마트폰을 거의 안 쓰세요."),
+  E("This shirt barely fits me now.","Эта рубашка на мне теперь еле сходится.","이 셔츠 이제 겨우 들어가요."),
  ],
  "dialogue": [
   D("A","How was the trip to Tashkent?","Как съездил в Ташкент?","타슈켄트 출장 어땠어요?"),
@@ -193,6 +205,9 @@ L[5] = {
   E("I found this café by accident.","Я наткнулся на это кафе случайно.","이 카페는 우연히 발견했어요."),
   E("It wasn't by accident. He planned it.","Это было не случайно. Он всё спланировал.","우연이 아니었어요. 그 사람이 계획한 거예요."),
   E("I accidentally took someone else's suitcase.","Я случайно взял чужой чемодан.","실수로 남의 캐리어를 가져갔어요."),
+  E("I accidentally liked my ex's old photo.","Я случайно лайкнул старое фото бывшей.","실수로 전 여자친구 옛날 사진에 좋아요 눌렀어요."),
+  E("Sorry, I stepped on your foot by accident.","Простите, я нечаянно наступил вам на ногу.","죄송해요, 실수로 발을 밟았어요."),
+  E("I put salt in my coffee by accident.","Я случайно положил в кофе соль.","실수로 커피에 소금을 넣었어요."),
  ],
  "dialogue": [
   D("A","Why did I get your hotel booking?","Почему мне пришло твоё бронирование отеля?","왜 저한테 호텔 예약 메일이 왔죠?"),
@@ -236,6 +251,9 @@ L[6] = {
   E("He forgot to sign the delivery form.","Он забыл подписать акт приёмки.","그 사람이 인수증에 서명하는 걸 깜빡했어요."),
   E("I forgot to change money at the airport.","Я забыл поменять деньги в аэропорту.","공항에서 환전하는 걸 깜빡했어요."),
   E("I keep forgetting to water the plants.","Я всё время забываю полить цветы.","화분에 물 주는 걸 자꾸 깜빡해요."),
+  E("I forgot to turn off the stove!","Я забыла выключить плиту!","가스레인지 끄는 걸 깜빡했어요!"),
+  E("We forgot to book a table for tonight.","Мы забыли забронировать столик на вечер.","오늘 저녁 식당 예약하는 걸 깜빡했어요."),
+  E("Did you forget to pay the electric bill?","Ты что, забыл оплатить счёт за свет?","전기 요금 내는 거 잊어버렸어요?"),
  ],
  "dialogue": [
   D("A","Did you send the price list to the distributor?","Ты отправил прайс дистрибьютору?","대리점에 가격표 보냈어요?"),
@@ -279,6 +297,9 @@ L[7] = {
   E("No wonder it was so cheap. It's used.","Понятно, почему так дёшево — оно б/у.","어쩐지 싸더라. 중고였네요."),
   E("It's a six-hour time difference. No wonder you can't sleep.","Разница шесть часов. Неудивительно, что не спится.","시차가 6시간이네요. 어쩐지 잠이 안 오더라."),
   E("They're brothers? No wonder they look alike.","Они братья? То-то они так похожи.","형제예요? 어쩐지 닮았더라."),
+  E("You ran a marathon yesterday? No wonder you're limping.","Ты вчера бежал марафон? Неудивительно, что хромаешь.","어제 마라톤 뛰었어요? 어쩐지 다리를 절더라고요."),
+  E("Your phone's from 2015? No wonder it's so slow.","Твоему телефону с 2015 года? То-то он так тормозит.","그 폰 2015년 거예요? 어쩐지 너무 느리더라고요."),
+  E("No wonder the line is so long. It's Black Friday.","Неудивительно, что такая очередь. Сегодня же Чёрная пятница.","어쩐지 줄이 엄청 길더라고요. 오늘 블랙프라이데이네요."),
  ],
  "dialogue": [
   D("A","You look exhausted.","Ты выглядишь вымотанным.","엄청 피곤해 보여요."),
@@ -322,6 +343,9 @@ L[8] = {
   E("It's a good thing you reminded me about the meeting.","Хорошо, что ты напомнил мне про встречу.","회의 있다고 알려 줘서 다행이에요."),
   E("Good thing the hotel had a spare charger.","Хорошо, что в отеле нашлась запасная зарядка.","호텔에 여분 충전기가 있어서 다행이었어요."),
   E("It's a good thing I didn't buy it. It went on sale.","Хорошо, что я его не купил — на него сделали скидку.","안 사길 잘했어요. 세일하더라고요."),
+  E("It's a good thing I wrote down the address.","Хорошо, что я записал адрес.","주소 적어 두길 잘했어요."),
+  E("Good thing you're here. I need some help.","Как хорошо, что ты здесь. Мне нужна помощь.","마침 와 줘서 다행이에요. 도움이 좀 필요하거든요."),
+  E("It's a good thing we didn't take the ferry. The sea was rough.","Хорошо, что мы не поплыли на пароме. Море штормило.","배 안 탄 게 다행이에요. 파도가 엄청 셌거든요."),
  ],
  "dialogue": [
   D("A","The highway is closed because of the snow.","Трассу закрыли из-за снега.","눈 때문에 고속도로가 통제됐대요."),
@@ -365,6 +389,9 @@ L[9] = {
   E("They finally signed the contract. It's about time!","Они наконец подписали контракт. Давно пора!","드디어 계약서에 사인했어요. 그럴 때도 됐죠!"),
   E("It's about time we updated our price list.","Нам давно пора обновить прайс-лист.","우리 가격표 업데이트할 때도 됐어요."),
   E("It's about time for a coffee break.","Самое время для кофе-брейка.","커피 한잔할 때가 됐네요."),
+  E("It's about time you cleaned your room.","Тебе давно пора убраться в комнате.","이제 방 좀 치울 때도 됐어요."),
+  E("The bus is finally here. About time!","Автобус наконец пришёл. Давно пора!","버스 드디어 왔네요. 진작 왔어야죠!"),
+  E("Isn't it about time you got a haircut?","Тебе не пора ли подстричься?","이제 머리 자를 때 되지 않았어요?"),
  ],
  "dialogue": [
   D("A","Guess what? Our distributor in Kazakhstan finally paid.","Угадай что? Наш дистрибьютор в Казахстане наконец заплатил.","있잖아요, 카자흐스탄 대리점이 드디어 돈을 보냈어요."),
@@ -408,6 +435,9 @@ L[10] = {
   E("I had a feeling you were in town.","Я так и подумал, что ты в городе.","왠지 네가 이 동네에 와 있을 것 같더라."),
   E("I have a feeling the kids broke something.","Чую, дети что-то разбили.","왠지 애들이 뭘 깬 것 같아요."),
   E("I have a feeling the client will ask for a discount.","Чувствую, клиент попросит скидку.","왠지 고객이 할인해 달라고 할 것 같아요."),
+  E("I have a feeling we'll win tonight.","У меня предчувствие, что сегодня мы выиграем.","오늘 밤엔 왠지 우리가 이길 것 같아요."),
+  E("I had a feeling you'd love this place.","Я так и знал, что тебе здесь понравится.","여기 마음에 들어 할 줄 알았어요."),
+  E("I have a bad feeling I left the iron on.","У меня нехорошее чувство, что я не выключил утюг.","다리미를 켜 놓고 나온 것 같아서 불안해요."),
  ],
  "dialogue": [
   D("A","The hospital still hasn't signed the order.","Больница так и не подписала заказ.","병원에서 아직도 주문서에 사인을 안 했어요."),
@@ -451,6 +481,9 @@ L[11] = {
   E("It was probably just a misunderstanding.","Скорее всего, это было просто недоразумение.","아마 그냥 오해였을 거예요."),
   E("The baby's crying? He's probably just hungry.","Малыш плачет? Наверное, просто проголодался.","아기가 울어요? 아마 그냥 배고파서 그럴 거예요."),
   E("It's probably just a scam email. Don't click it.","Скорее всего, это просто мошенническое письмо. Не нажимай.","아마 그냥 사기 메일일 거예요. 누르지 마세요."),
+  E("That noise? It's probably just the neighbors.","Этот шум? Наверное, это просто соседи.","그 소리요? 아마 그냥 이웃집일 거예요."),
+  E("It's probably just a bruise. Put some ice on it.","Наверное, это просто синяк. Приложи лёд.","아마 그냥 멍일 거예요. 얼음 좀 대 보세요."),
+  E("The car won't start? It's probably just the battery.","Машина не заводится? Наверное, просто аккумулятор.","차 시동이 안 걸려요? 아마 그냥 배터리 문제일 거예요."),
  ],
  "dialogue": [
   D("A","My stomach has been hurting since lunch.","У меня с обеда болит живот.","점심 먹고 나서부터 배가 아파요."),
@@ -494,6 +527,9 @@ L[12] = {
   E("Someone must have taken my umbrella.","Кто-то, видимо, взял мой зонт.","누가 제 우산을 가져갔나 봐요."),
   E("Where's the invoice? I must've deleted it.","Где счёт? Наверное, я его удалил.","인보이스가 어디 갔지? 제가 지웠나 봐요."),
   E("Your kids must have grown so much!","Твои дети, наверное, так выросли!","애들이 많이 컸겠네요!"),
+  E("The dog must have eaten my sandwich.","Похоже, собака съела мой бутерброд.","강아지가 제 샌드위치를 먹었나 봐요."),
+  E("I must have dropped my earring on the bus.","Я, наверное, уронила серёжку в автобусе.","버스에서 귀걸이를 떨어뜨렸나 봐요."),
+  E("The bakery must've closed early today.","Пекарня сегодня, видимо, рано закрылась.","그 빵집 오늘 일찍 문 닫았나 봐요."),
  ],
  "dialogue": [
   D("A","The shipment arrived at the hospital two days early.","Поставка пришла в больницу на два дня раньше.","장비가 병원에 이틀 일찍 도착했어요."),
@@ -537,6 +573,9 @@ L[13] = {
   E("I bet you can't eat the whole thing.","Спорим, ты всё не съешь.","그거 다 못 먹을걸요."),
   E("\"I'm never late.\" \"Yeah, I bet.\"","«Я никогда не опаздываю». — «Ну-ну, конечно».","\"저 절대 안 늦어요.\" \"네, 퍽이나요.\""),
   E("I bet your mom was so proud of you.","Твоя мама наверняка тобой гордилась.","어머니가 분명 자랑스러워하셨겠어요."),
+  E("I bet you've never tried durian.","Спорим, ты никогда не пробовал дуриан.","두리안은 한 번도 안 먹어 봤을걸요."),
+  E("I bet the beach is packed this weekend.","Наверняка на пляже в эти выходные толпы.","이번 주말엔 해변에 사람 엄청 많을걸요."),
+  E("You ran ten kilometers? I bet your legs hurt.","Ты пробежал десять километров? Ноги наверняка болят.","10킬로나 뛰었어요? 다리 엄청 아프겠네요."),
  ],
  "dialogue": [
   D("A","I just got back from a week in Mexico City.","Я только что вернулся из Мехико, был там неделю.","멕시코시티에서 일주일 있다가 방금 돌아왔어요."),
@@ -580,6 +619,9 @@ L[14] = {
   E("Nothing looked familiar after the renovation.","После ремонта ничего не узнать.","리모델링 후에는 하나도 못 알아보겠더라고요."),
   E("The voice on the phone sounded familiar.","Голос в трубке показался знакомым.","전화 목소리가 귀에 익었어요."),
   E("Are you familiar with the tender process here?","Вы знакомы с местной процедурой тендеров?","여기 입찰 절차 잘 아세요?"),
+  E("This street looks familiar. Did we already pass it?","Эта улица какая-то знакомая. Мы тут уже проходили?","이 길 왠지 눈에 익어요. 아까 지나온 거 아니에요?"),
+  E("Your perfume smells familiar.","Твои духи пахнут как-то знакомо.","향수 냄새가 왠지 익숙해요."),
+  E("Are you familiar with this part of town?","Ты хорошо знаешь этот район?","이 동네 잘 아세요?"),
  ],
  "dialogue": [
   D("A","Have you been to this restaurant before?","Ты был в этом ресторане раньше?","이 식당 와 본 적 있어요?"),
@@ -623,6 +665,9 @@ L[15] = {
   E("I don't think I've ever been to Peru.","По-моему, я никогда не был в Перу.","페루는 가 본 적 없는 것 같아요."),
   E("I think I've seen this model at another hospital.","Кажется, я видел эту модель в другой больнице.","이 모델 다른 병원에서 본 것 같아요."),
   E("I think I've told you this story already.","Кажется, я тебе уже рассказывал эту историю.","이 얘기 전에 한 것 같은데요."),
+  E("I think I've sprained my ankle.","Кажется, я подвернул ногу.","발목을 삔 것 같아요."),
+  E("I think we've taken a wrong turn.","Кажется, мы не туда свернули.","길을 잘못 든 것 같아요."),
+  E("I think I've had too much cake.","Кажется, я переел торта.","케이크를 너무 많이 먹은 것 같아요."),
  ],
  "dialogue": [
   D("A","Do you know Dr. Petrova from the city clinic?","Ты знаешь доктора Петрову из городской клиники?","시립 병원 페트로바 선생님 알아요?"),
@@ -666,6 +711,9 @@ L[16] = {
   E("I haven't slept this well in a while.","Я давно так хорошо не спал.","이렇게 푹 잔 거 오랜만이에요."),
   E("It's been a while since I played tennis.","Давненько я не играл в теннис.","테니스 치는 거 오랜만이에요."),
   E("My parents haven't traveled abroad in years.","Мои родители уже много лет не ездили за границу.","부모님이 해외여행 안 가신 지 몇 년 됐어요."),
+  E("I haven't ridden a bike in years.","Я сто лет не катался на велосипеде.","자전거 안 탄 지 몇 년 됐어요."),
+  E("We haven't watched a movie together in a while.","Мы давно не смотрели кино вместе.","우리 같이 영화 본 지 꽤 됐네요."),
+  E("I haven't laughed this hard in ages!","Я сто лет так не смеялся!","이렇게 웃어 본 게 진짜 오랜만이에요!"),
  ],
  "dialogue": [
   D("A","Hey, Jun! I haven't seen you in a while.","Привет, Джун! Давно тебя не видел.","준! 진짜 오랜만이에요."),
@@ -709,6 +757,9 @@ L[17] = {
   E("That reminds me, I need to call the distributor.","Кстати, вспомнил: мне нужно позвонить дистрибьютору.","아, 그러고 보니 대리점에 전화해야 돼요."),
   E("Can you remind me to send the invoice?","Можешь напомнить мне отправить счёт?","인보이스 보내라고 좀 알려 줄래요?"),
   E("Nothing here reminds me of the old neighborhood.","Здесь ничто не напоминает старый район.","여기는 옛날 동네 생각나는 게 하나도 없어요."),
+  E("This photo reminds me of our trip to Jeju.","Это фото напоминает мне о нашей поездке на Чеджу.","이 사진 보니까 제주도 여행 생각나요."),
+  E("Rainy days always remind me of my childhood.","Дождливые дни всегда напоминают мне детство.","비 오는 날엔 항상 어린 시절이 생각나요."),
+  E("Does he remind you of anyone?","Он тебе никого не напоминает?","저 사람 보면 누구 생각 안 나요?"),
  ],
  "dialogue": [
   D("A","How do you like the new office?","Как тебе новый офис?","새 사무실 어때요?"),
@@ -752,6 +803,9 @@ L[18] = {
   E("My job is kind of like being a translator and a salesman.","Моя работа — что-то вроде переводчика и продавца в одном лице.","제 일은 약간 통역사 겸 영업사원 같은 거예요."),
   E("It felt kind of like a family reunion.","Это было похоже на семейную встречу.","약간 가족 모임 같은 분위기였어요."),
   E("Ssireum is kind of like Korean wrestling.","Ссырым — это что-то вроде корейской борьбы.","씨름은 약간 한국식 레슬링 같은 거예요."),
+  E("Pickleball is kind of like tennis, but slower.","Пиклбол — это что-то вроде тенниса, только медленнее.","피클볼은 테니스랑 비슷한데 좀 더 느려요."),
+  E("Kimchi stew is kind of like borscht for Koreans.","Кимчи-ччигэ для корейцев — это что-то вроде борща.","김치찌개는 한국 사람한테 보르시 같은 거예요."),
+  E("This café is kind of like a library with coffee.","Это кафе — что-то вроде библиотеки с кофе.","이 카페는 커피 파는 도서관 같은 곳이에요."),
  ],
  "dialogue": [
   D("A","So what does a flat panel detector do?","Так что делает плоскопанельный детектор?","그럼 평판 디텍터는 뭘 하는 거예요?"),
@@ -795,6 +849,9 @@ L[19] = {
   E("We've never had such a busy month.","У нас никогда не было такого загруженного месяца.","이렇게 바쁜 달은 처음이에요."),
   E("I'd never eaten such spicy food before that trip.","До той поездки я никогда не ел такой острой еды.","그 출장 전에는 이렇게 매운 음식을 먹어 본 적이 없었어요."),
   E("This is the best hotel I've ever stayed at.","Это лучший отель, в котором я когда-либо жил.","지금까지 묵어 본 호텔 중에 최고예요."),
+  E("I've never seen my dad so angry.","Я никогда не видел папу таким злым.","아빠가 그렇게 화내시는 건 처음 봤어요."),
+  E("I've never eaten such a huge burger.","Я никогда не ел такого огромного бургера.","이렇게 큰 햄버거는 처음 먹어 봐요."),
+  E("We've never had this much rain in November.","У нас ещё никогда не было столько дождей в ноябре.","11월에 이렇게 비가 많이 온 건 처음이에요."),
  ],
  "dialogue": [
   D("A","How was the hospital in Seoul?","Как тебе больница в Сеуле?","서울 병원은 어땠어요?"),
@@ -838,6 +895,9 @@ L[20] = {
   E("It must be really late in Korea by now.","В Корее, наверное, уже совсем поздно.","한국은 지금쯤 엄청 늦은 시간이겠네요."),
   E("Your daughter must be in high school by now.","Твоя дочь, наверное, уже в старших классах.","따님이 지금쯤 고등학생이겠네요."),
   E("The meeting must be over by now.","Совещание, наверное, уже закончилось.","회의는 지금쯤 끝났겠네요."),
+  E("The pizza must be cold by now.","Пицца, наверное, уже остыла.","피자 지금쯤 다 식었겠어요."),
+  E("Grandma must be worried sick by now.","Бабушка, наверное, уже места себе не находит.","할머니가 지금쯤 엄청 걱정하고 계실 거예요."),
+  E("The concert must have started by now.","Концерт, наверное, уже начался.","콘서트 지금쯤 시작했겠네요."),
  ],
  "dialogue": [
   D("A","Did Sergei leave for the airport?","Сергей уехал в аэропорт?","세르게이 공항으로 출발했어요?"),

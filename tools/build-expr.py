@@ -6,9 +6,9 @@
   content/expr/toc.json         — оглавление книги (pattern, ko, page — цитата из книги)
   content/expr/src/lessons_*.py — уроки L[day] = {...}, написаны самостоятельно
 
-Проверяет: 6 examples + 6 more, 4 реплики диалога (ровно одна you=True),
+Проверяет: 6 examples + 9 more, 4 реплики диалога (ровно одна you=True),
 3 notes, 2 задания (build + pick), непустые key и переводы, нет повторов,
-ключевые слова урока встречаются хотя бы в 8 из 12 примеров.
+ключевые слова урока встречаются хотя бы в 10 из 15 примеров.
 """
 import glob, importlib, json, os, re, sys
 
@@ -36,7 +36,7 @@ for day, b in sorted(lessons.items()):
     tag = 'Day %d' % day
     if day not in days:
         errors.append('%s: нет в оглавлении' % tag); continue
-    for key, n in (('examples', 6), ('more', 6), ('dialogue', 4), ('notes', 3), ('quiz', 2)):
+    for key, n in (('examples', 6), ('more', 9), ('dialogue', 4), ('notes', 3), ('quiz', 2)):
         if len(b.get(key, [])) != n:
             errors.append('%s: %s — %d вместо %d' % (tag, key, len(b.get(key, [])), n))
     keys = b.get('key') or []
@@ -59,8 +59,8 @@ for day, b in sorted(lessons.items()):
     if keys:
         rx = re.compile('|'.join(re.escape(k) for k in keys), re.I)
         hits = sum(1 for e in b.get('examples', []) + b.get('more', []) if rx.search(e['en']))
-        if hits < 8:
-            errors.append('%s: key %s встречается только в %d из 12 примеров' % (tag, keys, hits))
+        if hits < 10:
+            errors.append('%s: key %s встречается только в %d из 15 примеров' % (tag, keys, hits))
     types = sorted(q.get('type') for q in b.get('quiz', []))
     if types != ['build', 'pick']:
         errors.append('%s: нужно одно задание build и одно pick, есть %s' % (tag, types))
@@ -78,6 +78,14 @@ if errors:
         print('  ' + e)
     sys.exit(1)
 
+# картинки уроков (docs/duo/img/e-NNN.jpg, нарезка tools/cut-expr-grid.py)
+for d in toc['days']:
+    img = 'img/e-%03d.jpg' % d['day']
+    if os.path.exists(os.path.join(ROOT, 'docs/duo', img)):
+        d['image'] = img
+    else:
+        d.pop('image', None)
+
 out_dir = os.path.join(ROOT, 'docs/duo')
 os.makedirs(out_dir, exist_ok=True)
 js = ("/* Автогенерируемый файл — правьте content/expr/* и запускайте tools/build-expr.py */\n"
@@ -87,4 +95,4 @@ js = ("/* Автогенерируемый файл — правьте content/e
       "window.EXPR_LESSONS=" + json.dumps({str(k): v for k, v in sorted(lessons.items())}, ensure_ascii=False) + ";\n")
 open(os.path.join(out_dir, 'expr-data.js'), 'w', encoding='utf-8').write(js)
 missing = [d for d in range(1, 101) if d not in lessons]
-print('docs/duo/expr-data.js — %d уроков из 100' % len(lessons) + ('' if not missing else ' (нет: %s)' % ', '.join(map(str, missing))))
+print('docs/duo/expr-data.js — %d уроков из 100, %d с картинкой' % (len(lessons), sum(1 for d in toc['days'] if d.get('image'))) + ('' if not missing else ' (нет: %s)' % ', '.join(map(str, missing))))

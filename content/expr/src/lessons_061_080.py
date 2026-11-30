@@ -21,6 +21,9 @@ L[61] = {
   E("Don't tell me you're sick again.","Неужели ты опять заболел?","설마 또 아픈 건 아니지?"),
   E("Don't tell me the shipment is stuck at customs.","Только не говори, что груз застрял на таможне.","설마 화물이 세관에 묶인 건 아니죠?"),
   E("Don't tell me you told Mom already.","Только не говори, что ты уже рассказал маме.","설마 벌써 엄마한테 말한 건 아니지?"),
+  E("Don't tell me the store is closed already.","Только не говори, что магазин уже закрыт.","설마 가게 벌써 문 닫은 건 아니지?"),
+  E("Don't tell me you forgot to buy the tickets.","Только не говори, что ты забыл купить билеты.","설마 표 사는 거 깜빡한 건 아니지?"),
+  E("Don't tell me you scratched my new car.","Только не говори, что ты поцарапал мою новую машину.","설마 내 새 차 긁은 건 아니지?"),
  ],
  "dialogue": [
   D("A","I have some bad news about the demo unit.","У меня плохие новости насчёт демо-аппарата.","데모 장비 관련해서 안 좋은 소식이 있어요."),
@@ -64,6 +67,9 @@ L[62] = {
   E("That can't have been easy for you.","Тебе наверняка было непросто.","그거 쉽지 않았을 텐데요."),
   E("The results can't be ready yet, can they?","Результаты ведь не могут быть уже готовы?","결과가 벌써 나왔을 리는 없잖아요?"),
   E("Your son can't be in college already!","Не может быть, что твой сын уже студент!","아드님이 벌써 대학생일 리가 없어요!"),
+  E("That can't be him. He's in Japan this week.","Это не может быть он. Он на этой неделе в Японии.","그 사람일 리가 없어. 이번 주에 일본에 있거든."),
+  E("This milk can't be bad. I just bought it.","Молоко не может быть прокисшим. Я его только что купил.","이 우유가 상했을 리가 없어. 방금 샀는데."),
+  E("The museum can't be closed on a Saturday.","Не может быть, чтобы музей был закрыт в субботу.","박물관이 토요일에 문을 닫을 리가 없어요."),
  ],
  "dialogue": [
   D("A","Our hotel costs four hundred dollars a night.","Наш отель стоит четыреста долларов за ночь.","우리 호텔이 1박에 400달러래요."),
@@ -107,6 +113,9 @@ L[63] = {
   E("Why is it so hard to wake up on Mondays?","Почему по понедельникам так тяжело вставать?","월요일엔 왜 이렇게 일어나기 힘들지?"),
   E("Why is it so important to finish today?","Почему так важно закончить именно сегодня?","오늘 꼭 끝내는 게 왜 그렇게 중요해요?"),
   E("Why is it so easy to gain weight on business trips?","Почему в командировках так легко набрать вес?","출장 가면 왜 이렇게 살이 잘 찌지?"),
+  E("Why is it so hard to find a parking spot?","Почему так трудно найти место для парковки?","주차 자리 찾기가 왜 이렇게 힘들지?"),
+  E("Why is it so noisy outside tonight?","Почему сегодня на улице так шумно?","오늘 밤에 밖이 왜 이렇게 시끄럽지?"),
+  E("Why was it so busy at the gym yesterday?","Почему вчера в спортзале было столько народу?","어제 헬스장에 왜 그렇게 사람이 많았지?"),
  ],
  "dialogue": [
   D("A","Why is it so humid today?","Почему сегодня так влажно?","오늘 왜 이렇게 습하지?"),
@@ -150,6 +159,9 @@ L[64] = {
   E("I was tired of the city, so I moved.","Мне надоел город, вот я и переехал.","도시 생활이 지겨워서 이사했어요."),
   E("Our client is tired of delays.","Клиенту надоели задержки.","고객사가 납기 지연에 지쳤어요."),
   E("I'm sick and tired of airport food.","Меня уже тошнит от еды в аэропортах.","공항 음식은 이제 진짜 지긋지긋해요."),
+  E("I'm tired of cleaning up after you.","Мне надоело за тобой убирать.","네 뒷정리하는 거 이제 지겨워."),
+  E("My wife is tired of my snoring.","Жене надоел мой храп.","아내가 제 코골이에 질렸대요."),
+  E("I'm tired of paying so much for gas.","Мне надоело столько платить за бензин.","기름값을 이렇게 많이 내는 거 지겨워요."),
  ],
  "dialogue": [
   D("A","Want to get burgers again tonight?","Опять бургеры сегодня вечером?","오늘 저녁에도 버거 먹을래요?"),
@@ -193,6 +205,9 @@ L[65] = {
   E("Didn't you say you wanted to come with us?","Ты же говорил, что хочешь с нами?","우리랑 같이 가고 싶다고 하지 않았어?"),
   E("Didn't they say the price would stay the same?","Они же говорили, что цена не изменится?","가격 그대로 간다고 하지 않았어요?"),
   E("Didn't you say Dad was coming tomorrow?","Ты же говорил, что папа приезжает завтра?","아빠 내일 오신다고 하지 않았어?"),
+  E("Didn't you say you were on a diet?","Ты же говорил, что сидишь на диете?","너 다이어트 중이라고 하지 않았어?"),
+  E("Didn't she say the party started at seven?","Она же говорила, что вечеринка в семь?","걔가 파티 7시에 시작한다고 하지 않았어?"),
+  E("Didn't you say you'd already booked the tickets?","Ты же говорил, что уже забронировал билеты?","표 벌써 예매했다고 하지 않았어?"),
  ],
  "dialogue": [
   D("A","I'm heading home. See you tomorrow.","Я домой. До завтра.","저 먼저 들어갈게요. 내일 봐요."),
@@ -236,6 +251,9 @@ L[66] = {
   E("What kind of supplier ignores emails for two weeks?","Что за поставщик две недели не отвечает на письма?","무슨 공급업체가 2주 동안 메일을 무시해요?"),
   E("What kind of driver doesn't stop for an ambulance?","Какой водитель не уступает дорогу скорой?","무슨 운전자가 구급차가 와도 안 비켜요?"),
   E("What kind of guest leaves without saying goodbye?","Что за гость уходит не попрощавшись?","무슨 손님이 인사도 없이 가요?"),
+  E("What kind of shop closes at noon on Saturday?","Что за магазин закрывается в субботу в полдень?","무슨 가게가 토요일 정오에 문을 닫아요?"),
+  E("What kind of dog owner doesn't clean up after their dog?","Что за хозяин не убирает за своей собакой?","무슨 견주가 개똥도 안 치워요?"),
+  E("What kind of doctor doesn't listen to patients?","Что за врач не слушает пациентов?","무슨 의사가 환자 말을 안 들어요?"),
  ],
  "dialogue": [
   D("A","My neighbor parked in my spot again.","Сосед опять встал на моё место.","옆집 사람이 또 제 자리에 주차했어요."),
@@ -279,6 +297,9 @@ L[67] = {
   E("Who would want to sit through this presentation?","Кому захочется высидеть эту презентацию?","누가 이 발표를 끝까지 듣고 싶겠어요?"),
   E("Who would've thought it'd sell so well?","Кто бы мог подумать, что это так хорошо продастся?","이게 이렇게 잘 팔릴 줄 누가 알았겠어요?"),
   E("Who would buy equipment without a warranty?","Кто купит оборудование без гарантии?","누가 보증도 없는 장비를 사겠어요?"),
+  E("Who would go swimming in this weather?","Кто пойдёт купаться в такую погоду?","이런 날씨에 누가 수영하러 가요?"),
+  E("Who would put pineapple on a hot dog?","Кто кладёт ананас в хот-дог?","누가 핫도그에 파인애플을 넣어요?"),
+  E("Who would read a thousand-page novel on vacation?","Кто станет читать в отпуске роман на тысячу страниц?","누가 휴가 가서 천 페이지짜리 소설을 읽어요?"),
  ],
  "dialogue": [
   D("A","Look at this jacket. It's two thousand dollars.","Смотри, куртка. Две тысячи долларов.","이 재킷 좀 봐요. 2천 달러래요."),
@@ -322,6 +343,9 @@ L[68] = {
   E("Why don't you just see a doctor?","Сходил бы ты просто к врачу.","그냥 병원에 가 보지 그래요?"),
   E("Why didn't you just say so?","Почему ты сразу так не сказал?","그럼 그냥 그렇다고 말하지 그랬어요?"),
   E("Why don't you just send them the old price list?","Почему бы не отправить им старый прайс?","그냥 예전 가격표를 보내 주지 그래요?"),
+  E("Why don't we just eat at home tonight?","Может, просто поужинаем сегодня дома?","오늘 저녁은 그냥 집에서 먹을까?"),
+  E("Why don't you just return it to the store?","Почему бы просто не вернуть его в магазин?","그냥 가게에 반품하지 그래?"),
+  E("Why don't you just take the day off?","Почему бы тебе просто не взять выходной?","그냥 하루 쉬지 그래?"),
  ],
  "dialogue": [
   D("A","My flight got canceled and the next one is tomorrow.","Мой рейс отменили, следующий только завтра.","비행기가 취소됐는데 다음 편이 내일이에요."),
@@ -365,6 +389,9 @@ L[69] = {
   E("That was because the flight was overbooked.","Это было из-за того, что на рейс продали лишние билеты.","항공편이 오버부킹돼서 그랬던 거예요."),
   E("That's because the kids were up all night.","Это потому, что дети не спали всю ночь.","애들이 밤새 안 자서 그래요."),
   E("It's not you. That's because I'm stressed.","Дело не в тебе. Это потому, что я на нервах.","너 때문이 아니야. 내가 스트레스받아서 그래."),
+  E("That's because you drank coffee at night.","Это потому, что ты пил кофе на ночь.","그건 밤에 커피를 마셔서 그래."),
+  E("That's because the store is having a big sale.","Это потому, что в магазине большая распродажа.","그건 가게에서 큰 세일을 해서 그래요."),
+  E("That's because you didn't add any salt.","Это потому, что ты совсем не посолил.","그건 소금을 하나도 안 넣어서 그래."),
  ],
  "dialogue": [
   D("A","The client sounded really cold on the phone.","Клиент по телефону был какой-то холодный.","고객이 통화할 때 엄청 냉랭하던데요."),
@@ -408,6 +435,9 @@ L[70] = {
   E("This is why I don't eat street food before a flight.","Вот поэтому я не ем уличную еду перед вылетом.","이래서 비행기 타기 전엔 길거리 음식 안 먹어요."),
   E("Is this why you didn't answer my calls?","Так вот почему ты не отвечал на звонки?","이래서 내 전화 안 받은 거야?"),
   E("This is why regular maintenance matters.","Вот почему так важно регулярное обслуживание.","이래서 정기 점검이 중요한 거예요."),
+  E("This is why I always check the weather first.","Вот поэтому я всегда сначала смотрю прогноз.","이래서 항상 날씨부터 확인하는 거야."),
+  E("This is why we should've booked a table.","Вот поэтому надо было забронировать столик.","이래서 테이블을 예약했어야 했다니까."),
+  E("This is why I never shop when I'm hungry.","Вот поэтому я никогда не хожу в магазин голодным.","이래서 배고플 때는 절대 장 보러 안 가요."),
  ],
  "dialogue": [
   D("A","Oh no, my phone died and I don't have a charger.","Ой, телефон сел, а зарядки нет.","아, 휴대폰 꺼졌는데 충전기가 없어요."),
@@ -451,6 +481,9 @@ L[71] = {
   E("Does this mean I can't check in until three?","Это значит, заселиться можно только в три?","그럼 세 시까지 체크인이 안 된다는 거예요?"),
   E("Does that mean he's feeling better?","Значит, ему уже лучше?","그럼 그분 좀 나아졌다는 거예요?"),
   E("Doesn't that mean we'll miss the deadline?","Разве это не значит, что мы не успеем к сроку?","그럼 마감을 못 맞춘다는 거 아니에요?"),
+  E("Does that mean the pool is closed today?","Это значит, что бассейн сегодня закрыт?","그럼 오늘 수영장 문 닫은 거예요?"),
+  E("Does that mean I need surgery?","Это значит, что мне нужна операция?","그럼 저 수술해야 한다는 거예요?"),
+  E("Does this mean we're not going camping?","Это значит, что мы не едем в поход?","그럼 우리 캠핑 안 가는 거야?"),
  ],
  "dialogue": [
   D("A","The factory will be closed next week for the holidays.","На следующей неделе завод закрыт на праздники.","다음 주에 공장이 연휴라 문을 닫아요."),
@@ -494,6 +527,9 @@ L[72] = {
   E("Just because I travel a lot doesn't mean I like flying.","Я много езжу, но это не значит, что я люблю летать.","출장이 많다고 해서 비행기 타는 걸 좋아하는 건 아니에요."),
   E("Just because you can doesn't mean you should.","Если можешь — не значит, что нужно.","할 수 있다고 해서 꼭 해야 하는 건 아니야."),
   E("Just because the test was negative doesn't mean you're fine.","Отрицательный тест ещё не значит, что ты здоров.","검사가 음성이라고 해서 괜찮은 건 아니에요."),
+  E("Just because it's on sale doesn't mean you need it.","Если вещь со скидкой, это ещё не значит, что она тебе нужна.","세일한다고 해서 꼭 필요한 건 아니야."),
+  E("Just because we're brothers doesn't mean we get along.","То, что мы братья, ещё не значит, что мы ладим.","형제라고 해서 사이가 좋은 건 아니에요."),
+  E("Just because it's sunny doesn't mean it's warm.","Если светит солнце, это ещё не значит, что тепло.","해가 났다고 해서 따뜻한 건 아니에요."),
  ],
  "dialogue": [
   D("A","He hasn't replied in two days. He must hate my proposal.","Он два дня не отвечает. Наверное, ему не понравилось моё предложение.","이틀째 답이 없어요. 제 제안이 엄청 마음에 안 드나 봐요."),
@@ -537,6 +573,9 @@ L[73] = {
   E("Am I being too cautious with this order?","Я слишком осторожничаю с этим заказом?","이번 주문에 제가 너무 신중한가요?"),
   E("I hope I'm not being too demanding.","Надеюсь, я не слишком много требую.","제가 너무 많이 요구하는 게 아니었으면 좋겠어요."),
   E("Do you think I'm being too impatient?","Думаешь, я слишком нетерпелив?","내가 너무 조급한 것 같아?"),
+  E("Am I being too cheap about the gift?","Я слишком жмусь с подарком?","선물 고르면서 제가 너무 짜게 구는 건가요?"),
+  E("Sorry, am I being too nosy?","Извини, я слишком лезу не в своё дело?","미안, 내가 너무 꼬치꼬치 캐묻나?"),
+  E("Is she being too protective of her son?","Она не слишком опекает сына?","그분이 아들을 너무 과잉보호하는 건가요?"),
  ],
  "dialogue": [
   D("A","Why did you ask for a different room?","Почему ты попросил другой номер?","호텔 방은 왜 바꿔 달라고 했어요?"),
@@ -580,6 +619,9 @@ L[74] = {
   E("It wasn't like we had much time.","Времени у нас ведь было немного.","우리한테 시간이 많았던 것도 아니었잖아."),
   E("It's not like the flight is long.","Перелёт ведь недолгий.","비행시간이 긴 것도 아니잖아요."),
   E("Why worry? It's not like the deadline is tomorrow.","Зачем переживать? Срок ведь не завтра.","뭘 걱정해요? 마감이 내일인 것도 아닌데."),
+  E("It's not like we're going anywhere fancy.","Мы же не в шикарное место идём.","우리가 무슨 고급스러운 데 가는 것도 아니잖아."),
+  E("Take the last slice. It's not like I'm counting.","Бери последний кусок. Я же не считаю.","마지막 조각 먹어. 내가 세고 있는 것도 아니고."),
+  E("It wasn't like I ignored you on purpose.","Я же не нарочно тебя игнорировал.","내가 일부러 너를 무시한 것도 아니었잖아."),
  ],
  "dialogue": [
   D("A","I feel bad for missing your birthday dinner.","Мне стыдно, что я пропустил твой ужин на день рождения.","생일 저녁 못 가서 너무 미안해."),
@@ -623,6 +665,9 @@ L[75] = {
   E("I didn't mean to stay so long.","Я не собирался так задерживаться.","이렇게 오래 있으려던 건 아니었는데."),
   E("Did I upset you? I didn't mean to.","Я тебя расстроил? Я не хотел.","내가 속상하게 했어? 그러려던 건 아니었어."),
   E("I didn't mean to sound so negative in the meeting.","Я не хотел звучать так негативно на встрече.","회의에서 그렇게 부정적으로 들리게 하려던 건 아니었어요."),
+  E("Sorry, I didn't mean to step on your foot.","Простите, я не хотел наступить вам на ногу.","죄송해요, 발을 밟으려던 게 아니었어요."),
+  E("Sorry, I didn't mean to eat your leftovers.","Прости, я не нарочно доел твою еду.","미안, 네가 남겨 둔 음식 먹으려던 건 아니었어."),
+  E("She didn't mean to scare the baby.","Она не хотела напугать малыша.","걔가 아기를 놀라게 하려던 건 아니었어."),
  ],
  "dialogue": [
   D("A","Hey, you just spilled coffee on my notes!","Эй, ты только что пролил кофе на мои записи!","야, 방금 내 노트에 커피 쏟았잖아!"),
@@ -666,6 +711,9 @@ L[76] = {
   E("I didn't know what to say.","Я не знал, что сказать.","뭐라고 해야 할지 몰랐어요."),
   E("My wife didn't know I'd booked the trip.","Жена не знала, что я забронировал поездку.","아내는 제가 여행을 예약한 줄 몰랐어요."),
   E("I didn't know you were allergic to shellfish.","Я не знал, что у тебя аллергия на морепродукты.","갑각류 알레르기 있는 줄 몰랐어요."),
+  E("I didn't know you played the guitar.","Я не знал, что ты играешь на гитаре.","너 기타 치는 줄 몰랐어."),
+  E("Sorry, I didn't know this seat was taken.","Простите, я не знал, что это место занято.","죄송해요, 자리 있는 줄 몰랐어요."),
+  E("I didn't know where to get off the bus.","Я не знал, на какой остановке выходить.","버스에서 어디서 내려야 할지 몰랐어요."),
  ],
  "dialogue": [
   D("A","I'll be in Almaty next week for a trade show.","На следующей неделе я буду в Алматы на выставке.","다음 주에 전시회 때문에 알마티에 가요."),
@@ -709,6 +757,9 @@ L[77] = {
   E("I don't remember paying for the taxi.","Не помню, чтобы я платил за такси.","택시비 낸 기억이 없어요."),
   E("I don't remember being this tired after a flight.","Не помню, чтобы я так уставал после перелёта.","비행기 타고 이렇게 피곤했던 기억이 없어요."),
   E("My dad doesn't remember telling me that story.","Папа не помнит, что рассказывал мне эту историю.","아빠는 그 얘기를 나한테 해 준 기억이 없으시대."),
+  E("I don't remember parking here.","Не помню, чтобы я здесь парковался.","여기 주차한 기억이 없는데."),
+  E("Do you remember turning off the stove?","Ты точно помнишь, что выключил плиту?","가스레인지 끈 거 기억나?"),
+  E("She doesn't remember lending me that book.","Она не помнит, что давала мне эту книгу.","걔는 나한테 그 책 빌려준 걸 기억 못 해."),
  ],
  "dialogue": [
   D("A","You promised to give me a discount last time.","В прошлый раз вы обещали мне скидку.","지난번에 할인해 주신다고 약속하셨잖아요."),
@@ -752,6 +803,9 @@ L[78] = {
   E("Do you have anything to read on the plane?","У тебя есть что почитать в самолёте?","비행기에서 읽을 거 있어요?"),
   E("I had something to pick up at the office.","Мне нужно было кое-что забрать в офисе.","사무실에서 가져올 게 있었어요."),
   E("Is there something to eat at home?","Дома есть что поесть?","집에 먹을 거 있어?"),
+  E("There's nothing to do in this town.","В этом городке совсем нечего делать.","이 동네는 할 게 하나도 없어."),
+  E("Can I get you something to drink?","Принести тебе что-нибудь попить?","마실 거 좀 갖다줄까?"),
+  E("Do you have anything to help with a headache?","У вас есть что-нибудь от головной боли?","두통에 듣는 거 있어요?"),
  ],
  "dialogue": [
   D("A","Are you free after lunch? I have something to discuss with you.","Ты свободен после обеда? Мне надо кое-что с тобой обсудить.","점심 먹고 시간 돼요? 상의할 게 있어요."),
@@ -795,6 +849,9 @@ L[79] = {
   E("I had nothing left after paying rent.","После оплаты аренды у меня ничего не осталось.","월세 내고 나니 남은 게 없었어요."),
   E("You have three days of vacation left this year.","У тебя в этом году осталось три дня отпуска.","올해 휴가 3일 남았어요."),
   E("Is there any cake left?","Торт ещё остался?","케이크 남은 거 있어?"),
+  E("How many pages do you have left?","Сколько страниц тебе осталось?","몇 페이지 남았어?"),
+  E("There are only two tickets left for Saturday.","На субботу осталось всего два билета.","토요일 표가 두 장밖에 안 남았어요."),
+  E("I have no energy left after the gym.","После спортзала у меня совсем не осталось сил.","헬스하고 나니까 힘이 하나도 안 남았어요."),
  ],
  "dialogue": [
   D("A","How many vacation days do you have left?","Сколько у тебя осталось дней отпуска?","휴가 며칠 남았어요?"),
@@ -838,6 +895,9 @@ L[80] = {
   E("I only eat breakfast on weekends.","Я завтракаю только по выходным.","아침은 주말에만 먹어요."),
   E("We're only staying for two nights.","Мы останемся всего на две ночи.","저희는 2박만 할 거예요."),
   E("My son only eats chicken and rice.","Мой сын ест только курицу и рис.","우리 아들은 닭고기랑 밥밖에 안 먹어요."),
+  E("This shirt was only ten dollars.","Эта рубашка стоила всего десять долларов.","이 셔츠 10달러밖에 안 했어요."),
+  E("I only need a minute of your time.","Мне нужна всего минута вашего времени.","딱 1분만 시간 내 주시면 돼요."),
+  E("The pharmacy is only open until six.","Аптека работает только до шести.","약국은 6시까지만 열어요."),
  ],
  "dialogue": [
   D("A","Can we grab lunch before the meeting?","Успеем пообедать до встречи?","회의 전에 점심 먹을 수 있을까요?"),

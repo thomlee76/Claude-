@@ -21,6 +21,9 @@ L[81] = {
   E("It'll take at least two weeks to ship.","Доставка займёт минимум две недели.","배송까지 최소 2주는 걸려요."),
   E("My knee still hurts, but at least I can walk.","Колено ещё болит, но хоть ходить могу.","무릎이 아직 아프긴 한데 그래도 걸을 수는 있어요."),
   E("At least the kids had fun.","Зато дети повеселились.","그래도 애들은 재밌게 놀았잖아요."),
+  E("The concert was sold out, but at least we got dinner.","Билетов на концерт не было, зато мы поужинали.","콘서트는 매진됐지만 그래도 저녁은 먹었잖아요."),
+  E("I failed my driving test, but at least I passed the written part.","Вождение я завалил, зато теорию сдал.","운전면허 시험은 떨어졌지만 그래도 필기는 붙었어요."),
+  E("The shoes were pricey, but at least they're comfortable.","Туфли дорогие, зато удобные.","신발이 좀 비쌌지만 그래도 편해요."),
  ],
  "dialogue": [
   D("A","Our meeting with the hospital got canceled again.","Встречу с больницей опять отменили.","병원이랑 하기로 한 미팅이 또 취소됐어요."),
@@ -64,6 +67,9 @@ L[82] = {
   E("If I'm not lucky, I might miss my connection.","Если не повезёт, могу опоздать на пересадку.","운이 없으면 환승 비행기를 놓칠 수도 있어요."),
   E("If I'm lucky, I might meet the hospital director.","Если повезёт, встречусь с главврачом.","잘하면 병원장님을 만날 수도 있겠어요."),
   E("If we're lucky, it might not rain tomorrow.","Если повезёт, завтра дождя не будет.","잘하면 내일 비가 안 올 수도 있겠어요."),
+  E("If we're lucky, we might find a parking spot nearby.","Если повезёт, найдём парковку поблизости.","잘하면 근처에 주차 자리 찾을 수도 있겠어요."),
+  E("If I'm lucky, I might win tickets to the game.","Если повезёт, выиграю билеты на матч.","잘하면 경기 티켓에 당첨될 수도 있겠어요."),
+  E("If I'm lucky, my cold might be gone by the weekend.","Если повезёт, к выходным простуда пройдёт.","잘하면 주말쯤엔 감기가 다 나을 수도 있겠어요."),
  ],
  "dialogue": [
   D("A","When are you coming back from Almaty?","Когда возвращаешься из Алматы?","알마티에서 언제 돌아와요?"),
@@ -107,6 +113,9 @@ L[83] = {
   E("Let's see if the medicine helps.","Посмотрим, поможет ли лекарство.","약이 효과가 있는지 한번 봐요."),
   E("Let's see if the kids want to come.","Давай спросим, хотят ли дети пойти.","애들도 가고 싶어 하는지 한번 봐요."),
   E("Let me see if there's an earlier flight.","Сейчас посмотрю, есть ли рейс пораньше.","더 이른 비행기가 있는지 한번 볼게요."),
+  E("Let's see if this jacket comes in a smaller size.","Давай посмотрим, есть ли эта куртка на размер меньше.","이 재킷 더 작은 사이즈 있는지 한번 봐요."),
+  E("Let me see if my sister can babysit on Saturday.","Сейчас узнаю, сможет ли сестра посидеть с детьми в субботу.","토요일에 동생이 애들 봐줄 수 있는지 한번 알아볼게요."),
+  E("Let's see if the museum is free on Sundays.","Давай посмотрим, бесплатный ли музей по воскресеньям.","일요일에 박물관이 무료인지 한번 봐요."),
  ],
  "dialogue": [
   D("A","The printer isn't working again.","Принтер опять не работает.","프린터가 또 안 돼요."),
@@ -150,6 +159,9 @@ L[84] = {
   E("You might as well stay for dinner.","Оставайся уж на ужин.","온 김에 저녁 먹고 가."),
   E("The meeting got canceled, so I might as well go home early.","Встречу отменили, так что пойду домой пораньше.","회의가 취소됐으니 그냥 일찍 퇴근하지 뭐."),
   E("If it's broken anyway, we might as well replace it.","Раз оно всё равно сломано, давай заменим.","어차피 고장 난 거면 그냥 교체하죠."),
+  E("It's already noon. We might as well have lunch here.","Уже полдень. Можно и пообедать здесь.","벌써 열두 시네요. 그냥 여기서 점심 먹고 가죠."),
+  E("The store's closed, so we might as well head home.","Магазин закрыт, так что можно и домой.","가게 문 닫았으니 그냥 집에 가지 뭐."),
+  E("I'm already wet. I might as well jump in the pool.","Я и так весь мокрый. Можно и в бассейн прыгнуть.","어차피 다 젖었으니 그냥 수영장에 뛰어들지 뭐."),
  ],
  "dialogue": [
   D("A","Ugh, the last bus just left.","Ну вот, последний автобус ушёл.","아, 막차 방금 떠났어요."),
@@ -193,6 +205,9 @@ L[85] = {
   E("Could you recommend a reliable service engineer?","Можете порекомендовать надёжного сервисного инженера?","믿을 만한 서비스 엔지니어 추천해 주실 수 있어요?"),
   E("Our distributor recommended us to the hospital.","Наш дистрибьютор порекомендовал нас больнице.","대리점에서 저희를 병원에 추천해 줬어요."),
   E("I recommend taking the express train to the airport.","Советую ехать в аэропорт на экспрессе.","공항까지는 급행열차 타는 걸 추천해요."),
+  E("Can you recommend a good book for the beach?","Посоветуешь хорошую книгу на пляж?","해변에서 읽을 만한 책 추천해 줄래요?"),
+  E("My dentist recommended a softer toothbrush.","Стоматолог посоветовал щётку помягче.","치과 선생님이 더 부드러운 칫솔을 추천해 줬어요."),
+  E("I'd recommend wearing comfortable shoes for the hike.","Советую надеть удобную обувь для похода.","등산 갈 때는 편한 신발 신는 걸 추천해요."),
  ],
  "dialogue": [
   D("A","I'm going to Seoul next month. Any tips?","Еду в Сеул в следующем месяце. Есть советы?","다음 달에 서울 가요. 팁 있어요?"),
@@ -236,6 +251,9 @@ L[86] = {
   E("If I were you, I'd see a doctor.","На твоём месте я бы сходил к врачу.","나라면 병원에 가 볼 것 같아."),
   E("I'd bring a jacket. It gets cold at night.","Я бы взял куртку. Ночью холодно.","나라면 재킷 챙길 것 같아요. 밤엔 추워지거든요."),
   E("I'd take the kids to the beach.","Я бы повёз детей на пляж.","나라면 애들 데리고 바다에 갈 것 같아요."),
+  E("If I were you, I'd buy the tickets now.","На твоём месте я бы купил билеты прямо сейчас.","나라면 지금 표 살 것 같아."),
+  E("I wouldn't eat that. It smells weird.","Я бы это не ел. Пахнет странно.","나라면 그거 안 먹을 것 같아. 냄새가 이상해."),
+  E("I'd ask your landlord to fix it.","Я бы попросил хозяина квартиры это починить.","나라면 집주인한테 고쳐 달라고 할 것 같아요."),
  ],
  "dialogue": [
   D("A","My client wants a bigger discount. What should I do?","Клиент хочет скидку побольше. Что делать?","고객이 할인을 더 해 달래요. 어떻게 하죠?"),
@@ -279,6 +297,9 @@ L[87] = {
   E("Slow down. You're going to miss something in the contract.","Не торопись, пропустишь что-нибудь в контракте.","천천히 봐요. 그러다 계약서에서 뭘 놓쳐요."),
   E("Slow down. You're going to break it.","Аккуратнее, сломаешь.","살살 해. 그러다 망가뜨려."),
   E("If you keep eating that fast, you're going to get a stomachache.","Если будешь так быстро есть, живот заболит.","그렇게 빨리 먹으면 배탈 나요."),
+  E("Slow down. You're going to run out of breath.","Не гони. Сейчас выдохнешься.","천천히 뛰어. 그러다 숨차."),
+  E("Slow down! You're going to scratch the car.","Потише! Машину поцарапаешь.","살살 해! 그러다 차 긁어."),
+  E("Slow down. You're going to cut your finger.","Не торопись. Палец порежешь.","천천히 썰어. 그러다 손 베여."),
  ],
  "dialogue": [
   D("A","I have to finish these slides in ten minutes!","Мне надо доделать слайды за десять минут!","이 슬라이드 10분 안에 끝내야 돼요!"),
@@ -322,6 +343,9 @@ L[88] = {
   E("Do I have to show my return ticket?","Нужно показывать обратный билет?","돌아가는 항공권 보여 줘야 해요?"),
   E("Can I just take the medicine with water? Or do I have to eat first?","Можно просто запить водой? Или сначала надо поесть?","그냥 물이랑 먹어도 돼요? 아니면 꼭 밥 먹고 먹어야 해요?"),
   E("Can I just update the price? Or do I have to send a new quote?","Можно просто поправить цену? Или отправлять новое КП?","가격만 수정해도 돼요? 아니면 견적서를 새로 보내야 해요?"),
+  E("Can I just pay here? Or do I have to use the machine?","Можно просто оплатить здесь? Или обязательно через автомат?","그냥 여기서 계산해도 돼요? 아니면 꼭 기계로 해야 해요?"),
+  E("Can I just park here for five minutes?","Можно я просто постою здесь минут пять?","여기 그냥 5분만 주차해도 돼요?"),
+  E("Do I have to wear a helmet on these bikes?","На этих велосипедах обязательно надевать шлем?","이 자전거 탈 때 헬멧 꼭 써야 해요?"),
  ],
  "dialogue": [
   D("A","Good morning. How can I help you?","Доброе утро. Чем могу помочь?","안녕하세요. 무엇을 도와드릴까요?"),
@@ -365,6 +389,9 @@ L[89] = {
   E("What do I need to do next?","Что мне нужно сделать дальше?","다음엔 제가 뭘 하면 되죠?"),
   E("All we need to do is confirm the delivery date.","Нам осталось только подтвердить дату поставки.","납기일만 확정하면 돼요."),
   E("All you have to do is take one pill a day.","Нужно просто пить по одной таблетке в день.","하루에 한 알씩만 드시면 돼요."),
+  E("All you need to do is add hot water.","Нужно всего лишь залить горячей водой.","뜨거운 물만 부으면 돼요."),
+  E("All I need to do is book the hotel.","Мне осталось только забронировать отель.","이제 호텔만 예약하면 돼요."),
+  E("All you have to do is scan this QR code.","Нужно всего лишь отсканировать этот QR-код.","이 QR 코드만 찍으면 돼요."),
  ],
  "dialogue": [
   D("A","Is the new software hard to install?","Новую программу сложно установить?","새 소프트웨어 설치하기 어려워요?"),
@@ -408,6 +435,9 @@ L[90] = {
   E("Do you want to do the demo? Or should we ask the engineer?","Хочешь сам провести демонстрацию? Или попросим инженера?","데모 직접 할래요? 아니면 엔지니어한테 부탁할까요?"),
   E("Should we book the hotel near the hospital?","Может, забронируем отель рядом с больницей?","병원 근처 호텔로 예약할까요?"),
   E("Do you want to come with us? Or should we pick you up later?","Поедешь с нами? Или заедем за тобой позже?","우리랑 같이 갈래? 아니면 나중에 데리러 갈까?"),
+  E("Do you want to go hiking? Or should we just stay in?","Хочешь в поход? Или просто посидим дома?","등산 갈래요? 아니면 그냥 집에 있을까요?"),
+  E("Should we split the bill?","Давай разделим счёт?","나눠서 낼까요?"),
+  E("Do you want to drive? Or should we take the train?","Хочешь поехать на машине? Или поедем на поезде?","차로 갈래요? 아니면 기차 탈까요?"),
  ],
  "dialogue": [
   D("A","I'm starving. Do you want to grab lunch?","Умираю с голоду. Пообедаем?","배고파 죽겠어요. 점심 먹을래요?"),
@@ -451,6 +481,9 @@ L[91] = {
   E("Any of these dates are fine for the client.","Клиенту подходит любая из этих дат.","고객은 이 날짜들 중 아무 날이나 괜찮대요."),
   E("Any weekday is fine, but not Friday.","Любой будний день, только не пятница.","평일이면 아무 날이나 괜찮은데 금요일은 빼 주세요."),
   E("Any flight after noon is fine.","Подойдёт любой рейс после полудня.","오후 비행기면 아무거나 괜찮아요."),
+  E("Any brand is fine. Just get the cheapest one.","Любая марка подойдёт. Просто возьми самую дешёвую.","브랜드는 아무거나 괜찮아요. 그냥 제일 싼 걸로 사요."),
+  E("Any movie is fine, as long as it's not scary.","Любой фильм пойдёт, лишь бы не страшный.","무섭지만 않으면 아무 영화나 괜찮아요."),
+  E("Any toppings are fine except olives.","Любые начинки подойдут, кроме оливок.","올리브만 빼고 토핑은 아무거나 괜찮아요."),
  ],
  "dialogue": [
   D("A","What time should I pick you up?","Во сколько за тобой заехать?","몇 시에 데리러 갈까요?"),
@@ -494,6 +527,9 @@ L[92] = {
   E("Try to drink as much water as you can.","Старайся пить как можно больше воды.","물을 최대한 많이 마셔요."),
   E("I visit my parents as often as I can.","Навещаю родителей как можно чаще.","부모님을 최대한 자주 찾아뵈려고 해요."),
   E("Could you speak as slowly as possible?","Можете говорить как можно медленнее?","최대한 천천히 말씀해 주시겠어요?"),
+  E("I'll pay you back as soon as I can.","Верну тебе деньги, как только смогу.","최대한 빨리 갚을게."),
+  E("I packed as lightly as I could.","Я собрался как можно налегке.","짐을 최대한 가볍게 쌌어요."),
+  E("Hold on as tight as you can!","Держись как можно крепче!","최대한 꽉 잡아!"),
  ],
  "dialogue": [
   D("A","Is the report ready yet? The boss is asking.","Отчёт готов? Шеф спрашивает.","보고서 다 됐어요? 부장님이 찾으세요."),
@@ -537,6 +573,9 @@ L[93] = {
   E("Don't give up, no matter how difficult it gets.","Не сдавайся, как бы трудно ни стало.","아무리 힘들어져도 포기하지 마요."),
   E("No matter how small the order is, we take it seriously.","Каким бы маленьким ни был заказ, мы относимся к нему серьёзно.","주문이 아무리 작아도 저희는 신경 써서 처리해요."),
   E("No matter how old you get, you're still my baby.","Сколько бы тебе ни было лет, ты всё равно мой малыш.","네가 아무리 나이 들어도 여전히 내 아기야."),
+  E("No matter how cheap it is, I don't need it.","Как бы дёшево это ни было, мне это не нужно.","아무리 싸도 저는 필요 없어요."),
+  E("No matter how late it is, text me when you get home.","Как бы поздно ни было, напиши, когда доберёшься домой.","아무리 늦어도 집에 도착하면 문자해."),
+  E("No matter how much I practice, I can't hit the high notes.","Сколько бы я ни занимался, высокие ноты не беру.","아무리 연습해도 고음이 안 올라가요."),
  ],
  "dialogue": [
   D("A","You look exhausted.","Ты выглядишь вымотанным.","엄청 피곤해 보여요."),
@@ -580,6 +619,9 @@ L[94] = {
   E("The less sugar, the better for your health.","Чем меньше сахара, тем лучше для здоровья.","설탕은 적을수록 건강에 좋아요."),
   E("The closer the hotel is to the airport, the better.","Чем ближе отель к аэропорту, тем лучше.","호텔은 공항에서 가까울수록 좋아요."),
   E("The older I get, the more I miss my hometown.","Чем старше становлюсь, тем больше скучаю по родному городу.","나이가 들수록 고향이 더 그리워요."),
+  E("The warmer the weather, the better.","Чем теплее погода, тем лучше.","날씨는 따뜻할수록 좋아요."),
+  E("For a picnic, the more people, the better.","На пикник — чем больше народу, тем лучше.","피크닉은 사람이 많을수록 좋아요."),
+  E("The fresher the fish, the better the sushi.","Чем свежее рыба, тем вкуснее суши.","생선이 신선할수록 초밥이 맛있어요."),
  ],
  "dialogue": [
   D("A","When do you need the price list?","Когда нужен прайс-лист?","가격표 언제 필요하세요?"),
@@ -623,6 +665,9 @@ L[95] = {
   E("Was it harder than you thought?","Было сложнее, чем ты думал?","생각보다 어려웠어요?"),
   E("The kids got tired faster than I expected.","Дети устали быстрее, чем я ожидал.","애들이 생각보다 빨리 지쳤어요."),
   E("Recovery is taking longer than the doctor said.","Восстановление идёт дольше, чем говорил врач.","회복이 의사 말보다 오래 걸리고 있어요."),
+  E("The movie was funnier than I expected.","Фильм оказался смешнее, чем я ожидал.","영화가 생각보다 웃겼어요."),
+  E("My new phone was cheaper than I thought.","Новый телефон обошёлся дешевле, чем я думал.","새 휴대폰이 생각보다 쌌어요."),
+  E("The hiking trail was steeper than we thought.","Тропа оказалась круче, чем мы думали.","등산로가 생각보다 가팔랐어요."),
  ],
  "dialogue": [
   D("A","How was your first day in Mexico City?","Как прошёл первый день в Мехико?","멕시코시티에서 첫날 어땠어요?"),
@@ -666,6 +711,9 @@ L[96] = {
   E("The surgery wasn't as painful as I expected.","Операция была не такой болезненной, как я ожидал.","수술이 생각보다 안 아팠어요."),
   E("The new model isn't as heavy as I thought.","Новая модель не такая тяжёлая, как я думал.","새 모델이 생각보다 안 무겁네요."),
   E("The kids weren't as tired as I thought.","Дети устали не так сильно, как я думал.","애들이 생각보다 안 피곤해하더라고요."),
+  E("The line wasn't as long as I thought.","Очередь была не такая длинная, как я думал.","줄이 생각보다 안 길었어요."),
+  E("The movie wasn't as good as I expected.","Фильм оказался не таким хорошим, как я ожидал.","영화가 기대만큼 좋진 않았어요."),
+  E("My new neighbor isn't as loud as I thought.","Новый сосед не такой шумный, как я думал.","새 이웃이 생각보다 안 시끄러워요."),
  ],
  "dialogue": [
   D("A","How was the presentation?","Как прошла презентация?","발표 어땠어요?"),
@@ -709,6 +757,9 @@ L[97] = {
   E("I'm not used to driving on the left.","Я не привык ездить по левой стороне.","좌측 통행 운전이 익숙하지 않아요."),
   E("My kids are used to me traveling a lot.","Дети привыкли, что я часто в разъездах.","애들은 제가 출장을 자주 가는 데 익숙해요."),
   E("I used to smoke, but I quit.","Раньше я курил, но бросил.","예전엔 담배를 피웠는데 끊었어요."),
+  E("I'm not used to wearing glasses yet.","Я ещё не привык носить очки.","아직 안경 쓰는 게 익숙하지 않아요."),
+  E("My dog is used to riding in the car.","Моя собака привыкла ездить в машине.","우리 강아지는 차 타는 데 익숙해요."),
+  E("Have you gotten used to your new job?","Ты уже привык к новой работе?","새 직장에는 좀 익숙해졌어요?"),
  ],
  "dialogue": [
   D("A","Don't you get tired of all the business trips?","Не устаёшь от всех этих командировок?","출장 다니는 거 안 힘들어요?"),
@@ -752,6 +803,9 @@ L[98] = {
   E("The kids were surprisingly quiet in the car.","Дети в машине вели себя на удивление тихо.","애들이 차에서 의외로 조용했어요."),
   E("Surprisingly, my back feels better after the trip.","Как ни странно, после поездки спина болит меньше.","의외로 출장 다녀오니 허리가 좀 나아졌어요."),
   E("The new detector sold surprisingly well in Peru.","Новый детектор на удивление хорошо продавался в Перу.","새 디텍터가 페루에서 의외로 잘 팔렸어요."),
+  E("Surprisingly, the train was on time.","Как ни странно, поезд пришёл вовремя.","의외로 기차가 제시간에 왔어요."),
+  E("My grandma is surprisingly good with smartphones.","Бабушка на удивление ловко управляется со смартфоном.","우리 할머니는 의외로 스마트폰을 잘 다루세요."),
+  E("The dentist was surprisingly gentle.","Стоматолог был на удивление аккуратным.","치과 선생님이 의외로 살살 해 주셨어요."),
  ],
  "dialogue": [
   D("A","How was the food in Tashkent?","Как тебе еда в Ташкенте?","타슈켄트 음식은 어땠어요?"),
@@ -795,6 +849,9 @@ L[99] = {
   E("The kids were obviously bored.","Детям явно было скучно.","애들이 확실히 지루해하더라고요."),
   E("You're obviously not feeling well. Go home.","Тебе явно нехорошо. Иди домой.","확실히 몸이 안 좋아 보여요. 집에 가세요."),
   E("Obviously, I'll miss you while I'm away.","Конечно, я буду скучать, пока меня нет.","당연히 떨어져 있는 동안 보고 싶을 거야."),
+  E("Obviously, I'll pay for the broken glass.","Разумеется, я заплачу за разбитый стакан.","당연히 깨진 컵값은 제가 낼게요."),
+  E("The dog obviously wants to go for a walk.","Собака явно хочет гулять.","강아지가 확실히 산책 가고 싶어 하네요."),
+  E("She obviously didn't read my message.","Она явно не прочитала моё сообщение.","그 사람 확실히 제 메시지 안 읽었어요."),
  ],
  "dialogue": [
   D("A","Did you see Mark this morning? He looked terrible.","Видел Марка утром? Выглядел ужасно.","오늘 아침에 마크 봤어요? 상태가 안 좋아 보이던데."),
@@ -838,6 +895,9 @@ L[100] = {
   E("Cook the chicken thoroughly.","Курицу нужно как следует прожарить.","닭고기는 완전히 익혀요."),
   E("The doctor was very thorough.","Врач всё очень тщательно проверил.","의사 선생님이 정말 꼼꼼하셨어요."),
   E("I thoroughly enjoyed the trip.","Поездка мне очень понравилась.","여행 정말 즐거웠어요."),
+  E("Rinse the vegetables thoroughly before cooking.","Перед готовкой тщательно промойте овощи.","요리하기 전에 채소를 꼼꼼하게 씻어요."),
+  E("I always check the reviews thoroughly before booking.","Перед бронированием я всегда тщательно читаю отзывы.","예약하기 전에 항상 후기를 꼼꼼하게 확인해요."),
+  E("Dry your hair thoroughly, or you'll catch a cold.","Хорошенько просуши волосы, а то простудишься.","머리 잘 말려, 안 그러면 감기 걸려."),
  ],
  "dialogue": [
   D("A","The hospital sent back our proposal with questions.","Больница вернула наше предложение с вопросами.","병원에서 질문이랑 같이 제안서를 돌려보냈어요."),

@@ -149,7 +149,10 @@ var UI = {
   cardsN:     ["%1", "%1장"],
   nextStep:   ["Дальше →", "다음 단계 →"],
   st_intro:   ["Выражение и цитата из книги", "표현 · 책 인용"],
-  st_ex:      ["Model Examples · 12 фраз", "Model Examples · 12문장"],
+  st_ex:      ["Model Examples · 15 фраз", "Model Examples · 15문장"],
+  video:      ["🎬 Видео главы %1", "🎬 챕터 %1 영상"],
+  videoHint:  ["~%1 мин · обзор → уроки → повторение", "약 %1분 · 개요 → 레슨 → 복습"],
+  lessonVid:  ["🎬 Видео с этого урока", "🎬 이 레슨부터 영상"],
   st_talk:    ["Small Talk", "Small Talk"],
   st_notes:   ["Further Studies", "Further Studies"],
   st_quiz:    ["Тест", "테스트"]
@@ -378,7 +381,7 @@ function viewToday() {
     (st ? '<span class="sticker tilt">🔥 ' + ui("streakN", st) + "</span>" : '<span class="sticker tilt">✏️ ' + ui("letsGo") + "</span>") +
     '<h1 class="title">' + title + "</h1>" +
     '<div class="date">' + esc(humanDate()) + "</div>" +
-    todayCard("verb") + todayCard("expr") +
+    todayCard("verb") + todayCard("expr") + videoBtn(chapterOf("expr", currentDay("expr")).n) +
     '<div class="bars b">' +
       '<div class="bar"><span>' + ui("cVerb") + "</span>" + segBars(doneCount("verb"), "r") + "<b>" + doneCount("verb") + "</b></div>" +
       '<div class="bar"><span>' + ui("cExpr") + "</span>" + segBars(doneCount("expr"), "bl") + "<b>" + doneCount("expr") + "</b></div>" +
@@ -401,7 +404,8 @@ function viewMap() {
   }
   Object.keys(chs).forEach(function (k) {
     var ch = chs[k];
-    html += '<div class="chap"><span class="sticker sm">' + ui("chapterN", k) + "</span> <b>" + esc(t(ch)) + "</b> <small>DAY " + ch.from + "–" + ch.to + "</small></div>";
+    html += '<div class="chap"><span class="sticker sm">' + ui("chapterN", k) + "</span> <b>" + esc(t(ch)) + "</b> <small>DAY " + ch.from + "–" + ch.to + "</small>" +
+      (id === "expr" ? ' <button class="sticker sm on blue vchip" data-video="' + k + '">🎬</button>' : "") + "</div>";
     if (id === "verb") {
       while (i < days.length && days[i].day <= ch.to) {
         var verb = days[i].verb, group = [];
@@ -517,7 +521,9 @@ function renderLesson() {
       var yv = ytVerb(n);
       html += '<div class="scene b"><img src="' + esc((window.IMG_BASE || "../images/") + b.image) + '" alt=""><a class="sticker sm yt" target="_blank" rel="noopener" href="' + yv.url + '">🎬 DAY ' + yv.from + "–" + yv.to + "</a></div>";
     } else if (id === "expr") {
-      html += '<a class="sticker ytl" target="_blank" rel="noopener" href="' + ytExpr(n) + '">🎬 YouTube · 빨모쌤</a>';
+      if (b.image) html += '<div class="scene b"><img src="' + esc(b.image) + '" alt=""></div>';
+      html += '<div class="vrow"><button class="sticker on blue" data-video="' + chapterOf("expr", n).n + ":" + n + '">' + ui("lessonVid") + "</button>" +
+        '<a class="sticker ytl" target="_blank" rel="noopener" href="' + ytExpr(n) + '">▶ YouTube · 빨모쌤</a></div>';
     }
     if (f) html += '<div class="mean b"><div class="lab2">' + ui("meaning") + "</div>" + esc(t(f.meaning)) + "</div>" +
       '<p class="fine">' + ui("ownNote") + "</p>";
@@ -653,12 +659,13 @@ function grade(ok) {
 }
 
 /* ---------- офлайн ---------- */
-var CACHE = "duo100-v2";
+var CACHE = "duo100-v3";
 function offlineUrls() {
   var list = ["./", "index.html", "app.js", "duo.css", "expr-data.js", "manifest.webmanifest", "fonts/bhs.css", "fonts/BlackHanSans-subset.woff2",
     "../data.js", "../fonts.css", "../icons/alt/duo-180.png", "../icons/alt/duo-192.png", "../icons/alt/duo-512.png"];
   (window.FONT_FILES || []).forEach(function (f) { list.push("../" + f); });
   (window.DAYS || []).forEach(function (d) { if (d.image) list.push("../images/" + d.image); });
+  (window.EXPR_DAYS || []).forEach(function (d) { if (d.image) list.push(d.image); });
   return list;
 }
 function offlineStatus() {
@@ -683,6 +690,214 @@ function downloadOffline(onProgress) {
 }
 
 /* ============================================================
+   ВИДЕО ГЛАВЫ 기초표현 — собирается из данных урока и озвучивается
+   голосами iPhone (английский + корейский/русский). Порядок:
+   обзор главы → по каждому уроку: картинка, выражение, смысл,
+   3 примера крупно (EN ×2 + перевод), быстрая проверка → итог.
+   ~1.5–2 мин на урок, ~10 мин на главу.
+   ============================================================ */
+var player = null;
+function speakable(p) {
+  return p.replace(/p\.p\./g, "past participle").replace(/~|\.\.\./g, " ").replace(/-(ed|er|ing)\b/g, "$1")
+    .replace(/[()]/g, "").replace(/\//g, " or ").replace(/\s+/g, " ").trim();
+}
+function firstSentences(text, n) {
+  var parts = (text || "").split(/(?<=[.!?。])\s+/);
+  return parts.slice(0, n).join(" ");
+}
+function natLang() { return S.lang === "ko" ? "ko-KR" : "ru-RU"; }
+function buildChapterScript(k) {
+  var ch = window.EXPR_CHAPTERS[k], ko = S.lang === "ko", steps = [];
+  var days = window.EXPR_DAYS.filter(function (d) { return d.day >= ch.from && d.day <= ch.to; });
+  var seg = 0;   // сегменты для ⏮/⏭: заставка, обзор, каждый урок, повторение, итог
+  function add(scene, say, lang, extra) { steps.push(Object.assign({ scene: scene, say: say, lang: lang, seg: seg }, extra || {})); }
+  var titleScene = { type: "title", ch: k };
+  add(titleScene, ko ? "챕터 " + k + ". " + ch.ko + "." : "Глава " + k + ". " + ch.ru + ".", natLang());
+  add(titleScene, ko ? "이번 챕터에서는 표현 " + days.length + "개를 배워요." : "В этой главе " + days.length + " выражений.", natLang());
+  seg++;
+  var listScene = { type: "list", ch: k };
+  days.forEach(function (d, i) {
+    var sc = Object.assign({}, listScene, { hi: i });
+    add(sc, ko ? (i + 1) + "번." : (i + 1) + ".", natLang());
+    add(sc, speakable(d.pattern), "en");
+    add(sc, ko ? d.ko : (COURSES.expr.full(d.day) ? firstSentences(COURSES.expr.full(d.day).meaning.ru, 1).split(/[—:]/)[0] : ""), natLang());
+  });
+  days.forEach(function (d) {
+    var f = COURSES.expr.full(d.day); if (!f) return;
+    seg++;
+    var ls = { type: "lesson", day: d.day };
+    add(ls, ko ? d.day + "일차." : "День " + d.day + ".", natLang(), { mark: d.day });
+    add(ls, speakable(d.pattern), "en");
+    add(ls, ko ? d.ko : "", natLang());
+    add(ls, firstSentences(t(f.meaning), 2), natLang());
+    f.examples.slice(0, 3).forEach(function (e, i) {
+      var es = { type: "ex", day: d.day, i: i, e: e };
+      add(es, ko ? "예문 " + (i + 1) + "." : "Пример " + (i + 1) + ".", natLang());
+      add(es, e.en, "en");
+      add(es, e.en, "en", { slow: true });
+      add(es, tr(e), natLang());
+      add(Object.assign({}, es, { shadow: true }), "", null, { wait: 1800 + e.en.length * 70 });   // пауза: повторить вслух
+    });
+    var q = f.quiz.filter(function (x) { return x.type === "pick"; })[0];
+    if (q) {
+      var right = q.options.filter(function (o) { return o.ok; })[0];
+      var qs = { type: "check", day: d.day, q: q, reveal: false };
+      add(qs, ko ? "확인 문제. " + (q.q_ko || q.q_ru) : "Проверка. " + q.q_ru, natLang());
+      add(qs, "", null, { wait: 3500 });
+      add(Object.assign({}, qs, { reveal: true }), right.en, "en");
+      add(Object.assign({}, qs, { reveal: true }), t(q.why), natLang());
+    }
+  });
+  seg++;
+  // повторение главы: перевод → пауза → английский (вспомнить самому)
+  add({ type: "recapT", ch: k }, ko ? "마지막으로 복습 퀴즈! 우리말을 듣고 영어로 말해 보세요." : "Напоследок — мини-повторение. Услышите перевод — скажите по-английски.", natLang());
+  days.forEach(function (d) {
+    var f = COURSES.expr.full(d.day); if (!f) return;
+    var e = f.examples[0], rs = { type: "recap", day: d.day, e: e, reveal: false };
+    add(rs, tr(e), natLang());
+    add(rs, "", null, { wait: 2500 + e.en.length * 60 });
+    add(Object.assign({}, rs, { reveal: true }), e.en, "en");
+  });
+  seg++;
+  add({ type: "outro", ch: k }, ko ? "챕터 " + k + " 끝! 이제 레슨에서 직접 말해 보세요." : "Глава " + k + " пройдена! Теперь потренируйтесь в уроках.", natLang());
+  return steps;
+}
+
+function openPlayer(k, startDay) {
+  try { speechSynthesis.cancel(); } catch (e) {}
+  var steps = buildChapterScript(k);
+  var start = 0;
+  if (startDay) for (var i = 0; i < steps.length; i++) if (steps[i].mark === startDay) { start = i; break; }
+  player = { ch: k, steps: steps, i: start, playing: true, token: 0, lastScene: null };
+  var el = document.getElementById("player") || document.body.appendChild(h('<div id="player" role="dialog"></div>'));
+  el.hidden = false;
+  document.body.classList.add("noscroll");
+  playerStep();
+}
+function closePlayer() {
+  if (!player) return;
+  player.token++; player = null;
+  try { speechSynthesis.cancel(); } catch (e) {}
+  var el = document.getElementById("player"); if (el) { el.hidden = true; el.innerHTML = ""; }
+  document.body.classList.remove("noscroll");
+}
+function sceneKey(sc) { return JSON.stringify([sc.type, sc.ch, sc.day, sc.i, sc.hi, !!sc.reveal]); }
+function sceneHTML(sc) {
+  var ko = S.lang === "ko";
+  function img(d) {
+    var b = COURSES.expr.base(d);
+    return b.image ? '<div class="pv-img"><img src="' + esc(b.image) + '" alt=""></div>'
+      : '<div class="pv-img ph"><span>' + esc(b.pattern) + "</span></div>";
+  }
+  if (sc.type === "title" || sc.type === "outro") {
+    var ch = window.EXPR_CHAPTERS[sc.ch];
+    return '<div class="pv-center"><span class="sticker on red">' + (ko ? "챕터 " : "Глава ") + sc.ch + "</span>" +
+      '<div class="pv-h">' + esc(t(ch)) + "</div><div class=\"pv-sub\">📖 빨모쌤의 영어회화 기초표현 100 · Day " + ch.from + "–" + ch.to + "</div>" +
+      (sc.type === "outro" ? '<div class="pv-sub big">✓ ' + (ko ? "챕터 완료" : "Глава пройдена") + "</div>" : "") + "</div>";
+  }
+  if (sc.type === "list") {
+    var c2 = window.EXPR_CHAPTERS[sc.ch];
+    var days = window.EXPR_DAYS.filter(function (d) { return d.day >= c2.from && d.day <= c2.to; });
+    return '<div class="pv-list">' + days.map(function (d, i) {
+      return '<div class="pv-li' + (i === sc.hi ? " on" : "") + '">' + (d.image ? '<img src="' + esc(d.image) + '" alt="">' : '<i></i>') +
+        '<div><b>' + esc(d.pattern) + "</b><span>" + esc(d.ko) + "</span></div></div>";
+    }).join("") + "</div>";
+  }
+  var b = COURSES.expr.base(sc.day), f = COURSES.expr.full(sc.day);
+  if (sc.type === "lesson") {
+    return img(sc.day) + '<div class="pv-txt"><span class="sticker sm on blue">Day ' + sc.day + " · p." + b.page + "</span>" +
+      '<div class="pv-pat">' + COURSES.expr.title(b) + '</div><div class="pv-ko">' + esc(b.ko) + "</div>" +
+      '<div class="pv-mean">' + esc(firstSentences(t(f.meaning), 2)) + "</div></div>";
+  }
+  if (sc.type === "ex") {
+    return img(sc.day) + '<div class="pv-txt"><span class="sticker sm">' + esc(b.pattern) + " · " + (sc.i + 1) + "/3</span>" +
+      '<div class="pv-en">' + COURSES.expr.hl(sc.e.en, sc.day) + '</div><div class="pv-tr">' + esc(tr(sc.e)) + "</div>" +
+      (sc.shadow ? '<div class="pv-wait">🗣 ' + (ko ? "따라 말해 보세요" : "Повторите вслух") + "</div>" : "") + "</div>";
+  }
+  if (sc.type === "recapT") {
+    return '<div class="pv-center"><span class="sticker on red">' + (ko ? "복습 퀴즈" : "Повторение") + '</span><div class="pv-h">' + (ko ? "우리말 → 영어" : "Перевод → English") + "</div>" +
+      '<div class="pv-sub">' + (ko ? "듣고, 영어로 말하고, 확인!" : "Слушаем, говорим по-английски, проверяем!") + "</div></div>";
+  }
+  if (sc.type === "recap") {
+    return img(sc.day) + '<div class="pv-txt"><span class="sticker sm on red">' + esc(b.pattern) + "</span>" +
+      '<div class="pv-q">' + esc(tr(sc.e)) + "</div>" +
+      (sc.reveal ? '<div class="pv-en">' + COURSES.expr.hl(sc.e.en, sc.day) + "</div>" : '<div class="pv-wait">🗣 ' + (ko ? "영어로 말해 보세요…" : "Скажите по-английски…") + "</div>") + "</div>";
+  }
+  if (sc.type === "check") {
+    var right = sc.q.options.filter(function (o) { return o.ok; })[0];
+    return img(sc.day) + '<div class="pv-txt"><span class="sticker sm on red">' + (ko ? "확인 문제" : "Проверка") + "</span>" +
+      '<div class="pv-q">' + esc(ko ? (sc.q.q_ko || sc.q.q_ru) : sc.q.q_ru) + "</div>" +
+      (sc.reveal ? '<div class="pv-en ok">✓ ' + esc(right.en) + '</div><div class="pv-tr">' + esc(t(sc.q.why)) + "</div>"
+        : '<div class="pv-wait">' + (ko ? "속으로 말해 보세요…" : "Скажите про себя…") + "</div>") + "</div>";
+  }
+  return "";
+}
+function playerFrame() {
+  var p = player, st = p.steps[p.i], ch = window.EXPR_CHAPTERS[p.ch];
+  var lessons = window.EXPR_DAYS.filter(function (d) { return d.day >= ch.from && d.day <= ch.to; });
+  var curDay = st.scene.day;
+  return '<div class="pv-top"><button class="pv-x" data-pv="close" aria-label="close">✕</button>' +
+    '<div class="pv-ttl">🎬 ' + (S.lang === "ko" ? "챕터 " : "Глава ") + p.ch + " · " + esc(t(ch)) + "</div></div>" +
+    '<div class="pv-bar"><i style="width:' + Math.round((p.i + 1) / p.steps.length * 100) + '%"></i></div>' +
+    '<div class="pv-stage" id="pvStage"></div>' +
+    '<div class="pv-ctl"><button data-pv="prev">⏮</button><button class="pp" data-pv="toggle">' + (p.playing ? "⏸" : "▶") + '</button><button data-pv="next">⏭</button></div>' +
+    '<div class="pv-chips">' + lessons.map(function (d) {
+      return '<button data-pv-day="' + d.day + '" class="' + (d.day === curDay ? "on" : "") + '">' + d.day + "</button>";
+    }).join("") + "</div>";
+}
+function playerStep() {
+  var p = player; if (!p) return;
+  var el = document.getElementById("player");
+  if (p.i >= p.steps.length) { p.i = p.steps.length - 1; p.playing = false; }
+  var st = p.steps[p.i], key = sceneKey(st.scene);
+  el.innerHTML = playerFrame();
+  var stage = document.getElementById("pvStage");
+  stage.innerHTML = sceneHTML(st.scene);
+  if (key !== p.lastScene) { stage.classList.add("enter"); p.lastScene = key; }
+  if (!p.playing) return;
+  var tok = ++p.token;
+  function next() { if (!player || player.token !== tok || !player.playing) return; player.i++; if (player.i >= player.steps.length) { player.playing = false; player.i = player.steps.length - 1; playerStep(); return; } setTimeout(playerStep, 350); }
+  if (st.wait) { setTimeout(next, st.wait); return; }
+  if (!st.say) { setTimeout(next, 300); return; }
+  var u = new SpeechSynthesisUtterance(st.say);
+  if (st.lang === "en") { u.lang = S.voice; var v = pickVoice(); if (v) u.voice = v; u.rate = st.slow ? Math.max(0.6, S.rate - 0.25) : S.rate; }
+  else { u.lang = st.lang; var nv = voices.filter(function (x) { return x.lang.replace("_", "-").indexOf(st.lang) === 0; })[0]; if (nv) u.voice = nv; u.rate = 1; }
+  var done = false, fallback = setTimeout(function () { if (!done) { done = true; next(); } }, 2500 + st.say.length * 160);
+  var t0 = Date.now(), est = 600 + st.say.length * (st.lang === "en" ? 75 : 140);
+  u.onend = u.onerror = function () {   // без голоса (ошибка/мгновенный конец) держим сцену расчётное время
+    if (done) return; done = true; clearTimeout(fallback);
+    var left = est * 0.6 - (Date.now() - t0); left > 0 ? setTimeout(next, left) : next();
+  };
+  try { speechSynthesis.speak(u); } catch (e) { setTimeout(next, 1500); }
+}
+function playerCmd(cmd, day) {
+  var p = player; if (!p) return;
+  try { speechSynthesis.cancel(); } catch (e) {}
+  p.token++;
+  function sceneStart(i) { var k = sceneKey(p.steps[i].scene); while (i > 0 && sceneKey(p.steps[i - 1].scene) === k) i--; return i; }
+  if (cmd === "toggle") { p.playing = !p.playing; if (p.playing) p.i = sceneStart(p.i); }
+  else if (cmd === "next") { var g = p.steps[p.i].seg, i = p.i; while (i < p.steps.length - 1 && p.steps[i].seg === g) i++; p.i = i; p.playing = true; }
+  else if (cmd === "prev") {   // в начало сегмента, а если уже в начале — в предыдущий
+    var g2 = p.steps[p.i].seg, j2 = p.i; while (j2 > 0 && p.steps[j2 - 1].seg === g2) j2--;
+    if (p.i - j2 < 2 && j2 > 0) { g2 = p.steps[j2 - 1].seg; while (j2 > 0 && p.steps[j2 - 1].seg >= g2) j2--; }
+    p.i = j2; p.playing = true;
+  }
+  else if (cmd === "day") { for (var j = 0; j < p.steps.length; j++) if (p.steps[j].mark === day) { p.i = j; break; } p.playing = true; }
+  p.lastScene = null;
+  playerStep();
+}
+function chapterMinutes(k) {   // оценка длительности по объёму текста (ko ~6.5 зн/с, en ~13 зн/с, паузы)
+  var sec = 0;
+  buildChapterScript(k).forEach(function (st) {
+    sec += 0.35 + (st.wait ? st.wait / 1000 : 0) + (st.say ? st.say.length / (st.lang === "en" ? 13 : (S.lang === "ko" ? 6.5 : 13)) : 0);
+  });
+  return Math.max(1, Math.round(sec / 60));
+}
+function videoBtn(k) {
+  return '<button class="vbtn b" data-video="' + k + '"><b>' + ui("video", k) + "</b><span>" + esc(t(window.EXPR_CHAPTERS[k])) + " · " + ui("videoHint", chapterMinutes(k)) + "</span><i>▶</i></button>";
+}
+
+/* ============================================================
    СОБЫТИЯ
    ============================================================ */
 function go(tab) {
@@ -700,6 +915,9 @@ function applyTheme() {
 
 document.addEventListener("click", function (e) {
   var el, p;
+  if ((el = e.target.closest("[data-pv]"))) { if (el.dataset.pv === "close") closePlayer(); else playerCmd(el.dataset.pv); return; }
+  if ((el = e.target.closest("[data-pv-day]"))) { playerCmd("day", +el.dataset.pvDay); return; }
+  if ((el = e.target.closest("[data-video]"))) { p = el.dataset.video.split(":"); openPlayer(+p[0], p[1] ? +p[1] : 0); return; }
   if ((el = e.target.closest("[data-tab-go]"))) { save(); go(el.dataset.tabGo); return; }
   if (e.target.closest("[data-home]")) { go(S.tab === "map" ? "map" : "today"); return; }
   if ((el = e.target.closest("[data-tab]"))) { S.mapTab = el.dataset.tab; save(); viewMap(); return; }
@@ -754,6 +972,12 @@ document.addEventListener("click", function (e) {
   if ((el = e.target.closest("[data-say]"))) { speak(el.dataset.say, el); return; }
 });
 document.addEventListener("keydown", function (e) {
+  if (player) {
+    if (e.key === "Escape") { closePlayer(); e.preventDefault(); return; }
+    if (e.key === " ") { playerCmd("toggle"); e.preventDefault(); return; }
+    if (e.key === "ArrowRight") { playerCmd("next"); return; }
+    if (e.key === "ArrowLeft") { playerCmd("prev"); return; }
+  }
   if ((e.key === "Enter" || e.key === " ") && e.target.matches && e.target.matches(".ex,.bub,.cite-say")) { e.preventDefault(); e.target.click(); }
 });
 
