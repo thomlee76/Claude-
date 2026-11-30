@@ -3,7 +3,7 @@
    из корня (../data.js, ../app.css, ../fonts, ../images, ../icons).
    Код и данные — сначала сеть (3 с), картинки и шрифты — сначала кэш.
    Удаляет только свои старые кэши duo100-*. */
-var CACHE = "duo100-v11";
+var CACHE = "duo100-v12";
 var CORE = ["./", "./index.html", "./app.js", "./duo.css", "./expr-data.js", "./manifest.webmanifest",
   "./fonts/bhs.css", "./fonts/BlackHanSans-subset.woff2", "../data.js", "../fonts.css", "../icons/alt/duo-180.png"];
 

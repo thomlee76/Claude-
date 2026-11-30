@@ -26,6 +26,7 @@ function load() {
   try { o = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) {}
   var s = Object.assign({}, DEFAULTS, o);
   s.done = Object.assign({ verb: {}, expr: {} }, o.done || {});
+  if (s.recV !== 2) { s.recV = 2; s.rec = true; }   // один раз включаем AI-запись всем (раньше выбор был отдельным переключателем)
   return s;
 }
 function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
@@ -151,8 +152,6 @@ var UI = {
   st_intro:   ["Выражение и цитата из книги", "표현 · 책 인용"],
   st_ex:      ["Model Examples", "Model Examples"],
   exWork:     ["💼 По работе", "💼 업무"],
-  recLabel:   ["Английский звук", "영어 소리"],
-  recHint:    ["AI-запись (Kokoro) — живой голос; голос iPhone — если записи нет", "AI 녹음(Kokoro)이 자연스럽습니다. 녹음이 없는 문장은 아이폰 음성"],
   recAi:      ["AI-запись", "AI 녹음"],
   recIos:     ["Голос iPhone", "아이폰 음성"],
   vEn:        ["Голос: английский", "영어 음성"],
@@ -534,10 +533,7 @@ function viewSettings() {
       row(ui("theme"), "", seg("data-set-theme", [["auto", ui("tAuto")], ["light", ui("tLight")], ["dark", ui("tDark")]], S.theme)) +
       row(ui("rate"), "", seg("data-rate", [[0.75, "0.75"], [0.95, "0.95"], [1.1, "1.1"]], S.rate)) +
       row(ui("accent"), "", seg("data-voice", [["en-US", "US"], ["en-GB", "UK"]], S.voice)) +
-      row(ui("recLabel"), ui("recHint"), seg("data-rec", [["1", ui("recAi")], ["0", ui("recIos")]], S.rec === false ? "0" : "1")) +
-      (S.rec === false ? voiceRow("vEn", "selEn", S.voice, S.voiceEn, "I almost missed my flight.")
-        : '<div class="srow"><div><label>' + ui("vEn") + '</label><div class="hint">AI · Heart (Kokoro) · ' + Object.keys(AUDIO_SET).length + ' 🎧</div></div>' +
-          '<button class="sticker sm" data-say="' + esc(recSample()) + '">' + ui("vTest") + "</button></div>") +
+      voiceRow("vEn", "selEn", S.voice, S.voiceEn, recSample(), true) +
       voiceRow("vNat", "selNat", natLang(), (S.voiceNat || {})[natLang()], S.lang === "ko" ? "방금 비행기를 놓칠 뻔했어요." : "Я чуть не опоздал на рейс.") +
       '<p class="fine">' + ui("vHint") + "</p>" +
     "</div>" +
@@ -549,7 +545,7 @@ function viewSettings() {
       '<a class="link" target="_blank" rel="noopener" href="' + v.url + '">▶ ' + ui("ytVerb", v.from, v.to) + "</a>" +
       '<a class="link" target="_blank" rel="noopener" href="' + ytExpr(currentDay("expr")) + '">▶ ' + ui("ytExpr") + "</a></div>" +
     '<button class="danger" id="reset">' + ui("reset") + "</button>" +
-    '<p class="fine">' + ui("footer") + ' · v11</p><p class="fine"><a href="../">' + ui("otherApps") + " →</a></p></div>";
+    '<p class="fine">' + ui("footer") + ' · v12</p><p class="fine"><a href="../">' + ui("otherApps") + " →</a></p></div>";
   render(html, "settings");
   wireSettings();
 }
@@ -558,18 +554,23 @@ function recSample() {   // фраза, у которой точно есть з
   for (var i = 0; i < c.length; i++) if (AUDIO_SET[audioId(c[i].en)]) return c[i].en;
   return "I almost missed my flight.";
 }
-function voiceRow(label, id, lang, cur, sample) {
-  var list = voicesFor(lang);
-  var opts = '<option value="">' + ui("vAuto") + (list[0] ? " — " + esc(vLabel(list[0])) : "") + "</option>" + list.map(function (v) {
+function voiceRow(label, id, lang, cur, sample, withAi) {
+  // withAi: первой строкой списка идёт записанный AI-голос (Kokoro), ниже — голоса iPhone
+  var list = voicesFor(lang), ai = withAi && S.rec !== false;
+  var opts = (withAi ? '<option value="__ai__"' + (ai ? " selected" : "") + ">★★★ AI · Heart (Kokoro) — " + ui("recAi") + "</option>" : "") +
+    '<option value=""' + (withAi && !ai && !cur ? " selected" : "") + ">" + (withAi ? ui("recIos") + " · " : "") + ui("vAuto") + (list[0] ? " — " + esc(vLabel(list[0])) : "") + "</option>" + list.map(function (v) {
     var bad = voiceScore(v, lang) < 0 ? " ✗" : "";
-    return '<option value="' + esc(v.voiceURI || v.name) + '"' + ((v.voiceURI || v.name) === cur ? " selected" : "") + ">" + esc(vLabel(v)) + " · " + esc(vLang(v)) + bad + "</option>";
+    return '<option value="' + esc(v.voiceURI || v.name) + '"' + (!ai && (v.voiceURI || v.name) === cur ? " selected" : "") + ">" + esc(vLabel(v)) + " · " + esc(vLang(v)) + bad + "</option>";
   }).join("");
   return '<div class="srow"><div><label>' + ui(label) + '</label></div><div class="vsel"><select id="' + id + '" data-lang="' + lang + '">' + opts + "</select>" +
     '<button class="sticker sm" data-vtest="' + id + '" data-sample="' + esc(sample) + '">' + ui("vTest") + "</button></div></div>";
 }
 function wireSettings() {
   var sEn = document.getElementById("selEn"), sNat = document.getElementById("selNat");
-  if (sEn) sEn.onchange = function () { S.voiceEn = this.value; save(); };
+  if (sEn) sEn.onchange = function () {
+    if (this.value === "__ai__") S.rec = true; else { S.rec = false; S.voiceEn = this.value; }
+    save();
+  };
   if (sNat) sNat.onchange = function () { S.voiceNat = S.voiceNat || {}; S.voiceNat[this.getAttribute("data-lang")] = this.value; save(); };
   document.getElementById("progVerb").onchange = function () {
     var n = Math.max(0, Math.min(100, parseInt(this.value, 10) || 0)), d = {}, t0 = addDays(todayISO(), -1);
@@ -780,7 +781,7 @@ function grade(ok) {
 }
 
 /* ---------- офлайн ---------- */
-var CACHE = "duo100-v11";
+var CACHE = "duo100-v12";
 function offlineUrls() {
   var list = ["./", "index.html", "app.js", "duo.css", "expr-data.js", "manifest.webmanifest", "fonts/bhs.css", "fonts/BlackHanSans-subset.woff2",
     "../data.js", "../fonts.css", "../icons/alt/duo-180.png", "../icons/alt/duo-192.png", "../icons/alt/duo-512.png"];
@@ -1049,6 +1050,8 @@ document.addEventListener("click", function (e) {
   if ((el = e.target.closest("[data-lesson]"))) { p = el.dataset.lesson.split(":"); startLesson(p[0], +p[1]); return; }
   if ((el = e.target.closest("[data-vtest]"))) {
     var sel = document.getElementById(el.dataset.vtest), lg = sel.getAttribute("data-lang");
+    if (sel.value === "__ai__") { speak(el.dataset.sample, el); return; }
+    stopAll();
     stopAll();
     var tu = new SpeechSynthesisUtterance(el.dataset.sample), tv = bestVoice(lg, sel.value);
     tu.lang = lg; if (tv) tu.voice = tv; tu.rate = lg.indexOf("en") === 0 ? S.rate : 1;
