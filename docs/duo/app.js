@@ -211,11 +211,24 @@ var VOICE_BAD = /Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Good News|Jeste
 var VOICE_HQ = /Premium|프리미엄|Enhanced|향상|고품질|Neural|Natural|Siri|Online|премиум|улучш/i;
 var VOICE_GOOD = /유나|수라|민수|Милена|Юрий|Катя|Ava|Samantha|Allison|Susan|Zoe|Evan|Nathan|Joelle|Noelle|Tom|Nicky|Aaron|Daniel|Kate|Serena|Arthur|Martha|Stephanie|Jamie|Oliver|Yuna|Sora|Minsu|Jian|Milena|Yuri|Katya|Google|Microsoft/i;
 function vLang(v) { return (v.lang || "").replace("_", "-"); }
+/* На iPhone качество видно не в имени («Ava»), а в voiceURI:
+   com.apple.voice.premium.en-US.Ava, …enhanced…, …compact…;
+   роботизированные — com.apple.eloquence.* и com.apple.speech.synthesis.* */
+function vQual(v) {
+  var u = v.voiceURI || "", n = v.name || "";
+  if (/premium/i.test(u) || /Premium|프리미엄|премиум/i.test(n)) return 3;
+  if (/enhanced/i.test(u) || VOICE_HQ.test(n)) return 2;
+  if (/eloquence|speech\.synthesis|novelty/i.test(u)) return -1;
+  return /compact/i.test(u) ? 0 : 1;
+}
+function vLabel(v) {   // имя + качество: одинаковые имена (Yuna compact / Yuna enhanced) различимы
+  var q = vQual(v);
+  return v.name + (q === 3 ? " ★★ Premium" : q === 2 ? " ★ Enhanced" : q === 0 ? " (compact)" : "");
+}
 function voiceScore(v, lang) {
-  var n = v.name || "", sc = 0;
-  if (VOICE_BAD.test(n)) sc -= 1000;
-  if (/Premium|프리미엄|премиум/i.test(n)) sc += 120;
-  else if (VOICE_HQ.test(n)) sc += 90;
+  var n = v.name || "", sc = 0, q = vQual(v);
+  if (VOICE_BAD.test(n) || q < 0) sc -= 1000;
+  sc += q === 3 ? 120 : q === 2 ? 90 : 0;
   if (VOICE_GOOD.test(n)) sc += 40;
   if (vLang(v) === lang) sc += 15;
   if (v.localService) sc += 5;
@@ -228,7 +241,7 @@ function voicesFor(lang) {   // голоса языка, лучшие сверх
 }
 function bestVoice(lang, wanted) {
   var list = voicesFor(lang);
-  if (wanted) { var w = list.filter(function (v) { return v.name === wanted; })[0]; if (w) return w; }
+  if (wanted) { var w = list.filter(function (v) { return v.voiceURI === wanted; })[0] || list.filter(function (v) { return v.name === wanted; })[0]; if (w) return w; }
   return list[0];
 }
 function pickVoice() { return bestVoice(S.voice, S.voiceEn); }
@@ -502,9 +515,9 @@ function viewSettings() {
 }
 function voiceRow(label, id, lang, cur, sample) {
   var list = voicesFor(lang);
-  var opts = '<option value="">' + ui("vAuto") + (list[0] ? " — " + esc(list[0].name) : "") + "</option>" + list.map(function (v) {
-    var q = voiceScore(v, lang) < 0 ? " ✗" : (VOICE_HQ.test(v.name) ? " ★" : "");
-    return '<option value="' + esc(v.name) + '"' + (v.name === cur ? " selected" : "") + ">" + esc(v.name) + " · " + esc(vLang(v)) + q + "</option>";
+  var opts = '<option value="">' + ui("vAuto") + (list[0] ? " — " + esc(vLabel(list[0])) : "") + "</option>" + list.map(function (v) {
+    var bad = voiceScore(v, lang) < 0 ? " ✗" : "";
+    return '<option value="' + esc(v.voiceURI || v.name) + '"' + ((v.voiceURI || v.name) === cur ? " selected" : "") + ">" + esc(vLabel(v)) + " · " + esc(vLang(v)) + bad + "</option>";
   }).join("");
   return '<div class="srow"><div><label>' + ui(label) + '</label></div><div class="vsel"><select id="' + id + '" data-lang="' + lang + '">' + opts + "</select>" +
     '<button class="sticker sm" data-vtest="' + id + '" data-sample="' + esc(sample) + '">' + ui("vTest") + "</button></div></div>";
@@ -722,7 +735,7 @@ function grade(ok) {
 }
 
 /* ---------- офлайн ---------- */
-var CACHE = "duo100-v7";
+var CACHE = "duo100-v8";
 function offlineUrls() {
   var list = ["./", "index.html", "app.js", "duo.css", "expr-data.js", "manifest.webmanifest", "fonts/bhs.css", "fonts/BlackHanSans-subset.woff2",
     "../data.js", "../fonts.css", "../icons/alt/duo-180.png", "../icons/alt/duo-192.png", "../icons/alt/duo-512.png"];
