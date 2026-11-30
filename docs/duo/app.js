@@ -549,7 +549,7 @@ function viewSettings() {
       '<a class="link" target="_blank" rel="noopener" href="' + v.url + '">▶ ' + ui("ytVerb", v.from, v.to) + "</a>" +
       '<a class="link" target="_blank" rel="noopener" href="' + ytExpr(currentDay("expr")) + '">▶ ' + ui("ytExpr") + "</a></div>" +
     '<button class="danger" id="reset">' + ui("reset") + "</button>" +
-    '<p class="fine">' + ui("footer") + '</p><p class="fine"><a href="../">' + ui("otherApps") + " →</a></p></div>";
+    '<p class="fine">' + ui("footer") + ' · v11</p><p class="fine"><a href="../">' + ui("otherApps") + " →</a></p></div>";
   render(html, "settings");
   wireSettings();
 }
@@ -780,7 +780,7 @@ function grade(ok) {
 }
 
 /* ---------- офлайн ---------- */
-var CACHE = "duo100-v10";
+var CACHE = "duo100-v11";
 function offlineUrls() {
   var list = ["./", "index.html", "app.js", "duo.css", "expr-data.js", "manifest.webmanifest", "fonts/bhs.css", "fonts/BlackHanSans-subset.woff2",
     "../data.js", "../fonts.css", "../icons/alt/duo-180.png", "../icons/alt/duo-192.png", "../icons/alt/duo-512.png"];
