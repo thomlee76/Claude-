@@ -272,21 +272,28 @@ function stopAll() {
   try { speechSynthesis.cancel(); } catch (e) {}
   if (AUD) { AUD.onended = AUD.onerror = null; try { AUD.pause(); } catch (e) {} }
 }
+/* Пояснения к видео глав (корейский): запись голосом Supertonic 2 — docs/audio/ko/<id>.mp3 */
+var NAT_REC = { "ko-KR": { base: "../audio/ko/", set: {}, label: "F1 (Supertonic)", sample: "챕터 1. 일어난 일에 대해 자세히 말하기." } };
+(window.AUDIO_KO || "").split(" ").forEach(function (x) { if (x) NAT_REC["ko-KR"].set[x] = 1; });
+function natRec(lang) { var r = NAT_REC[lang]; return r && Object.keys(r.set).length ? r : null; }
 function hasRec(text) { return S.rec !== false && AUD && AUDIO_SET[audioId(text)]; }
-function sayEn(text, rate, onend) {   // onend вызывается один раз: по концу, по ошибке или если перебили
-  var tok = ++sayTok, fired = false;
+function sayEn(text, rate, onend) { sayText(text, "en", rate, onend); }
+function sayText(text, lang, rate, onend) {   // onend вызывается один раз: по концу, по ошибке или если перебили
+  var tok = ++sayTok, fired = false, en = lang === "en", nr = en ? null : natRec(lang);
   function end() { if (fired || tok !== sayTok) return; fired = true; if (onend) onend(); }
   function tts() {
     if (!window.speechSynthesis) { toast(ui("noTts")); return end(); }
     var u = new SpeechSynthesisUtterance(text);
-    u.lang = S.voice; u.rate = rate; var v = pickVoice(); if (v) u.voice = v;
+    u.lang = en ? S.voice : lang; u.rate = rate; var v = en ? pickVoice() : natVoice(lang); if (v) u.voice = v;
     u.onend = u.onerror = end;
     try { speechSynthesis.speak(u); } catch (e) { end(); }
   }
-  if (!hasRec(text)) return tts();
+  var src = en ? (hasRec(text) ? AUDIO_BASE + audioId(text) + ".mp3" : "")
+    : (nr && S.recNat !== false && AUD && nr.set[audioId(text)] ? nr.base + audioId(text) + ".mp3" : "");
+  if (!src) return tts();
   AUD.onended = end;
   AUD.onerror = function () { if (tok === sayTok) tts(); };
-  AUD.src = AUDIO_BASE + audioId(text) + ".mp3";
+  AUD.src = src;
   try { AUD.preservesPitch = true; AUD.webkitPreservesPitch = true; } catch (e) {}
   AUD.defaultPlaybackRate = AUD.playbackRate = rate;
   var pr = AUD.play();
@@ -533,8 +540,10 @@ function viewSettings() {
       row(ui("theme"), "", seg("data-set-theme", [["auto", ui("tAuto")], ["light", ui("tLight")], ["dark", ui("tDark")]], S.theme)) +
       row(ui("rate"), "", seg("data-rate", [[0.75, "0.75"], [0.95, "0.95"], [1.1, "1.1"]], S.rate)) +
       row(ui("accent"), "", seg("data-voice", [["en-US", "US"], ["en-GB", "UK"]], S.voice)) +
-      voiceRow("vEn", "selEn", S.voice, S.voiceEn, recSample(), true) +
-      voiceRow("vNat", "selNat", natLang(), (S.voiceNat || {})[natLang()], S.lang === "ko" ? "방금 비행기를 놓칠 뻔했어요." : "Я чуть не опоздал на рейс.") +
+      voiceRow("vEn", "selEn", S.voice, S.voiceEn, recSample(), "Heart (Kokoro)", S.rec !== false) +
+      voiceRow("vNat", "selNat", natLang(), (S.voiceNat || {})[natLang()],
+        natRec(natLang()) ? natRec(natLang()).sample : (S.lang === "ko" ? "방금 비행기를 놓칠 뻔했어요." : "Я чуть не опоздал на рейс."),
+        natRec(natLang()) ? natRec(natLang()).label : "", S.recNat !== false) +
       '<p class="fine">' + ui("vHint") + "</p>" +
     "</div>" +
     '<div class="box b">' +
@@ -545,7 +554,7 @@ function viewSettings() {
       '<a class="link" target="_blank" rel="noopener" href="' + v.url + '">▶ ' + ui("ytVerb", v.from, v.to) + "</a>" +
       '<a class="link" target="_blank" rel="noopener" href="' + ytExpr(currentDay("expr")) + '">▶ ' + ui("ytExpr") + "</a></div>" +
     '<button class="danger" id="reset">' + ui("reset") + "</button>" +
-    '<p class="fine">' + ui("footer") + ' · v12</p><p class="fine"><a href="../">' + ui("otherApps") + " →</a></p></div>";
+    '<p class="fine">' + ui("footer") + ' · v13</p><p class="fine"><a href="../">' + ui("otherApps") + " →</a></p></div>";
   render(html, "settings");
   wireSettings();
 }
@@ -554,10 +563,10 @@ function recSample() {   // фраза, у которой точно есть з
   for (var i = 0; i < c.length; i++) if (AUDIO_SET[audioId(c[i].en)]) return c[i].en;
   return "I almost missed my flight.";
 }
-function voiceRow(label, id, lang, cur, sample, withAi) {
-  // withAi: первой строкой списка идёт записанный AI-голос (Kokoro), ниже — голоса iPhone
-  var list = voicesFor(lang), ai = withAi && S.rec !== false;
-  var opts = (withAi ? '<option value="__ai__"' + (ai ? " selected" : "") + ">★★★ AI · Heart (Kokoro) — " + ui("recAi") + "</option>" : "") +
+function voiceRow(label, id, lang, cur, sample, withAi, aiOn) {
+  // withAi (название AI-голоса): первой строкой списка идёт записанный AI-голос, ниже — голоса iPhone
+  var list = voicesFor(lang), ai = withAi && aiOn;
+  var opts = (withAi ? '<option value="__ai__"' + (ai ? " selected" : "") + ">★★★ AI · " + esc(withAi) + " — " + ui("recAi") + "</option>" : "") +
     '<option value=""' + (withAi && !ai && !cur ? " selected" : "") + ">" + (withAi ? ui("recIos") + " · " : "") + ui("vAuto") + (list[0] ? " — " + esc(vLabel(list[0])) : "") + "</option>" + list.map(function (v) {
     var bad = voiceScore(v, lang) < 0 ? " ✗" : "";
     return '<option value="' + esc(v.voiceURI || v.name) + '"' + (!ai && (v.voiceURI || v.name) === cur ? " selected" : "") + ">" + esc(vLabel(v)) + " · " + esc(vLang(v)) + bad + "</option>";
@@ -571,7 +580,11 @@ function wireSettings() {
     if (this.value === "__ai__") S.rec = true; else { S.rec = false; S.voiceEn = this.value; }
     save();
   };
-  if (sNat) sNat.onchange = function () { S.voiceNat = S.voiceNat || {}; S.voiceNat[this.getAttribute("data-lang")] = this.value; save(); };
+  if (sNat) sNat.onchange = function () {
+    if (this.value === "__ai__") S.recNat = true;
+    else { S.recNat = false; S.voiceNat = S.voiceNat || {}; S.voiceNat[this.getAttribute("data-lang")] = this.value; }
+    save();
+  };
   document.getElementById("progVerb").onchange = function () {
     var n = Math.max(0, Math.min(100, parseInt(this.value, 10) || 0)), d = {}, t0 = addDays(todayISO(), -1);
     for (var i = 1; i <= n; i++) d[i] = S.done.verb[i] || t0;
@@ -781,14 +794,15 @@ function grade(ok) {
 }
 
 /* ---------- офлайн ---------- */
-var CACHE = "duo100-v12";
+var CACHE = "duo100-v13";
 function offlineUrls() {
   var list = ["./", "index.html", "app.js", "duo.css", "expr-data.js", "manifest.webmanifest", "fonts/bhs.css", "fonts/BlackHanSans-subset.woff2",
     "../data.js", "../fonts.css", "../icons/alt/duo-180.png", "../icons/alt/duo-192.png", "../icons/alt/duo-512.png"];
   (window.FONT_FILES || []).forEach(function (f) { list.push("../" + f); });
   (window.DAYS || []).forEach(function (d) { if (d.image) list.push("../images/" + d.image); });
   (window.EXPR_DAYS || []).forEach(function (d) { if (d.image) list.push(d.image); });
-  list.push("audio-ids.js", "../audio/silence.mp3");
+  list.push("audio-ids.js", "audio-ids-ko.js", "../audio/silence.mp3");
+  Object.keys(NAT_REC).forEach(function (l) { Object.keys(NAT_REC[l].set).forEach(function (id) { list.push(NAT_REC[l].base + id + ".mp3"); }); });
   Object.keys(AUDIO_SET).forEach(function (id) { list.push(AUDIO_BASE + id + ".mp3"); });
   return list;
 }
@@ -990,10 +1004,7 @@ function playerStep() {
     var left = est * 0.6 - (Date.now() - t0); left > 0 ? setTimeout(next, left) : next();
   }
   if (st.lang === "en") { sayEn(st.say, st.slow ? Math.max(0.6, S.rate - 0.25) : S.rate, fin); return; }
-  var u = new SpeechSynthesisUtterance(st.say);
-  u.lang = st.lang; var nv = natVoice(st.lang); if (nv) u.voice = nv; u.rate = 1;
-  u.onend = u.onerror = fin;
-  try { speechSynthesis.speak(u); } catch (e) { setTimeout(next, 1500); }
+  sayText(st.say, st.lang, 1, fin);
 }
 function playerCmd(cmd, day) {
   var p = player; if (!p) return;
@@ -1050,8 +1061,7 @@ document.addEventListener("click", function (e) {
   if ((el = e.target.closest("[data-lesson]"))) { p = el.dataset.lesson.split(":"); startLesson(p[0], +p[1]); return; }
   if ((el = e.target.closest("[data-vtest]"))) {
     var sel = document.getElementById(el.dataset.vtest), lg = sel.getAttribute("data-lang");
-    if (sel.value === "__ai__") { speak(el.dataset.sample, el); return; }
-    stopAll();
+    if (sel.value === "__ai__") { stopAll(); sayText(el.dataset.sample, el.dataset.vtest === "selEn" ? "en" : lg, el.dataset.vtest === "selEn" ? S.rate : 1); return; }
     stopAll();
     var tu = new SpeechSynthesisUtterance(el.dataset.sample), tv = bestVoice(lg, sel.value);
     tu.lang = lg; if (tv) tu.voice = tv; tu.rate = lg.indexOf("en") === 0 ? S.rate : 1;
