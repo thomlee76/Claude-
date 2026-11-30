@@ -207,13 +207,15 @@ if (window.speechSynthesis) {
    роботизированные/шуточные (Albert, Fred, Bubbles, Zarvox…). Теперь: голос из настроек,
    иначе лучший по рейтингу — Premium/Enhanced, затем известные хорошие имена. */
 var VOICE_BAD = /Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Good News|Jester|Organ|Superstar|Trinoids|Whisper|Wobble|Zarvox|Fred|Junior|Kathy|Ralph|Grandma|Grandpa|Eddy|Flo|Reed|Rocko|Sandy|Shelley|Novelty/i;
-var VOICE_GOOD = /Ava|Samantha|Allison|Susan|Zoe|Evan|Nathan|Joelle|Noelle|Tom|Nicky|Aaron|Daniel|Kate|Serena|Arthur|Martha|Stephanie|Jamie|Oliver|Yuna|Sora|Minsu|Jian|Milena|Yuri|Katya|Google|Microsoft/i;
+// на корейском/русском iPhone пометки качества и имена локализованы: «(프리미엄)», «(고품질)», «(улучшенный)», «유나», «Милена»
+var VOICE_HQ = /Premium|프리미엄|Enhanced|향상|고품질|Neural|Natural|Siri|Online|премиум|улучш/i;
+var VOICE_GOOD = /유나|수라|민수|Милена|Юрий|Катя|Ava|Samantha|Allison|Susan|Zoe|Evan|Nathan|Joelle|Noelle|Tom|Nicky|Aaron|Daniel|Kate|Serena|Arthur|Martha|Stephanie|Jamie|Oliver|Yuna|Sora|Minsu|Jian|Milena|Yuri|Katya|Google|Microsoft/i;
 function vLang(v) { return (v.lang || "").replace("_", "-"); }
 function voiceScore(v, lang) {
   var n = v.name || "", sc = 0;
   if (VOICE_BAD.test(n)) sc -= 1000;
-  if (/Premium/i.test(n)) sc += 120;
-  if (/Enhanced|Neural|Natural|Siri|Online/i.test(n)) sc += 90;
+  if (/Premium|프리미엄|премиум/i.test(n)) sc += 120;
+  else if (VOICE_HQ.test(n)) sc += 90;
   if (VOICE_GOOD.test(n)) sc += 40;
   if (vLang(v) === lang) sc += 15;
   if (v.localService) sc += 5;
@@ -501,7 +503,7 @@ function viewSettings() {
 function voiceRow(label, id, lang, cur, sample) {
   var list = voicesFor(lang);
   var opts = '<option value="">' + ui("vAuto") + (list[0] ? " — " + esc(list[0].name) : "") + "</option>" + list.map(function (v) {
-    var q = voiceScore(v, lang) < 0 ? " ✗" : (/Premium|Enhanced|Neural|Natural|Siri/i.test(v.name) ? " ★" : "");
+    var q = voiceScore(v, lang) < 0 ? " ✗" : (VOICE_HQ.test(v.name) ? " ★" : "");
     return '<option value="' + esc(v.name) + '"' + (v.name === cur ? " selected" : "") + ">" + esc(v.name) + " · " + esc(vLang(v)) + q + "</option>";
   }).join("");
   return '<div class="srow"><div><label>' + ui(label) + '</label></div><div class="vsel"><select id="' + id + '" data-lang="' + lang + '">' + opts + "</select>" +
@@ -720,7 +722,7 @@ function grade(ok) {
 }
 
 /* ---------- офлайн ---------- */
-var CACHE = "duo100-v6";
+var CACHE = "duo100-v7";
 function offlineUrls() {
   var list = ["./", "index.html", "app.js", "duo.css", "expr-data.js", "manifest.webmanifest", "fonts/bhs.css", "fonts/BlackHanSans-subset.woff2",
     "../data.js", "../fonts.css", "../icons/alt/duo-180.png", "../icons/alt/duo-192.png", "../icons/alt/duo-512.png"];
