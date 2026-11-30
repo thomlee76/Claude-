@@ -151,6 +151,10 @@ var UI = {
   st_intro:   ["Выражение и цитата из книги", "표현 · 책 인용"],
   st_ex:      ["Model Examples", "Model Examples"],
   exWork:     ["💼 По работе", "💼 업무"],
+  recLabel:   ["Английский звук", "영어 소리"],
+  recHint:    ["AI-запись (Kokoro) — живой голос; голос iPhone — если записи нет", "AI 녹음(Kokoro)이 자연스럽습니다. 녹음이 없는 문장은 아이폰 음성"],
+  recAi:      ["AI-запись", "AI 녹음"],
+  recIos:     ["Голос iPhone", "아이폰 음성"],
   vEn:        ["Голос: английский", "영어 음성"],
   vNat:       ["Голос: пояснения", "설명 음성"],
   vAuto:      ["Авто (лучший)", "자동 (최상)"],
@@ -247,28 +251,61 @@ function bestVoice(lang, wanted) {
 function pickVoice() { return bestVoice(S.voice, S.voiceEn); }
 function natVoice(lang) { return bestVoice(lang, S.voiceNat && S.voiceNat[lang]); }
 function clearPlaying() { document.querySelectorAll(".playing").forEach(function (x) { x.classList.remove("playing"); }); }
+/* Английский: если фраза есть в записи нейроголоса Kokoro (docs/audio/en/<id>.mp3,
+   список — audio-ids.js), играем MP3; иначе — системный голос. Один общий <audio>:
+   iOS разрешает дальнейшие play() без касания, если элемент уже был запущен по касанию. */
+var AUDIO_BASE = "../audio/en/";
+var AUDIO_SET = {};
+(window.AUDIO_EN || "").split(" ").forEach(function (x) { if (x) AUDIO_SET[x] = 1; });
+function audioId(text) {   // FNV-1a 32 бит по UTF-16 — как audio_id() в tools/make-audio.py
+  var h = 0x811c9dc5, s = String(text).trim();
+  for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }
+  return ("0000000" + h.toString(16)).slice(-8);
+}
+var AUD = typeof Audio !== "undefined" ? new Audio() : null, audUnlocked = false, sayTok = 0;
+if (AUD) AUD.preload = "auto";
+function unlockAudio() {
+  if (audUnlocked || !AUD) return; audUnlocked = true;
+  try { AUD.src = "../audio/silence.mp3"; var pr = AUD.play(); if (pr && pr.catch) pr.catch(function () {}); } catch (e) {}
+}
+function stopAll() {
+  sayTok++;
+  try { speechSynthesis.cancel(); } catch (e) {}
+  if (AUD) { AUD.onended = AUD.onerror = null; try { AUD.pause(); } catch (e) {} }
+}
+function hasRec(text) { return S.rec !== false && AUD && AUDIO_SET[audioId(text)]; }
+function sayEn(text, rate, onend) {   // onend вызывается один раз: по концу, по ошибке или если перебили
+  var tok = ++sayTok, fired = false;
+  function end() { if (fired || tok !== sayTok) return; fired = true; if (onend) onend(); }
+  function tts() {
+    if (!window.speechSynthesis) { toast(ui("noTts")); return end(); }
+    var u = new SpeechSynthesisUtterance(text);
+    u.lang = S.voice; u.rate = rate; var v = pickVoice(); if (v) u.voice = v;
+    u.onend = u.onerror = end;
+    try { speechSynthesis.speak(u); } catch (e) { end(); }
+  }
+  if (!hasRec(text)) return tts();
+  AUD.onended = end;
+  AUD.onerror = function () { if (tok === sayTok) tts(); };
+  AUD.src = AUDIO_BASE + audioId(text) + ".mp3";
+  try { AUD.preservesPitch = true; AUD.webkitPreservesPitch = true; } catch (e) {}
+  AUD.defaultPlaybackRate = AUD.playbackRate = rate;
+  var pr = AUD.play();
+  if (pr && pr.catch) pr.catch(function () { if (tok === sayTok && !fired) tts(); });
+}
 function speak(text, el) {
-  if (!window.speechSynthesis) return toast(ui("noTts"));
-  speechSynthesis.cancel(); clearPlaying();
-  var u = new SpeechSynthesisUtterance(text);
-  u.lang = S.voice; u.rate = S.rate;
-  var v = pickVoice(); if (v) u.voice = v;
-  if (el) { el.classList.add("playing"); u.onend = u.onerror = function () { el.classList.remove("playing"); }; }
-  speechSynthesis.speak(u);
+  stopAll(); clearPlaying();
+  if (el) el.classList.add("playing");
+  sayEn(text, S.rate, function () { if (el) el.classList.remove("playing"); });
 }
 function sayList(els) {
-  if (!window.speechSynthesis) return toast(ui("noTts"));
-  speechSynthesis.cancel();
+  stopAll();
   var i = 0;
   (function next() {
     clearPlaying();
     if (i >= els.length || !els[i].isConnected) return;
     var el = els[i++]; el.classList.add("playing");
-    var u = new SpeechSynthesisUtterance(el.dataset.say);
-    u.lang = S.voice; u.rate = S.rate;
-    var v = pickVoice(); if (v) u.voice = v;
-    u.onend = u.onerror = next;
-    speechSynthesis.speak(u);
+    sayEn(el.dataset.say, S.rate, next);
   })();
 }
 
@@ -432,7 +469,7 @@ function todayCard(id) {
 }
 function viewToday() {
   lessonState = null; reviewState = null;
-  try { speechSynthesis.cancel(); } catch (e) {}
+  stopAll();
   var st = streak(), due = dueCards().length, both = doneTodayFor("verb") && doneTodayFor("expr");
   var title = both ? ui("titleDone") : ui("titleA1") + "<br><em>" + ui("titleA2a") + "</em> " + ui("titleA2b");
   var html = '<div class="pad">' +
@@ -497,6 +534,7 @@ function viewSettings() {
       row(ui("theme"), "", seg("data-set-theme", [["auto", ui("tAuto")], ["light", ui("tLight")], ["dark", ui("tDark")]], S.theme)) +
       row(ui("rate"), "", seg("data-rate", [[0.75, "0.75"], [0.95, "0.95"], [1.1, "1.1"]], S.rate)) +
       row(ui("accent"), "", seg("data-voice", [["en-US", "US"], ["en-GB", "UK"]], S.voice)) +
+      row(ui("recLabel"), ui("recHint"), seg("data-rec", [["1", ui("recAi")], ["0", ui("recIos")]], S.rec === false ? "0" : "1")) +
       voiceRow("vEn", "selEn", S.voice, S.voiceEn, "I almost missed my flight.") +
       voiceRow("vNat", "selNat", natLang(), (S.voiceNat || {})[natLang()], S.lang === "ko" ? "방금 비행기를 놓칠 뻔했어요." : "Я чуть не опоздал на рейс.") +
       '<p class="fine">' + ui("vHint") + "</p>" +
@@ -735,13 +773,15 @@ function grade(ok) {
 }
 
 /* ---------- офлайн ---------- */
-var CACHE = "duo100-v8";
+var CACHE = "duo100-v9";
 function offlineUrls() {
   var list = ["./", "index.html", "app.js", "duo.css", "expr-data.js", "manifest.webmanifest", "fonts/bhs.css", "fonts/BlackHanSans-subset.woff2",
     "../data.js", "../fonts.css", "../icons/alt/duo-180.png", "../icons/alt/duo-192.png", "../icons/alt/duo-512.png"];
   (window.FONT_FILES || []).forEach(function (f) { list.push("../" + f); });
   (window.DAYS || []).forEach(function (d) { if (d.image) list.push("../images/" + d.image); });
   (window.EXPR_DAYS || []).forEach(function (d) { if (d.image) list.push(d.image); });
+  list.push("audio-ids.js", "../audio/silence.mp3");
+  Object.keys(AUDIO_SET).forEach(function (id) { list.push(AUDIO_BASE + id + ".mp3"); });
   return list;
 }
 function offlineStatus() {
@@ -840,7 +880,7 @@ function buildChapterScript(k) {
 }
 
 function openPlayer(k, startDay) {
-  try { speechSynthesis.cancel(); } catch (e) {}
+  stopAll();
   var steps = buildChapterScript(k);
   var start = 0;
   if (startDay) for (var i = 0; i < steps.length; i++) if (steps[i].mark === startDay) { start = i; break; }
@@ -853,7 +893,7 @@ function openPlayer(k, startDay) {
 function closePlayer() {
   if (!player) return;
   player.token++; player = null;
-  try { speechSynthesis.cancel(); } catch (e) {}
+  stopAll();
   var el = document.getElementById("player"); if (el) { el.hidden = true; el.innerHTML = ""; }
   document.body.classList.remove("noscroll");
 }
@@ -935,20 +975,21 @@ function playerStep() {
   function next() { if (!player || player.token !== tok || !player.playing) return; player.i++; if (player.i >= player.steps.length) { player.playing = false; player.i = player.steps.length - 1; playerStep(); return; } setTimeout(playerStep, 350); }
   if (st.wait) { setTimeout(next, st.wait); return; }
   if (!st.say) { setTimeout(next, 300); return; }
-  var u = new SpeechSynthesisUtterance(st.say);
-  if (st.lang === "en") { u.lang = S.voice; var v = pickVoice(); if (v) u.voice = v; u.rate = st.slow ? Math.max(0.6, S.rate - 0.25) : S.rate; }
-  else { u.lang = st.lang; var nv = natVoice(st.lang); if (nv) u.voice = nv; u.rate = 1; }
   var done = false, fallback = setTimeout(function () { if (!done) { done = true; next(); } }, 2500 + st.say.length * 160);
   var t0 = Date.now(), est = 600 + st.say.length * (st.lang === "en" ? 75 : 140);
-  u.onend = u.onerror = function () {   // без голоса (ошибка/мгновенный конец) держим сцену расчётное время
+  function fin() {   // без голоса (ошибка/мгновенный конец) держим сцену расчётное время
     if (done) return; done = true; clearTimeout(fallback);
     var left = est * 0.6 - (Date.now() - t0); left > 0 ? setTimeout(next, left) : next();
-  };
+  }
+  if (st.lang === "en") { sayEn(st.say, st.slow ? Math.max(0.6, S.rate - 0.25) : S.rate, fin); return; }
+  var u = new SpeechSynthesisUtterance(st.say);
+  u.lang = st.lang; var nv = natVoice(st.lang); if (nv) u.voice = nv; u.rate = 1;
+  u.onend = u.onerror = fin;
   try { speechSynthesis.speak(u); } catch (e) { setTimeout(next, 1500); }
 }
 function playerCmd(cmd, day) {
   var p = player; if (!p) return;
-  try { speechSynthesis.cancel(); } catch (e) {}
+  stopAll();
   p.token++;
   function sceneStart(i) { var k = sceneKey(p.steps[i].scene); while (i > 0 && sceneKey(p.steps[i - 1].scene) === k) i--; return i; }
   if (cmd === "toggle") { p.playing = !p.playing; if (p.playing) p.i = sceneStart(p.i); }
@@ -991,6 +1032,7 @@ function applyTheme() {
 
 document.addEventListener("click", function (e) {
   var el, p;
+  unlockAudio();
   if ((el = e.target.closest("[data-pv]"))) { if (el.dataset.pv === "close") closePlayer(); else playerCmd(el.dataset.pv); return; }
   if ((el = e.target.closest("[data-pv-day]"))) { playerCmd("day", +el.dataset.pvDay); return; }
   if ((el = e.target.closest("[data-video]"))) { p = el.dataset.video.split(":"); openPlayer(+p[0], p[1] ? +p[1] : 0); return; }
@@ -1000,7 +1042,7 @@ document.addEventListener("click", function (e) {
   if ((el = e.target.closest("[data-lesson]"))) { p = el.dataset.lesson.split(":"); startLesson(p[0], +p[1]); return; }
   if ((el = e.target.closest("[data-vtest]"))) {
     var sel = document.getElementById(el.dataset.vtest), lg = sel.getAttribute("data-lang");
-    try { speechSynthesis.cancel(); } catch (x) {}
+    stopAll();
     var tu = new SpeechSynthesisUtterance(el.dataset.sample), tv = bestVoice(lg, sel.value);
     tu.lang = lg; if (tv) tu.voice = tv; tu.rate = lg.indexOf("en") === 0 ? S.rate : 1;
     speechSynthesis.speak(tu); return;
@@ -1009,9 +1051,10 @@ document.addEventListener("click", function (e) {
   if ((el = e.target.closest("[data-lang]"))) { S.lang = el.dataset.lang; save(); rerender(); return; }
   if ((el = e.target.closest("[data-set-theme]"))) { S.theme = el.dataset.setTheme; save(); applyTheme(); rerender(); return; }
   if ((el = e.target.closest("[data-rate]"))) { S.rate = parseFloat(el.dataset.rate); save(); rerender(); return; }
+  if ((el = e.target.closest("[data-rec]"))) { S.rec = el.dataset.rec === "1"; save(); rerender(); return; }
   if ((el = e.target.closest("[data-voice]"))) { S.voice = el.dataset.voice; save(); rerender(); return; }
 
-  if (e.target.closest("[data-next]")) { lessonState.step++; try { speechSynthesis.cancel(); } catch (x) {} renderLesson(); return; }
+  if (e.target.closest("[data-next]")) { lessonState.step++; stopAll(); renderLesson(); return; }
   if (e.target.closest("[data-finish]")) { finishLesson(); return; }
   if ((el = e.target.closest("[data-playall]"))) { sayList(Array.prototype.slice.call(document.querySelectorAll("#" + el.dataset.playall + " [data-say]"))); return; }
   if ((el = e.target.closest("[data-hidetr]"))) {
