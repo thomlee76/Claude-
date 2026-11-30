@@ -23,6 +23,19 @@ def split_at(profile, lo, hi):
     return lo + i if seg[i] > 235 else (lo + hi) // 2
 
 
+def split_col(a, H):
+    """Светлая строка-канавка внутри колонки: сначала около середины, потом шире."""
+    # канавка — почти белая И однородная строка (небо тоже светлое, но неровное)
+    prof = np.where(a.std(axis=1) < 14, a.mean(axis=1), 0)
+    for lo, hi in ((.45, .55), (.25, .75)):
+        seg = prof[int(H * lo):int(H * hi)]
+        idx = np.where(seg > 235)[0]
+        if len(idx):
+            mid = (H * (hi - lo)) / 2
+            return int(H * lo) + int(idx[np.argmin(abs(idx - mid))])
+    return H // 2
+
+
 def trim(tile):
     """Срезает светлые полосы-канавки по краям панели."""
     a = np.asarray(tile.convert('L')).astype(int)
@@ -46,8 +59,11 @@ def main(path, days):
     W, H = im.size
     g = np.asarray(im.convert('L')).astype(int)
     x = split_at(g.mean(axis=0), int(W * .45), int(W * .55))
-    y = split_at(g.mean(axis=1), int(H * .45), int(H * .55))
-    boxes = [(0, 0, x, y), (x, 0, W, y), (0, y, x, H), (x, y, W, H)]
+    # горизонтальный разрез ищем в каждой колонке отдельно: Recraft иногда
+    # делает панели разной высоты (левая верхняя ниже, правая выше и т.п.)
+    yl = split_col(g[:, :x], H)
+    yr = split_col(g[:, x:], H)
+    boxes = [(0, 0, x, yl), (x, 0, W, yr), (0, yl, x, H), (x, yr, W, H)]
     os.makedirs(OUT, exist_ok=True)
     for d, box in zip(days, boxes):
         tile = to32(trim(im.crop(box)))
