@@ -216,3 +216,4 @@ body.noscroll{overflow:hidden}
 .pv-chips button.on{background:var(--ink); color:var(--bg)}
 @media (max-height:700px){.pv-img{max-height:34vh}.pv-pat{font-size:28px}.pv-en{font-size:22px}}
 .pv-en b.v{color:var(--red); background:linear-gradient(transparent 60%, var(--card) 60%); padding:0 2px}
+.exh{font:400 16px var(--f-head); margin:18px 2px 8px; letter-spacing:.02em}

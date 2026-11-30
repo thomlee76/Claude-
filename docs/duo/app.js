@@ -149,7 +149,9 @@ var UI = {
   cardsN:     ["%1", "%1장"],
   nextStep:   ["Дальше →", "다음 단계 →"],
   st_intro:   ["Выражение и цитата из книги", "표현 · 책 인용"],
-  st_ex:      ["Model Examples · 15 фраз", "Model Examples · 15문장"],
+  st_ex:      ["Model Examples", "Model Examples"],
+  exWork:     ["💼 По работе", "💼 업무"],
+  exLife:     ["🏠 В жизни", "🏠 일상"],
   video:      ["🎬 Видео главы %1", "🎬 챕터 %1 영상"],
   videoHint:  ["~%1 мин · обзор → уроки → повторение", "약 %1분 · 개요 → 레슨 → 복습"],
   lessonVid:  ["🎬 Видео с этого урока", "🎬 이 레슨부터 영상"],
@@ -511,7 +513,7 @@ function renderLesson() {
     '<div class="top"><button class="x b" data-home="1" aria-label="' + ui("back") + '">✕</button>' +
     '<div class="prog ' + col + '"><i style="width:' + Math.round((k + 1) / steps.length * 100) + '%"></i></div>' +
     '<span class="sticker sm">' + (k + 1) + " / " + steps.length + "</span>" + langBtn() + "</div>" +
-    '<div class="stepname">' + ui("st_" + step) + "</div>";
+    '<div class="stepname">' + ui("st_" + step) + (step === "ex" && f ? " · " + (f.examples.length + (f.more || []).length) + (S.lang === "ko" ? "문장" : " фраз") : "") + "</div>";
 
   if (step === "intro") {
     html += '<div class="pat b ' + col + '"><div class="lab">' + (id === "verb" ? "① " : "② ") + cname(id) + " · " + (id === "verb" ? "DAY " : "Day ") + n + "</div>" +
@@ -532,7 +534,10 @@ function renderLesson() {
     var more = f.more || [];
     html += '<div class="tools"><button class="sticker" data-playall="exs">' + ui("listenAll") + "</button>" +
       '<button class="sticker' + (document.body.classList.contains("hide-tr") ? " on" : "") + '" data-hidetr="1">' + ui("hideTr") + "</button></div>" +
-      '<div id="exs">' + f.examples.concat(more).map(function (e, i) { return exCard(e, i + 1); }).join("") + "</div>";
+      '<div id="exs">' + (id === "expr"   // 기초표현: 4 по работе + 4 из жизни
+        ? '<div class="exh">' + ui("exWork") + "</div>" + f.examples.map(function (e, i) { return exCard(e, i + 1); }).join("") +
+          '<div class="exh">' + ui("exLife") + "</div>" + more.map(function (e, i) { return exCard(e, f.examples.length + i + 1); }).join("")
+        : f.examples.concat(more).map(function (e, i) { return exCard(e, i + 1); }).join("")) + "</div>";
   }
   if (step === "talk") {
     html += '<div class="tools"><button class="sticker" data-playall="dlg">' + ui("listenAll") + '</button></div><p class="fine">' + ui("hintDlg") + "</p>" +
@@ -730,7 +735,7 @@ function buildChapterScript(k) {
     add(ls, speakable(d.pattern), "en");
     add(ls, ko ? d.ko : "", natLang());
     add(ls, firstSentences(t(f.meaning), 2), natLang());
-    f.examples.slice(0, 3).forEach(function (e, i) {
+    [f.examples[0], f.examples[1], (f.more || [])[0] || f.examples[2]].forEach(function (e, i) {   // 2 по работе + 1 из жизни
       var es = { type: "ex", day: d.day, i: i, e: e };
       add(es, ko ? "예문 " + (i + 1) + "." : "Пример " + (i + 1) + ".", natLang());
       add(es, e.en, "en");
@@ -753,7 +758,7 @@ function buildChapterScript(k) {
   add({ type: "recapT", ch: k }, ko ? "마지막으로 복습 퀴즈! 우리말을 듣고 영어로 말해 보세요." : "Напоследок — мини-повторение. Услышите перевод — скажите по-английски.", natLang());
   days.forEach(function (d) {
     var f = COURSES.expr.full(d.day); if (!f) return;
-    var e = f.examples[0], rs = { type: "recap", day: d.day, e: e, reveal: false };
+    var e = (f.more || [])[1] || f.examples[0], rs = { type: "recap", day: d.day, e: e, reveal: false };
     add(rs, tr(e), natLang());
     add(rs, "", null, { wait: 2500 + e.en.length * 60 });
     add(Object.assign({}, rs, { reveal: true }), e.en, "en");

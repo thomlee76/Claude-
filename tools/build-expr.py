@@ -6,9 +6,11 @@
   content/expr/toc.json         — оглавление книги (pattern, ko, page — цитата из книги)
   content/expr/src/lessons_*.py — уроки L[day] = {...}, написаны самостоятельно
 
-Проверяет: 6 examples + 9 more, 4 реплики диалога (ровно одна you=True),
-3 notes, 2 задания (build + pick), непустые key и переводы, нет повторов,
-ключевые слова урока встречаются хотя бы в 10 из 15 примеров.
+Проверяет: 4 примера work (работа: экспорт медоборудования) + 4 примера life
+(быт), 4 реплики диалога (ровно одна you=True), 3 notes, 2 задания
+(build + pick), непустые key и переводы, нет повторов, ключевые слова урока
+встречаются хотя бы в 7 из 8 примеров. В expr-data.js work уходит в
+examples, life — в more (так их читает приложение).
 """
 import glob, importlib, json, os, re, sys
 
@@ -36,7 +38,7 @@ for day, b in sorted(lessons.items()):
     tag = 'Day %d' % day
     if day not in days:
         errors.append('%s: нет в оглавлении' % tag); continue
-    for key, n in (('examples', 6), ('more', 9), ('dialogue', 4), ('notes', 3), ('quiz', 2)):
+    for key, n in (('work', 4), ('life', 4), ('dialogue', 4), ('notes', 3), ('quiz', 2)):
         if len(b.get(key, [])) != n:
             errors.append('%s: %s — %d вместо %d' % (tag, key, len(b.get(key, [])), n))
     keys = b.get('key') or []
@@ -48,7 +50,7 @@ for day, b in sorted(lessons.items()):
     if sum(1 for d in b.get('dialogue', []) if d.get('you')) != 1:
         errors.append('%s: в диалоге должна быть ровно одна реплика ученика' % tag)
     seen = set()
-    for item in b.get('examples', []) + b.get('more', []) + b.get('dialogue', []):
+    for item in b.get('work', []) + b.get('life', []) + b.get('dialogue', []):
         for lang in ('en', 'ru', 'ko'):
             if not item.get(lang):
                 errors.append('%s: пустое поле %s в "%s"' % (tag, lang, item.get('en', '?')))
@@ -58,9 +60,9 @@ for day, b in sorted(lessons.items()):
         seen.add(k)
     if keys:
         rx = re.compile('|'.join(re.escape(k) for k in keys), re.I)
-        hits = sum(1 for e in b.get('examples', []) + b.get('more', []) if rx.search(e['en']))
-        if hits < 10:
-            errors.append('%s: key %s встречается только в %d из 15 примеров' % (tag, keys, hits))
+        hits = sum(1 for e in b.get('work', []) + b.get('life', []) if rx.search(e['en']))
+        if hits < 7:
+            errors.append('%s: key %s встречается только в %d из 8 примеров' % (tag, keys, hits))
     types = sorted(q.get('type') for q in b.get('quiz', []))
     if types != ['build', 'pick']:
         errors.append('%s: нужно одно задание build и одно pick, есть %s' % (tag, types))
@@ -73,6 +75,13 @@ for day, b in sorted(lessons.items()):
                 errors.append('%s: у вопроса должен быть ровно один верный вариант' % tag)
 
 if errors:
+    days_arg = [int(a) for a in sys.argv[1:3]] if len(sys.argv) > 2 else None
+    if days_arg:   # python3 tools/build-expr.py 21 40 — показать ошибки только этих уроков
+        errors = [e for e in errors if not re.match(r'Day (\d+)', e) or days_arg[0] <= int(re.match(r'Day (\d+)', e).group(1)) <= days_arg[1]]
+        print('ОШИБКИ (Day %d–%d):' % tuple(days_arg) if errors else 'Day %d–%d: ошибок нет' % tuple(days_arg))
+        for e in errors:
+            print('  ' + e)
+        sys.exit(1 if errors else 0)
     print('ОШИБКИ:')
     for e in errors:
         print('  ' + e)
@@ -85,6 +94,11 @@ for d in toc['days']:
         d['image'] = img
     else:
         d.pop('image', None)
+
+# приложение читает examples/more: работа → examples, быт → more
+for b in lessons.values():
+    b['examples'] = b.pop('work')
+    b['more'] = b.pop('life')
 
 out_dir = os.path.join(ROOT, 'docs/duo')
 os.makedirs(out_dir, exist_ok=True)
