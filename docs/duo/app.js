@@ -151,6 +151,12 @@ var UI = {
   st_intro:   ["Выражение и цитата из книги", "표현 · 책 인용"],
   st_ex:      ["Model Examples", "Model Examples"],
   exWork:     ["💼 По работе", "💼 업무"],
+  continueRow:["Продолжить", "이어서 학습"],
+  videosRow:  ["Видео глав · 기초표현", "챕터 영상 · 기초표현"],
+  play:       ["Смотреть", "재생"],
+  toLesson:   ["Урок", "레슨"],
+  minN:       ["%1 мин", "%1분"],
+  progressRow:["Прогресс", "진도"],
   exLife:     ["🏠 В жизни", "🏠 일상"],
   video:      ["🎬 Видео главы %1", "🎬 챕터 %1 영상"],
   videoHint:  ["~%1 мин · обзор → уроки → повторение", "약 %1분 · 개요 → 레슨 → 복습"],
@@ -343,6 +349,12 @@ function streak() {
   while (dates[cur]) { n++; cur = addDays(cur, -1); }
   return n;
 }
+var ICON = {   // линейные иконки панели (стиль P)
+  home: '<svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg>',
+  grid: '<svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>',
+  cards: '<svg viewBox="0 0 24 24"><rect x="6" y="3" width="13" height="16" rx="2"/><path d="M3 7v12a2 2 0 0 0 2 2h10"/></svg>',
+  gear: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 0 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 0 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 0 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 0 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>'
+};
 function render(html, tab) {
   view.innerHTML = html;
   window.scrollTo(0, 0);
@@ -350,7 +362,7 @@ function render(html, tab) {
   document.body.classList.toggle("in-lesson", !tab);
   if (tab) {
     S.tab = tab;
-    tabbar.innerHTML = [["today", "🏠", "tabToday"], ["map", "🗺️", "tabMap"], ["review", "🃏", "tabReview"], ["settings", "⚙️", "tabSettings"]].map(function (x) {
+    tabbar.innerHTML = [["today", ICON.home, "tabToday"], ["map", ICON.grid, "tabMap"], ["review", ICON.cards, "tabReview"], ["settings", ICON.gear, "tabSettings"]].map(function (x) {
       var badge = x[0] === "review" && dueCards().length ? '<i class="badge">' + dueCards().length + "</i>" : "";
       return '<button data-tab-go="' + x[0] + '" class="' + (tab === x[0] ? "on" : "") + '"><span>' + x[1] + "</span>" + ui(x[2]) + badge + "</button>";
     }).join("");
@@ -365,33 +377,58 @@ function segBars(n, cls) {
   return '<div class="seg ' + cls + '">' + s + "</div>";
 }
 
-/* ---------- 오늘 ---------- */
-function todayCard(id) {
-  var c = COURSES[id], n = currentDay(id), b = c.base(n), fin = doneCount(id) >= 100, dt = doneTodayFor(id);
-  var lab = (id === "verb" ? "①" : "②") + " " + cname(id) + " · " + (id === "verb" ? "DAY " : "Day ") + n + (id === "expr" ? " · p." + b.page : "");
-  var body = id === "verb"
-    ? '<div class="w">' + c.title(b) + '</div><div class="s">' + esc(b.en) + '</div><div class="k">' + esc(tr(b)) + "</div>"
-    : '<div class="w expr">' + c.title(b) + '</div><div class="k kb">' + esc(gloss(b)) + "</div>";
-  return '<button class="card b ' + (id === "verb" ? "red" : "blue") + (dt ? " did" : "") + '" data-lesson="' + id + ":" + n + '">' +
-    '<div class="lab">' + lab + (dt ? ' <span class="okm">✓ ' + ui("doneToday") + "</span>" : "") + (fin ? " · " + ui("courseDone") : "") + "</div>" +
-    body + '<span class="go">' + (dt ? "↻" : "▶") + "</span></button>";
+/* ---------- 오늘 (стиль P «стриминг»): баннер главы → «продолжить» → видео глав ---------- */
+function posterImg(id, b) {
+  if (!b || !b.image) return "";
+  return id === "verb" ? (window.IMG_BASE || "../images/") + b.image : b.image;
+}
+function poster(id) {
+  var c = COURSES[id], n = currentDay(id), b = c.base(n), dt = doneTodayFor(id), img = posterImg(id, b);
+  var title = id === "verb" ? c.title(b) : c.title(b);
+  var sub = id === "verb" ? esc(b.en) : esc(gloss(b));
+  return '<button class="poster ' + id + (dt ? " did" : "") + '" data-lesson="' + id + ":" + n + '">' +
+    '<div class="ph">' + (img ? '<img src="' + esc(img) + '" alt="" loading="lazy">' : "") +
+      '<span class="tag">' + (id === "verb" ? "①" : "②") + " " + cname(id) + "</span>" +
+      (dt ? '<span class="okm">✓ ' + ui("doneToday") + "</span>" : "") +
+      '<span class="pp">▶</span></div>' +
+    '<div class="pr"><i style="width:' + Math.max(2, doneCount(id)) + '%"></i></div>' +
+    '<div class="pt"><b class="' + (id === "expr" ? "expr" : "") + '">' + title + "</b><span>" + (id === "verb" ? "DAY " : "Day ") + n + " · " + sub + "</span></div></button>";
+}
+function heroBanner() {
+  var n = currentDay("expr"), k = chapterOf("expr", n).n, ch = window.EXPR_CHAPTERS[k], b = COURSES.expr.base(n);
+  return '<section class="hero">' + (b.image ? '<img src="' + esc(b.image) + '" alt="">' : "") +
+    '<div class="hero-in"><span class="kicker">' + (S.lang === "ko" ? "챕터 " : "Глава ") + k + " · " + ui("cExpr") + " · Day " + ch.from + "–" + ch.to + "</span>" +
+    '<h1 class="htitle">' + esc(t(ch)) + "</h1>" +
+    '<div class="hmeta">' + esc(ui("videoHint", chapterMinutes(k))) + "</div>" +
+    '<div class="hbtns"><button class="btn-play" data-video="' + k + '">▶ ' + ui("play") + "</button>" +
+    '<button class="btn-ghost" data-lesson="expr:' + n + '">' + ui("toLesson") + " " + n + "</button></div></div></section>";
+}
+function chapterRow() {
+  var chs = window.EXPR_CHAPTERS, cur = chapterOf("expr", currentDay("expr")).n;
+  return '<div class="rowh">' + ui("videosRow") + '</div><div class="rail">' + Object.keys(chs).map(function (k) {
+    var ch = chs[k], img = (COURSES.expr.base(ch.from) || {}).image, done = 0;
+    for (var d = ch.from; d <= ch.to; d++) if (S.done.expr[d]) done++;
+    return '<button class="tile' + (+k === cur ? " cur" : "") + '" data-video="' + k + '"><div class="ph">' + (img ? '<img src="' + esc(img) + '" alt="" loading="lazy">' : "") +
+      '<span class="num">' + k + "</span></div>" +
+      '<div class="pr"><i style="width:' + Math.round(done / (ch.to - ch.from + 1) * 100) + '%"></i></div>' +
+      "<b>" + esc(t(ch)) + "</b><span>Day " + ch.from + "–" + ch.to + "</span></button>";
+  }).join("") + "</div>";
 }
 function viewToday() {
   lessonState = null; reviewState = null;
   try { speechSynthesis.cancel(); } catch (e) {}
-  var st = streak(), due = dueCards().length, both = doneTodayFor("verb") && doneTodayFor("expr");
-  var title = both ? ui("titleDone") : ui("titleA1") + "<br><em>" + ui("titleA2a") + "</em> " + ui("titleA2b");
-  var html = '<div class="pad">' +
-    (st ? '<span class="sticker tilt">🔥 ' + ui("streakN", st) + "</span>" : '<span class="sticker tilt">✏️ ' + ui("letsGo") + "</span>") +
-    '<h1 class="title">' + title + "</h1>" +
-    '<div class="date">' + esc(humanDate()) + "</div>" +
-    todayCard("verb") + todayCard("expr") + videoBtn(chapterOf("expr", currentDay("expr")).n) +
-    '<div class="bars b">' +
-      '<div class="bar"><span>' + ui("cVerb") + "</span>" + segBars(doneCount("verb"), "r") + "<b>" + doneCount("verb") + "</b></div>" +
-      '<div class="bar"><span>' + ui("cExpr") + "</span>" + segBars(doneCount("expr"), "bl") + "<b>" + doneCount("expr") + "</b></div>" +
-    "</div>" +
-    '<button class="rev b" data-tab-go="review"><span>' + ui("reviewToday") + "</span><b>" + ui("cardsN", due) + "</b></button>" +
-  "</div>";
+  var st = streak(), due = dueCards().length;
+  var html = '<header class="brand"><b>동사 <i>×</i> 표현 100</b>' +
+      '<span class="streak">' + (st ? "🔥 " + ui("streakN", st) : esc(humanDate())) + "</span></header>" +
+    heroBanner() +
+    '<div class="pad">' +
+    '<div class="rowh">' + ui("continueRow") + '</div><div class="rail two">' + poster("verb") + poster("expr") + "</div>" +
+    '<button class="rev" data-tab-go="review"><span>' + ui("reviewToday") + "</span><b>" + ui("cardsN", due) + " ›</b></button>" +
+    chapterRow() +
+    '<div class="rowh">' + ui("progressRow") + '</div><div class="bars">' +
+      '<div class="bar"><span>' + ui("cVerb") + '</span><div class="line r"><i style="width:' + doneCount("verb") + '%"></i></div><b>' + doneCount("verb") + "</b></div>" +
+      '<div class="bar"><span>' + ui("cExpr") + '</span><div class="line bl"><i style="width:' + doneCount("expr") + '%"></i></div><b>' + doneCount("expr") + "</b></div>" +
+    "</div></div>";
   render(html, "today");
 }
 
@@ -518,17 +555,19 @@ function renderLesson() {
     '<div class="stepname">' + ui("st_" + step) + (step === "ex" && f ? " · " + (f.examples.length + (f.more || []).length) + (S.lang === "ko" ? "문장" : " фраз") : "") + "</div>";
 
   if (step === "intro") {
-    html += '<div class="pat b ' + col + '"><div class="lab">' + (id === "verb" ? "① " : "② ") + cname(id) + " · " + (id === "verb" ? "DAY " : "Day ") + n + "</div>" +
-      '<div class="w' + (id === "expr" ? " expr" : "") + '">' + c.title(b) + "</div>" + (id === "expr" ? '<div class="k">' + esc(gloss(b)) + "</div>" : "") + "</div>" +
-      citeBox(id, n);
-    if (id === "verb" && b.image) {
+    var pimg = posterImg(id, b);
+    html += '<section class="pat ' + col + (pimg ? "" : " noimg") + '">' + (pimg ? '<img src="' + esc(pimg) + '" alt="">' : "") +
+      '<div class="pat-in"><div class="lab">' + (id === "verb" ? "① " : "② ") + cname(id) + " · " + (id === "verb" ? "DAY " : "Day ") + n + (id === "expr" ? " · p." + b.page : "") + "</div>" +
+      '<div class="w' + (id === "expr" ? " expr" : "") + '">' + c.title(b) + "</div>" +
+      (id === "expr" ? '<div class="k">' + esc(gloss(b)) + "</div>" : '<div class="k">' + esc(b.en) + "</div>") + "</div></section>";
+    if (id === "verb") {
       var yv = ytVerb(n);
-      html += '<div class="scene b"><img src="' + esc((window.IMG_BASE || "../images/") + b.image) + '" alt=""><a class="sticker sm yt" target="_blank" rel="noopener" href="' + yv.url + '">🎬 DAY ' + yv.from + "–" + yv.to + "</a></div>";
-    } else if (id === "expr") {
-      if (b.image) html += '<div class="scene b"><img src="' + esc(b.image) + '" alt=""></div>';
-      html += '<div class="vrow"><button class="sticker on blue" data-video="' + chapterOf("expr", n).n + ":" + n + '">' + ui("lessonVid") + "</button>" +
-        '<a class="sticker ytl" target="_blank" rel="noopener" href="' + ytExpr(n) + '">▶ YouTube · 빨모쌤</a></div>';
+      html += '<div class="vrow"><a class="btn-ghost sm" target="_blank" rel="noopener" href="' + yv.url + '">▶ YouTube · DAY ' + yv.from + "–" + yv.to + "</a></div>";
+    } else {
+      html += '<div class="vrow"><button class="btn-play sm" data-video="' + chapterOf("expr", n).n + ":" + n + '">' + ui("lessonVid") + "</button>" +
+        '<a class="btn-ghost sm" target="_blank" rel="noopener" href="' + ytExpr(n) + '">▶ YouTube · 빨모쌤</a></div>';
     }
+    html += citeBox(id, n);
     if (f) html += '<div class="mean b"><div class="lab2">' + ui("meaning") + "</div>" + esc(t(f.meaning)) + "</div>" +
       '<p class="fine">' + ui("ownNote") + "</p>";
   }
@@ -666,7 +705,7 @@ function grade(ok) {
 }
 
 /* ---------- офлайн ---------- */
-var CACHE = "duo100-v3";
+var CACHE = "duo100-v4";
 function offlineUrls() {
   var list = ["./", "index.html", "app.js", "duo.css", "expr-data.js", "manifest.webmanifest", "fonts/bhs.css", "fonts/BlackHanSans-subset.woff2",
     "../data.js", "../fonts.css", "../icons/alt/duo-180.png", "../icons/alt/duo-192.png", "../icons/alt/duo-512.png"];
@@ -844,9 +883,9 @@ function playerFrame() {
   var lessons = window.EXPR_DAYS.filter(function (d) { return d.day >= ch.from && d.day <= ch.to; });
   var curDay = st.scene.day;
   return '<div class="pv-top"><button class="pv-x" data-pv="close" aria-label="close">✕</button>' +
-    '<div class="pv-ttl">🎬 ' + (S.lang === "ko" ? "챕터 " : "Глава ") + p.ch + " · " + esc(t(ch)) + "</div></div>" +
-    '<div class="pv-bar"><i style="width:' + Math.round((p.i + 1) / p.steps.length * 100) + '%"></i></div>' +
+    '<div class="pv-ttl">' + (S.lang === "ko" ? "챕터 " : "Глава ") + p.ch + " · " + esc(t(ch)) + "</div></div>" +
     '<div class="pv-stage" id="pvStage"></div>' +
+    '<div class="pv-bar"><i style="width:' + Math.round((p.i + 1) / p.steps.length * 100) + '%"></i></div>' +
     '<div class="pv-ctl"><button data-pv="prev">⏮</button><button class="pp" data-pv="toggle">' + (p.playing ? "⏸" : "▶") + '</button><button data-pv="next">⏭</button></div>' +
     '<div class="pv-chips">' + lessons.map(function (d) {
       return '<button data-pv-day="' + d.day + '" class="' + (d.day === curDay ? "on" : "") + '">' + d.day + "</button>";
@@ -860,6 +899,8 @@ function playerStep() {
   el.innerHTML = playerFrame();
   var stage = document.getElementById("pvStage");
   stage.innerHTML = sceneHTML(st.scene);
+  stage.classList.toggle("cine", !!stage.querySelector(".pv-img"));   // картинка на весь кадр + субтитры поверх
+  el.classList.toggle("cine", stage.classList.contains("cine"));
   if (key !== p.lastScene) { stage.classList.add("enter"); p.lastScene = key; }
   if (!p.playing) return;
   var tok = ++p.token;
