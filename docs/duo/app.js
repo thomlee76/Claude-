@@ -11,7 +11,7 @@
 /* ---------- состояние ---------- */
 var KEY = "duo.v1";
 var DEFAULTS = {
-  lang: "ko", theme: "auto", rate: 0.95, voice: "en-US", reminder: "10:00",
+  lang: "ko", theme: "auto", rate: 0.95, voice: "en-US", voiceEn: "", voiceNat: {}, reminder: "10:00",
   start: null,                       // дата первого урока в этом приложении
   done: { verb: {}, expr: {} },      // { "1": "2026-11-29" }
   queue: [],                         // карточки повторения
@@ -152,6 +152,12 @@ var UI = {
   st_ex:      ["Model Examples", "Model Examples"],
   exWork:     ["💼 По работе", "💼 업무"],
   continueRow:["Продолжить", "이어서 학습"],
+  vEn:        ["Голос: английский", "영어 음성"],
+  vNat:       ["Голос: пояснения", "설명 음성"],
+  vAuto:      ["Авто (лучший)", "자동 (최상)"],
+  vTest:      ["▶ Проба", "▶ 듣기"],
+  vHint:      ["Лучше всего звучат голоса с пометкой Premium/Enhanced. Скачать: Настройки iPhone → Универсальный доступ → Устный контент → Голоса → English → Ava или Zoe (Premium); для пояснений — Русский → Milena (улучшенный) / 한국어 → Yuna (고품질). Потом перезапустите приложение.",
+               "Premium/고품질 표시가 있는 음성이 가장 자연스럽습니다. 다운로드: iPhone 설정 → 손쉬운 사용 → 읽기 및 말하기 → 음성 → 영어 → Ava 또는 Zoe (프리미엄), 설명용은 한국어 → 유나 (고품질). 받은 뒤 앱을 다시 실행하세요."],
   videosRow:  ["Видео глав · 기초표현", "챕터 영상 · 기초표현"],
   play:       ["Смотреть", "재생"],
   toLesson:   ["Урок", "레슨"],
@@ -196,8 +202,41 @@ function tr(item) { return S.lang === "ko" ? item.ko : item.ru; }
 /* ---------- озвучка ---------- */
 var voices = [];
 function loadVoices() { try { voices = speechSynthesis.getVoices() || []; } catch (e) {} }
-if (window.speechSynthesis) { loadVoices(); speechSynthesis.onvoiceschanged = loadVoices; }
-function pickVoice() { return voices.filter(function (x) { return x.lang === S.voice || x.lang.replace("_", "-") === S.voice; })[0]; }
+if (window.speechSynthesis) {
+  loadVoices();
+  speechSynthesis.onvoiceschanged = function () {   // на iOS список голосов приходит не сразу
+    loadVoices();
+    if (S.tab === "settings" && !lessonState && !reviewState && !player && document.getElementById("selEn")) viewSettings();
+  };
+}
+/* Выбор голоса. Раньше брался первый голос языка, а на iPhone первыми часто идут
+   роботизированные/шуточные (Albert, Fred, Bubbles, Zarvox…). Теперь: голос из настроек,
+   иначе лучший по рейтингу — Premium/Enhanced, затем известные хорошие имена. */
+var VOICE_BAD = /Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Good News|Jester|Organ|Superstar|Trinoids|Whisper|Wobble|Zarvox|Fred|Junior|Kathy|Ralph|Grandma|Grandpa|Eddy|Flo|Reed|Rocko|Sandy|Shelley|Novelty/i;
+var VOICE_GOOD = /Ava|Samantha|Allison|Susan|Zoe|Evan|Nathan|Joelle|Noelle|Tom|Nicky|Aaron|Daniel|Kate|Serena|Arthur|Martha|Stephanie|Jamie|Oliver|Yuna|Sora|Minsu|Jian|Milena|Yuri|Katya|Google|Microsoft/i;
+function vLang(v) { return (v.lang || "").replace("_", "-"); }
+function voiceScore(v, lang) {
+  var n = v.name || "", sc = 0;
+  if (VOICE_BAD.test(n)) sc -= 1000;
+  if (/Premium/i.test(n)) sc += 120;
+  if (/Enhanced|Neural|Natural|Siri|Online/i.test(n)) sc += 90;
+  if (VOICE_GOOD.test(n)) sc += 40;
+  if (vLang(v) === lang) sc += 15;
+  if (v.localService) sc += 5;
+  return sc;
+}
+function voicesFor(lang) {   // голоса языка, лучшие сверху
+  var pre = lang.slice(0, 2);
+  return voices.filter(function (v) { return vLang(v).indexOf(pre) === 0; })
+    .sort(function (a, b) { return voiceScore(b, lang) - voiceScore(a, lang); });
+}
+function bestVoice(lang, wanted) {
+  var list = voicesFor(lang);
+  if (wanted) { var w = list.filter(function (v) { return v.name === wanted; })[0]; if (w) return w; }
+  return list[0];
+}
+function pickVoice() { return bestVoice(S.voice, S.voiceEn); }
+function natVoice(lang) { return bestVoice(lang, S.voiceNat && S.voiceNat[lang]); }
 function clearPlaying() { document.querySelectorAll(".playing").forEach(function (x) { x.classList.remove("playing"); }); }
 function speak(text, el) {
   if (!window.speechSynthesis) return toast(ui("noTts"));
@@ -480,6 +519,9 @@ function viewSettings() {
       row(ui("theme"), "", seg("data-set-theme", [["auto", ui("tAuto")], ["light", ui("tLight")], ["dark", ui("tDark")]], S.theme)) +
       row(ui("rate"), "", seg("data-rate", [[0.75, "0.75"], [0.95, "0.95"], [1.1, "1.1"]], S.rate)) +
       row(ui("accent"), "", seg("data-voice", [["en-US", "US"], ["en-GB", "UK"]], S.voice)) +
+      voiceRow("vEn", "selEn", S.voice, S.voiceEn, "I almost missed my flight.") +
+      voiceRow("vNat", "selNat", natLang(), (S.voiceNat || {})[natLang()], S.lang === "ko" ? "방금 비행기를 놓칠 뻔했어요." : "Я чуть не опоздал на рейс.") +
+      '<p class="fine">' + ui("vHint") + "</p>" +
     "</div>" +
     '<div class="box b">' +
       row(ui("progVerb"), ui("progHint"), '<input type="number" id="progVerb" min="0" max="100" inputmode="numeric" value="' + doneCount("verb") + '">') +
@@ -493,7 +535,19 @@ function viewSettings() {
   render(html, "settings");
   wireSettings();
 }
+function voiceRow(label, id, lang, cur, sample) {
+  var list = voicesFor(lang);
+  var opts = '<option value="">' + ui("vAuto") + (list[0] ? " — " + esc(list[0].name) : "") + "</option>" + list.map(function (v) {
+    var q = voiceScore(v, lang) < 0 ? " ✗" : (/Premium|Enhanced|Neural|Natural|Siri/i.test(v.name) ? " ★" : "");
+    return '<option value="' + esc(v.name) + '"' + (v.name === cur ? " selected" : "") + ">" + esc(v.name) + " · " + esc(vLang(v)) + q + "</option>";
+  }).join("");
+  return '<div class="srow"><div><label>' + ui(label) + '</label></div><div class="vsel"><select id="' + id + '" data-lang="' + lang + '">' + opts + "</select>" +
+    '<button class="sticker sm" data-vtest="' + id + '" data-sample="' + esc(sample) + '">' + ui("vTest") + "</button></div></div>";
+}
 function wireSettings() {
+  var sEn = document.getElementById("selEn"), sNat = document.getElementById("selNat");
+  if (sEn) sEn.onchange = function () { S.voiceEn = this.value; save(); };
+  if (sNat) sNat.onchange = function () { S.voiceNat = S.voiceNat || {}; S.voiceNat[this.getAttribute("data-lang")] = this.value; save(); };
   document.getElementById("progVerb").onchange = function () {
     var n = Math.max(0, Math.min(100, parseInt(this.value, 10) || 0)), d = {}, t0 = addDays(todayISO(), -1);
     for (var i = 1; i <= n; i++) d[i] = S.done.verb[i] || t0;
@@ -705,7 +759,7 @@ function grade(ok) {
 }
 
 /* ---------- офлайн ---------- */
-var CACHE = "duo100-v4";
+var CACHE = "duo100-v5";
 function offlineUrls() {
   var list = ["./", "index.html", "app.js", "duo.css", "expr-data.js", "manifest.webmanifest", "fonts/bhs.css", "fonts/BlackHanSans-subset.woff2",
     "../data.js", "../fonts.css", "../icons/alt/duo-180.png", "../icons/alt/duo-192.png", "../icons/alt/duo-512.png"];
@@ -910,7 +964,7 @@ function playerStep() {
   if (!st.say) { setTimeout(next, 300); return; }
   var u = new SpeechSynthesisUtterance(st.say);
   if (st.lang === "en") { u.lang = S.voice; var v = pickVoice(); if (v) u.voice = v; u.rate = st.slow ? Math.max(0.6, S.rate - 0.25) : S.rate; }
-  else { u.lang = st.lang; var nv = voices.filter(function (x) { return x.lang.replace("_", "-").indexOf(st.lang) === 0; })[0]; if (nv) u.voice = nv; u.rate = 1; }
+  else { u.lang = st.lang; var nv = natVoice(st.lang); if (nv) u.voice = nv; u.rate = 1; }
   var done = false, fallback = setTimeout(function () { if (!done) { done = true; next(); } }, 2500 + st.say.length * 160);
   var t0 = Date.now(), est = 600 + st.say.length * (st.lang === "en" ? 75 : 140);
   u.onend = u.onerror = function () {   // без голоса (ошибка/мгновенный конец) держим сцену расчётное время
@@ -971,6 +1025,14 @@ document.addEventListener("click", function (e) {
   if (e.target.closest("[data-home]")) { go(S.tab === "map" ? "map" : "today"); return; }
   if ((el = e.target.closest("[data-tab]"))) { S.mapTab = el.dataset.tab; save(); viewMap(); return; }
   if ((el = e.target.closest("[data-lesson]"))) { p = el.dataset.lesson.split(":"); startLesson(p[0], +p[1]); return; }
+  if ((el = e.target.closest("[data-vtest]"))) {
+    var sel = document.getElementById(el.dataset.vtest), lg = sel.getAttribute("data-lang");
+    try { speechSynthesis.cancel(); } catch (x) {}
+    var tu = new SpeechSynthesisUtterance(el.dataset.sample), tv = bestVoice(lg, sel.value);
+    tu.lang = lg; if (tv) tu.voice = tv; tu.rate = lg.indexOf("en") === 0 ? S.rate : 1;
+    speechSynthesis.speak(tu); return;
+  }
+  if (e.target.closest("select")) return;
   if ((el = e.target.closest("[data-lang]"))) { S.lang = el.dataset.lang; save(); rerender(); return; }
   if ((el = e.target.closest("[data-set-theme]"))) { S.theme = el.dataset.setTheme; save(); applyTheme(); rerender(); return; }
   if ((el = e.target.closest("[data-rate]"))) { S.rate = parseFloat(el.dataset.rate); save(); rerender(); return; }

@@ -276,3 +276,5 @@ body.noscroll{overflow:hidden}
 .pv-chips button{min-width:36px; padding:4px 9px; border-radius:99px; background:#1A1A1F; font-weight:700; font-size:12.5px; color:rgba(255,255,255,.75)}
 .pv-chips button.on{background:#fff; color:#000}
 @media (max-height:700px){.pv-img{max-height:34vh}.pv-stage.cine .pv-img{max-height:none}.pv-pat{font-size:30px}.pv-en{font-size:22px}.hero{max-height:54vh}}
+.vsel{display:flex; gap:8px; align-items:center; flex:1 1 220px; justify-content:flex-end; min-width:0}
+.vsel select{flex:1; min-width:0; max-width:240px; font:600 13px var(--f-ui); color:var(--ink); background:var(--card2); border:1px solid var(--line); border-radius:10px; padding:7px 8px}
