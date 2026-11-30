@@ -283,6 +283,7 @@ var COURSES = {
 function cname(id) { return id === "verb" ? ui("cVerb") : ui("cExpr"); }
 function doneCount(id) { return Object.keys(S.done[id]).length; }
 function currentDay(id) { for (var i = 1; i <= 100; i++) if (!S.done[id][i]) return i; return 100; }
+function gloss(d) { return S.lang === "ko" ? d.ko : (d.ru || d.ko); }
 function chapterOf(id, n) {
   var ch = COURSES[id].chapters();
   for (var k in ch) if (n >= ch[k].from && n <= ch[k].to) return { n: +k, meta: ch[k] };
@@ -309,6 +310,7 @@ function citeBox(id, n) {
   return '<div class="cite expr"><div class="cite-h">📖 ' + ui("cite") + " · " + ui("bookExpr") + "</div>" +
     '<div class="cite-src">Day ' + n + " · p." + b.page + "–" + to + "</div>" +
     '<blockquote><span class="en">' + esc(b.pattern) + '</span> <span class="ko">' + esc(b.ko) + "</span></blockquote>" +
+    (S.lang !== "ko" && b.ru ? '<p class="cite-tr">≈ ' + esc(b.ru) + "</p>" : "") +   // перевод цитаты (наш, не из книги)
     '<p class="cite-n">' + ui("citeExpr", b.page, to) + "</p></div>";
 }
 
@@ -369,7 +371,7 @@ function todayCard(id) {
   var lab = (id === "verb" ? "①" : "②") + " " + cname(id) + " · " + (id === "verb" ? "DAY " : "Day ") + n + (id === "expr" ? " · p." + b.page : "");
   var body = id === "verb"
     ? '<div class="w">' + c.title(b) + '</div><div class="s">' + esc(b.en) + '</div><div class="k">' + esc(tr(b)) + "</div>"
-    : '<div class="w expr">' + c.title(b) + '</div><div class="k kb">' + esc(b.ko) + "</div>";
+    : '<div class="w expr">' + c.title(b) + '</div><div class="k kb">' + esc(gloss(b)) + "</div>";
   return '<button class="card b ' + (id === "verb" ? "red" : "blue") + (dt ? " did" : "") + '" data-lesson="' + id + ":" + n + '">' +
     '<div class="lab">' + lab + (dt ? ' <span class="okm">✓ ' + ui("doneToday") + "</span>" : "") + (fin ? " · " + ui("courseDone") : "") + "</div>" +
     body + '<span class="go">' + (dt ? "↻" : "▶") + "</span></button>";
@@ -416,7 +418,7 @@ function viewMap() {
       }
     } else {
       html += '<div class="chips col">' + days.filter(function (d) { return d.day >= ch.from && d.day <= ch.to; }).map(function (d) {
-        return chip(d.day, '<span class="pt">' + esc(d.pattern) + '</span><span class="gl">' + esc(d.ko) + "</span>");
+        return chip(d.day, '<span class="pt">' + esc(d.pattern) + '</span><span class="gl">' + esc(gloss(d)) + "</span>");
       }).join("") + "</div>";
     }
   });
@@ -517,7 +519,7 @@ function renderLesson() {
 
   if (step === "intro") {
     html += '<div class="pat b ' + col + '"><div class="lab">' + (id === "verb" ? "① " : "② ") + cname(id) + " · " + (id === "verb" ? "DAY " : "Day ") + n + "</div>" +
-      '<div class="w' + (id === "expr" ? " expr" : "") + '">' + c.title(b) + "</div>" + (id === "expr" ? '<div class="k">' + esc(b.ko) + "</div>" : "") + "</div>" +
+      '<div class="w' + (id === "expr" ? " expr" : "") + '">' + c.title(b) + "</div>" + (id === "expr" ? '<div class="k">' + esc(gloss(b)) + "</div>" : "") + "</div>" +
       citeBox(id, n);
     if (id === "verb" && b.image) {
       var yv = ytVerb(n);
@@ -725,7 +727,7 @@ function buildChapterScript(k) {
     var sc = Object.assign({}, listScene, { hi: i });
     add(sc, ko ? (i + 1) + "번." : (i + 1) + ".", natLang());
     add(sc, speakable(d.pattern), "en");
-    add(sc, ko ? d.ko : (COURSES.expr.full(d.day) ? firstSentences(COURSES.expr.full(d.day).meaning.ru, 1).split(/[—:]/)[0] : ""), natLang());
+    add(sc, gloss(d).replace(/~/g, "…"), natLang());
   });
   days.forEach(function (d) {
     var f = COURSES.expr.full(d.day); if (!f) return;
@@ -733,7 +735,7 @@ function buildChapterScript(k) {
     var ls = { type: "lesson", day: d.day };
     add(ls, ko ? d.day + "일차." : "День " + d.day + ".", natLang(), { mark: d.day });
     add(ls, speakable(d.pattern), "en");
-    add(ls, ko ? d.ko : "", natLang());
+    add(ls, gloss(d).replace(/~/g, "…"), natLang());
     add(ls, firstSentences(t(f.meaning), 2), natLang());
     [f.examples[0], f.examples[1], (f.more || [])[0] || f.examples[2]].forEach(function (e, i) {   // 2 по работе + 1 из жизни
       var es = { type: "ex", day: d.day, i: i, e: e };
@@ -805,13 +807,13 @@ function sceneHTML(sc) {
     var days = window.EXPR_DAYS.filter(function (d) { return d.day >= c2.from && d.day <= c2.to; });
     return '<div class="pv-list">' + days.map(function (d, i) {
       return '<div class="pv-li' + (i === sc.hi ? " on" : "") + '">' + (d.image ? '<img src="' + esc(d.image) + '" alt="">' : '<i></i>') +
-        '<div><b>' + esc(d.pattern) + "</b><span>" + esc(d.ko) + "</span></div></div>";
+        '<div><b>' + esc(d.pattern) + "</b><span>" + esc(gloss(d)) + "</span></div></div>";
     }).join("") + "</div>";
   }
   var b = COURSES.expr.base(sc.day), f = COURSES.expr.full(sc.day);
   if (sc.type === "lesson") {
     return img(sc.day) + '<div class="pv-txt"><span class="sticker sm on blue">Day ' + sc.day + " · p." + b.page + "</span>" +
-      '<div class="pv-pat">' + COURSES.expr.title(b) + '</div><div class="pv-ko">' + esc(b.ko) + "</div>" +
+      '<div class="pv-pat">' + COURSES.expr.title(b) + '</div><div class="pv-ko">' + esc(gloss(b)) + "</div>" +
       '<div class="pv-mean">' + esc(firstSentences(t(f.meaning), 2)) + "</div></div>";
   }
   if (sc.type === "ex") {
