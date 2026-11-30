@@ -3,7 +3,7 @@
    из корня (../data.js, ../app.css, ../fonts, ../images, ../icons).
    Код и данные — сначала сеть (3 с), картинки и шрифты — сначала кэш.
    Удаляет только свои старые кэши duo100-*. */
-var CACHE = "duo100-v9";
+var CACHE = "duo100-v10";
 var CORE = ["./", "./index.html", "./app.js", "./duo.css", "./expr-data.js", "./manifest.webmanifest",
   "./fonts/bhs.css", "./fonts/BlackHanSans-subset.woff2", "../data.js", "../fonts.css", "../icons/alt/duo-180.png"];
 
@@ -41,6 +41,24 @@ function cacheFirst(req) {
   });
 }
 
+/* Аудио: Safari на iPhone запрашивает медиа кусками (Range) и ждёт ответ 206.
+   Из кэша отдаём нужный кусок с 206; если в кэше нет — пропускаем запрос в сеть как есть. */
+function audioFromCache(req) {
+  return caches.match(req.url).then(function (hit) {
+    if (!hit) return fetch(req);
+    var range = req.headers.get("range");
+    if (!range) return hit;
+    return hit.arrayBuffer().then(function (buf) {
+      var m = /bytes=(\d*)-(\d*)/.exec(range) || [], size = buf.byteLength;
+      var start = m[1] ? +m[1] : 0, end = m[2] ? Math.min(+m[2], size - 1) : size - 1;
+      if (!m[1] && m[2]) { start = Math.max(0, size - +m[2]); end = size - 1; }
+      return new Response(buf.slice(start, end + 1), { status: 206, statusText: "Partial Content", headers: {
+        "Content-Type": "audio/mpeg", "Content-Range": "bytes " + start + "-" + end + "/" + size,
+        "Content-Length": String(end - start + 1), "Accept-Ranges": "bytes" } });
+    });
+  }).catch(function () { return fetch(req); });
+}
+
 self.addEventListener("fetch", function (e) {
   if (e.request.method !== "GET") return;
   var url = new URL(e.request.url);
@@ -57,6 +75,7 @@ self.addEventListener("fetch", function (e) {
   if (p.indexOf(root) === 0) {
     var r = p.slice(root.length);
     if (/^(data\.js|app\.css|fonts\.css)$/.test(r)) return e.respondWith(networkFirst(e.request));
-    if (/^(fonts|images)\/[^\/]+$|^icons\/.+$|^audio\/.+\.mp3$/.test(r)) return e.respondWith(cacheFirst(e.request));
+    if (/^audio\/.+\.mp3$/.test(r)) return e.respondWith(audioFromCache(e.request));
+    if (/^(fonts|images)\/[^\/]+$|^icons\/.+$/.test(r)) return e.respondWith(cacheFirst(e.request));
   }
 });

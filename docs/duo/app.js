@@ -535,7 +535,9 @@ function viewSettings() {
       row(ui("rate"), "", seg("data-rate", [[0.75, "0.75"], [0.95, "0.95"], [1.1, "1.1"]], S.rate)) +
       row(ui("accent"), "", seg("data-voice", [["en-US", "US"], ["en-GB", "UK"]], S.voice)) +
       row(ui("recLabel"), ui("recHint"), seg("data-rec", [["1", ui("recAi")], ["0", ui("recIos")]], S.rec === false ? "0" : "1")) +
-      voiceRow("vEn", "selEn", S.voice, S.voiceEn, "I almost missed my flight.") +
+      (S.rec === false ? voiceRow("vEn", "selEn", S.voice, S.voiceEn, "I almost missed my flight.")
+        : '<div class="srow"><div><label>' + ui("vEn") + '</label><div class="hint">AI · Heart (Kokoro) · ' + Object.keys(AUDIO_SET).length + ' 🎧</div></div>' +
+          '<button class="sticker sm" data-say="' + esc(recSample()) + '">' + ui("vTest") + "</button></div>") +
       voiceRow("vNat", "selNat", natLang(), (S.voiceNat || {})[natLang()], S.lang === "ko" ? "방금 비행기를 놓칠 뻔했어요." : "Я чуть не опоздал на рейс.") +
       '<p class="fine">' + ui("vHint") + "</p>" +
     "</div>" +
@@ -550,6 +552,11 @@ function viewSettings() {
     '<p class="fine">' + ui("footer") + '</p><p class="fine"><a href="../">' + ui("otherApps") + " →</a></p></div>";
   render(html, "settings");
   wireSettings();
+}
+function recSample() {   // фраза, у которой точно есть запись
+  var f = COURSES.expr.full(2) || COURSES.expr.full(1), c = f ? f.examples.concat(f.more || []) : [];
+  for (var i = 0; i < c.length; i++) if (AUDIO_SET[audioId(c[i].en)]) return c[i].en;
+  return "I almost missed my flight.";
 }
 function voiceRow(label, id, lang, cur, sample) {
   var list = voicesFor(lang);
@@ -773,7 +780,7 @@ function grade(ok) {
 }
 
 /* ---------- офлайн ---------- */
-var CACHE = "duo100-v9";
+var CACHE = "duo100-v10";
 function offlineUrls() {
   var list = ["./", "index.html", "app.js", "duo.css", "expr-data.js", "manifest.webmanifest", "fonts/bhs.css", "fonts/BlackHanSans-subset.woff2",
     "../data.js", "../fonts.css", "../icons/alt/duo-180.png", "../icons/alt/duo-192.png", "../icons/alt/duo-512.png"];
