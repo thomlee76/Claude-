@@ -4,7 +4,8 @@
  - PNG 폴더가 주어지면 <id>.png 를 img/<id>.webp (600px)로 변환한다.
  - assets.js (그림이 있는 단어 id 목록)와 sw.js (오프라인 캐시 목록)를 다시 만든다.
  - video/epNN.mp4 (+ epNN.jpg 포스터)를 찾아 videos.js (영상 강의 목록)를 만든다.
-   영상은 용량이 커서 오프라인 캐시에 넣지 않고, 서비스 워커가 손대지 않는다(스트리밍·구간 이동 유지).
+   영상은 용량이 커서 자동 캐시에 넣지 않는다. 사용자가 '오프라인 저장'한 편만 n5vid 캐시에 들어가고,
+   서비스 워커가 구간 요청(Range)을 캐시에서 처리한다. 저장하지 않은 편은 네트워크로 스트리밍한다.
 """
 import hashlib, json, os, shutil, subprocess, sys
 from pathlib import Path
@@ -28,7 +29,7 @@ VID = ROOT / "video"
 vids = []
 for p in sorted(VID.glob("ep*.mp4")):
     n = int(p.stem[2:])
-    v = {"n": n}
+    v = {"n": n, "b": p.stat().st_size}
     if shutil.which("ffprobe"):
         out = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(p)],
                              capture_output=True, text=True).stdout.strip()
@@ -55,8 +56,20 @@ async function ensure(){const c=await caches.open(CACHE);const have=new Set((awa
   const base=new URL("./",self.registration.scope);const miss=PRECACHE.filter(p=>!have.has(new URL(p,base).pathname));
   for(let i=0;i<miss.length;i+=8){await Promise.all(miss.slice(i,i+8).map(p=>c.add(p).catch(()=>{})))}}
 self.addEventListener("message",e=>{if(e.data==="ensure")e.waitUntil(ensure())});
+/* 영상: 사용자가 '저장'한 편만 n5vid 캐시에 보관(버전이 바뀌어도 지우지 않음). 구간 요청(Range)을 캐시에서 잘라 돌려준다 */
+const VC="n5vid",VSET=new Set();
+caches.open(VC).then(c=>c.keys()).then(ks=>ks.forEach(r=>VSET.add(new URL(r.url).pathname))).catch(()=>{});
+self.addEventListener("message",e=>{const d=e.data;if(d&&d.vid){const p=new URL(d.url).pathname;if(d.vid==="add")VSET.add(p);else VSET.delete(p)}});
+async function vidResp(req){const c=await caches.open(VC);const hit=await c.match(req.url,{ignoreSearch:true});
+  if(!hit){try{return await fetch(req)}catch(err){return Response.error()}}
+  const blob=await hit.blob(),size=blob.size,h={"Content-Type":"video/mp4","Accept-Ranges":"bytes"};
+  const m=/bytes=(\d*)-(\d*)/.exec(req.headers.get("range")||"");
+  if(!m)return new Response(blob,{status:200,headers:Object.assign({"Content-Length":String(size)},h)});
+  let s,en;if(m[1]===""){s=Math.max(0,size-Number(m[2]));en=size-1}else{s=Number(m[1]);en=m[2]===""?size-1:Math.min(Number(m[2]),size-1)}
+  if(s>=size)return new Response(null,{status:416,headers:{"Content-Range":"bytes */"+size}});
+  return new Response(blob.slice(s,en+1),{status:206,headers:Object.assign({"Content-Range":"bytes "+s+"-"+en+"/"+size,"Content-Length":String(en-s+1)},h)})}
 self.addEventListener("fetch",e=>{const u=new URL(e.request.url);if(e.request.method!=="GET"||u.origin!==location.origin)return;
-  if(/\.mp4$/.test(u.pathname))return;
+  if(/\.mp4$/.test(u.pathname)){if(VSET.has(u.pathname)||!self.navigator.onLine)e.respondWith(vidResp(e.request));return}
   if(e.request.mode==="navigate"||/\/(index\.html|words\.js|assets\.js|videos\.js)$/.test(u.pathname)){
     const key=e.request.mode==="navigate"?"index.html":e.request;
     e.respondWith((async()=>{const c=await caches.open(CACHE);
