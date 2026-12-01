@@ -154,7 +154,9 @@ body.hide-tr .t.show{filter:none; opacity:1}
 .result{margin-top:16px; padding:18px; text-align:center}
 .result .score{font:400 54px var(--f-head)}.result p{margin:0; color:var(--muted)}
 .cta{position:fixed; left:0; right:0; bottom:0; z-index:30; padding:12px 18px calc(18px + env(safe-area-inset-bottom,0px)); background:linear-gradient(transparent,var(--bg) 30%)}
-.cta button{display:block; text-align:center; width:100%; max-width:524px; margin:0 auto; height:60px; font:400 21px var(--f-head); color:#fff; letter-spacing:.02em}
+.ctarow{display:flex; gap:10px; max-width:524px; margin:0 auto}
+.cta button.back{flex:0 0 60px; background:var(--card); color:var(--ink)}
+.cta button{display:block; text-align:center; flex:1; min-width:0; height:60px; font:400 21px var(--f-head); color:#fff; letter-spacing:.02em}
 .cta button.red{background:var(--red)}.cta button.blue{background:var(--blue)}
 
 /* повтор */
@@ -220,3 +222,6 @@ body.noscroll{overflow:hidden}
 .cite-tr{margin:4px 0 0; font-size:14px; font-weight:700}
 .vsel{display:flex; gap:8px; align-items:center; flex:1 1 220px; justify-content:flex-end; min-width:0}
 .vsel select{flex:1; min-width:0; max-width:240px; font:700 13px var(--f-ui); color:var(--ink); background:var(--card); border:2.5px solid var(--ink); border-radius:10px; padding:6px 8px}
+.lnavrow{display:flex; justify-content:space-between; gap:8px; margin-top:12px}
+.lnav{max-width:49%; padding:4px 10px; border:2.5px solid var(--ink); border-radius:999px; background:var(--card); font-weight:900; font-size:12px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.lnav i{font-style:normal; font-weight:600}

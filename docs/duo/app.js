@@ -554,7 +554,7 @@ function viewSettings() {
       '<a class="link" target="_blank" rel="noopener" href="' + v.url + '">▶ ' + ui("ytVerb", v.from, v.to) + "</a>" +
       '<a class="link" target="_blank" rel="noopener" href="' + ytExpr(currentDay("expr")) + '">▶ ' + ui("ytExpr") + "</a></div>" +
     '<button class="danger" id="reset">' + ui("reset") + "</button>" +
-    '<p class="fine">' + ui("footer") + ' · v13</p><p class="fine"><a href="../">' + ui("otherApps") + " →</a></p></div>";
+    '<p class="fine">' + ui("footer") + ' · v14</p><p class="fine"><a href="../">' + ui("otherApps") + " →</a></p></div>";
   render(html, "settings");
   wireSettings();
 }
@@ -635,6 +635,16 @@ function exCard(item, num) {
     '<div class="t">' + esc(tr(item)) + "</div></div>" + PLAY + "</div>";
 }
 
+function lessonNav(id, n) {   // ◀ предыдущий урок · следующий урок ▶
+  var c = COURSES[id], d = id === "verb" ? "DAY " : "Day ";
+  function btn(m, prev) {
+    var b = m >= 1 && m <= 100 ? c.base(m) : null;
+    if (!b) return "<span></span>";
+    var name = id === "verb" ? b.verb.toLowerCase() : b.pattern;
+    return '<button class="lnav' + (prev ? "" : " r") + '" data-lesson="' + id + ":" + m + '">' + (prev ? "◀ " : "") + d + m + " · <i>" + esc(name) + "</i>" + (prev ? "" : " ▶") + "</button>";
+  }
+  return '<div class="lnavrow">' + btn(n - 1, true) + btn(n + 1, false) + "</div>";
+}
 function renderLesson() {
   var id = lessonState.id, n = lessonState.day, c = COURSES[id], b = c.base(n), f = c.full(n);
   var steps = f ? STEPS : ["intro"], k = lessonState.step, step = steps[k], last = k === steps.length - 1;
@@ -643,6 +653,7 @@ function renderLesson() {
     '<div class="top"><button class="x b" data-home="1" aria-label="' + ui("back") + '">✕</button>' +
     '<div class="prog ' + col + '"><i style="width:' + Math.round((k + 1) / steps.length * 100) + '%"></i></div>' +
     '<span class="sticker sm">' + (k + 1) + " / " + steps.length + "</span>" + langBtn() + "</div>" +
+    lessonNav(id, n) +
     '<div class="stepname">' + ui("st_" + step) + (step === "ex" && f ? " · " + (f.examples.length + (f.more || []).length) + (S.lang === "ko" ? "문장" : " фраз") : "") + "</div>";
 
   if (step === "intro") {
@@ -697,7 +708,8 @@ function renderLesson() {
     }).join("") + '<div id="result"></div>';
   }
   html += "</div>" +
-    '<div class="cta"><button class="b ' + col + '" data-' + (last ? "finish" : "next") + '="1">' + (last ? ui("finish") + " ✓" : ui("nextStep")) + "</button></div>";
+    '<div class="cta"><div class="ctarow">' + (k > 0 ? '<button class="b back" data-prev="1" aria-label="' + ui("back") + '">←</button>' : "") +
+    '<button class="b ' + col + '" data-' + (last ? "finish" : "next") + '="1">' + (last ? ui("finish") + " ✓" : ui("nextStep")) + "</button></div></div>";
   render(html, null);
   if (step === "quiz") { f.quiz.forEach(function (q, i) { drawQ(i); }); drawResult(); }
 }
@@ -794,7 +806,7 @@ function grade(ok) {
 }
 
 /* ---------- офлайн ---------- */
-var CACHE = "duo100-v13";
+var CACHE = "duo100-v14";
 function offlineUrls() {
   var list = ["./", "index.html", "app.js", "duo.css", "expr-data.js", "manifest.webmanifest", "fonts/bhs.css", "fonts/BlackHanSans-subset.woff2",
     "../data.js", "../fonts.css", "../icons/alt/duo-180.png", "../icons/alt/duo-192.png", "../icons/alt/duo-512.png"];
@@ -1074,6 +1086,7 @@ document.addEventListener("click", function (e) {
   if ((el = e.target.closest("[data-rec]"))) { S.rec = el.dataset.rec === "1"; save(); rerender(); return; }
   if ((el = e.target.closest("[data-voice]"))) { S.voice = el.dataset.voice; save(); rerender(); return; }
 
+  if (e.target.closest("[data-prev]")) { if (lessonState.step > 0) lessonState.step--; stopAll(); renderLesson(); return; }
   if (e.target.closest("[data-next]")) { lessonState.step++; stopAll(); renderLesson(); return; }
   if (e.target.closest("[data-finish]")) { finishLesson(); return; }
   if ((el = e.target.closest("[data-playall]"))) { sayList(Array.prototype.slice.call(document.querySelectorAll("#" + el.dataset.playall + " [data-say]"))); return; }
