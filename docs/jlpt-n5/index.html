@@ -248,6 +248,23 @@ ruby rt{font-size:10px;color:var(--muted);font-weight:500;letter-spacing:0}
 .wch small{display:block;font-size:11.5px;font-weight:550;color:var(--muted)}
 .vbtn{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
 .vbtn .btn{padding:14px 10px;font-size:15px}
+.player{position:relative}
+.vmsg{position:absolute;inset:0;display:grid;place-items:center;align-content:center;text-align:center;color:#fff;background:rgba(17,17,20,.82);padding:18px 26px;font-weight:750;font-size:16px;line-height:1.5}
+.vmsg[hidden]{display:none}
+.vmsg small{display:block;font-weight:550;font-size:13px;opacity:.8;margin-top:6px}
+.vsave{display:flex;align-items:center;gap:10px;margin-top:12px;min-height:40px}
+.vsave .ok{font-weight:750;color:var(--ok);font-size:14.5px}
+.vsave .hint{font-size:12.5px;color:var(--muted)}
+.vsave .pct{font-size:13px;font-weight:750;font-variant-numeric:tabular-nums;width:40px;text-align:right}
+.prog{flex:1;height:8px;background:var(--line);border-radius:99px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--pri);transition:width .25s}
+.pb{flex:none;background:var(--ink);color:var(--bg);border-radius:99px;padding:8px 14px;font-size:13.5px;font-weight:750;white-space:nowrap}
+.pb.ghost{background:var(--soft);color:var(--ink)}
+.pb.ok{background:var(--okbg);color:var(--ok)}
+.vall{display:flex;align-items:center;gap:10px;background:var(--soft);border-radius:16px;padding:11px 12px 11px 15px;margin-bottom:10px;font-size:14.5px;font-weight:700}
+.vall small{display:block;font-size:12px;font-weight:550;color:var(--muted)}
+.vc .sv{font-size:11.5px;font-weight:750;color:var(--ok);min-height:0}
+.vc .sv:empty{display:none}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -494,6 +511,46 @@ const PLAY='<svg width="12" height="12" viewBox="0 0 24 24" fill="#fff"><path d=
 function poster(n){const v=VMAP[n];if(!v)return'<span class="po">준비 중</span>';
   const s=vst(n),pg=s.w?100:v.s&&s.p?Math.min(100,s.p/v.s*100):0;
   return `<span class="po"><img src="video/ep${pad2(n)}.jpg" alt="" loading="lazy"><span class="pl"><i>${PLAY}</i></span>${v.t?`<span class="tm">${v.t}</span>`:""}${pg?`<span class="pg" style="width:${pg}%"></span>`:""}</span>`}
+/* 오프라인 저장: 편 단위로 n5vid 캐시에 보관, 재생은 서비스 워커가 캐시에서 처리 */
+const VC="n5vid",SAVED=new Set(),SAVING={};
+const canSave="caches" in window&&"serviceWorker" in navigator&&isSecureContext;
+const vurl=n=>new URL(`video/ep${pad2(n)}.mp4`,location.href).href;
+const mb=b=>b?Math.round(b/1048576)+"MB":"";
+const swPost=m=>{try{navigator.serviceWorker.controller&&navigator.serviceWorker.controller.postMessage(m)}catch(e){}};
+async function loadSaved(){if(!canSave)return;try{const c=await caches.open(VC);(await c.keys()).forEach(r=>{const m=r.url.match(/ep(\d+)\.mp4/);if(m)SAVED.add(+m[1])})}catch(e){}vidRefresh()}
+async function saveVid(n){
+  if(SAVING[n]!=null||SAVED.has(n))return;SAVING[n]=0;vidRefresh(n);
+  try{try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+    const r=await fetch(vurl(n),{cache:"no-store"});if(!r.ok)throw new Error(r.status);
+    const total=+r.headers.get("content-length")||(VMAP[n]&&VMAP[n].b)||0,rd=r.body.getReader(),parts=[];let got=0,lastT=0;
+    for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;
+      if(total&&Date.now()-lastT>250){lastT=Date.now();SAVING[n]=got/total;vidRefresh(n)}}
+    const blob=new Blob(parts,{type:"video/mp4"});
+    await (await caches.open(VC)).put(vurl(n),new Response(blob,{headers:{"Content-Type":"video/mp4","Content-Length":String(blob.size)}}));
+    SAVED.add(n);swPost({vid:"add",url:vurl(n)});
+  }catch(e){alert(navigator.onLine?"저장하지 못했습니다. 저장 공간을 확인하고 다시 시도해 주세요.":"인터넷에 연결된 상태에서 저장해 주세요.")}
+  delete SAVING[n];vidRefresh(n);
+}
+async function delVid(n){try{await (await caches.open(VC)).delete(vurl(n))}catch(e){}SAVED.delete(n);swPost({vid:"del",url:vurl(n)});vidRefresh(n)}
+const savedMB=()=>[...SAVED].reduce((a,n)=>a+((VMAP[n]&&VMAP[n].b)||0),0);
+const svLabel=n=>SAVING[n]!=null?`저장 중 ${Math.round(SAVING[n]*100)}%`:SAVED.has(n)?"✓ 오프라인 저장됨":"";
+function vidRefresh(n){                       // 화면을 다시 그리지 않고 저장 상태만 갱신
+  if(view==="vid"){(n?[n]:VIDS.map(v=>v.n)).forEach(k=>{const e=$("vb"+k);if(e)e.textContent=svLabel(k)});const a=$("vall");if(a)a.innerHTML=vallHTML()}
+  if(view==="player"&&$("vs")&&(!n||+$("vs").dataset.n===n))drawSave(+$("vs").dataset.n);
+  if(view==="set"&&$("vsz"))$("vsz").textContent=SAVED.size?`${SAVED.size}편 · ${mb(savedMB())}`:"저장한 영상이 없습니다";
+}
+function vallHTML(){const left=VIDS.filter(v=>!SAVED.has(v.n)),busy=Object.keys(SAVING).length;
+  return `<span class="sp">오프라인 저장<small>${SAVED.size}/${VIDS.length}편${SAVED.size?" · "+mb(savedMB()):""} · 비행기 안에서도 재생</small></span>`+
+   (busy?`<span class="pb">저장 중…</span>`:left.length?`<button class="pb" id="vsa">모두 저장 · ${mb(left.reduce((a,v)=>a+(v.b||0),0))}</button>`:`<span class="pb ok">모두 저장됨</span>`)}
+async function saveAll(){for(const v of VIDS)if(!SAVED.has(v.n))await saveVid(v.n)}
+function drawSave(n){const e=$("vs");if(!e)return;const v=VMAP[n];
+  if(!canSave){e.innerHTML="";return}
+  if(SAVING[n]!=null)e.innerHTML=`<div class="prog"><i style="width:${Math.round(SAVING[n]*100)}%"></i></div><span class="pct">${Math.round(SAVING[n]*100)}%</span>`;
+  else if(SAVED.has(n))e.innerHTML=`<span class="ok">✓ 오프라인 저장됨</span><button class="pb ghost" id="vdel">삭제</button>`;
+  else e.innerHTML=`<button class="pb" id="vsv">⬇ 오프라인 저장${v.b?" · "+mb(v.b):""}</button><span class="hint">저장하면 인터넷 없이 볼 수 있습니다</span>`;
+  if($("vsv"))$("vsv").onclick=()=>saveVid(n);
+  if($("vdel"))$("vdel").onclick=()=>{if(confirm(`${n}편 저장본을 지울까요?`))delVid(n)};
+}
 function videos(){
   chrome(false);
   const nx=DAYS.findIndex((d,i)=>!S.days[i]),cur=epOf(nx>=0?nx:0);
@@ -501,27 +558,32 @@ function videos(){
   app.innerHTML=`<h1>영상 강의</h1>
   <p class="note" style="margin-top:6px">한 편에 2일치 20단어를 그림·발음·예문·한 줄 팁으로 정리했습니다. 영상을 먼저 보고 해당 Day를 학습하면 기억에 잘 남습니다.</p>
   <h2>전체 ${EPS}편<small>${VIDS.length}편 공개 · ${seen}편 시청</small></h2>
+  ${canSave&&VIDS.length?`<div class="vall" id="vall">${vallHTML()}</div>`:""}
   <div class="vl">${Array.from({length:EPS},(_,k)=>{const n=k+1,on=!!VMAP[n],ds=epDays(n);
     return `<button class="vc ${on?"":"off"} ${on&&n===cur?"cur":""}" data-n="${n}" ${on?"":"disabled"}>${poster(n)}
     <span class="mid"><div class="dn">${n}편 · DAY ${ds.map(i=>i+1).join("–")}</div><div class="tt">${esc(epTitle(n))}</div>
-    <div class="pv" lang="ja">${ds.flatMap(i=>DAYS[i].w.slice(0,3).map(a=>esc(a[1]))).join("・")}…</div></span>
+    <div class="pv" lang="ja">${ds.flatMap(i=>DAYS[i].w.slice(0,3).map(a=>esc(a[1]))).join("・")}…</div>${on?`<div class="sv" id="vb${n}">${svLabel(n)}</div>`:""}</span>
     ${on&&vst(n).w?'<span class="chk">시청</span>':on&&n===cur?'<span class="chk">오늘</span>':""}</button>`}).join("")}</div>
-  <p class="note">영상은 인터넷에 연결되어 있을 때 재생됩니다(편당 약 20MB). 보던 위치는 이 기기에 저장되어 다음에 이어서 봅니다.</p>`;
+  <p class="note">저장하지 않은 편은 인터넷에 연결되어 있을 때 재생됩니다. 보던 위치는 이 기기에 저장되어 다음에 이어서 봅니다.${canSave?" 저장한 영상은 설정에서 지울 수 있습니다.":""}</p>`;
   app.querySelector(".vl").onclick=e=>{const b=e.target.closest(".vc");if(b&&!b.disabled)play(+b.dataset.n)};
+  if($("vall"))$("vall").onclick=e=>{if(e.target.closest("#vsa"))saveAll()};
 }
 function play(n,from){
   enter();view="player";ret=from||"vid";chrome(true);
   const v=VMAP[n],ds=epDays(n),ws=ds.flatMap(i=>DAYS[i].w.map(a=>W[a[0]]));
   app.innerHTML=`<div class="top"><button class="x" aria-label="닫기">✕</button><div class="cnt">${n}편 <span>/ ${EPS}</span></div><span></span></div>
-  <div class="player"><video id="vv" controls playsinline preload="metadata" poster="video/ep${pad2(n)}.jpg" src="video/ep${pad2(n)}.mp4"></video></div>
+  <div class="player"><video id="vv" controls playsinline preload="metadata" poster="video/ep${pad2(n)}.jpg" src="video/ep${pad2(n)}.mp4"></video><div class="vmsg" id="vm" hidden></div></div>
   <div class="vh"><div class="dn">DAY ${ds.map(i=>i+1).join("–")}${v.t?" · "+v.t:""}</div><h1>${esc(epTitle(n))}</h1></div>
+  <div class="vsave" id="vs" data-n="${n}"></div>
   <div class="wch" id="wc">${ws.map(o=>`<button data-say="${esc(o.r)}"><span lang="ja">${esc(o.w)}</span><small>${esc(o.m)}</small></button>`).join("")}</div>
   <div class="vbtn">${ds.map(i=>`<button class="btn ${S.days[i]?"":"pri"}" data-d="${i}">Day ${i+1} 학습${S.days[i]?" ✓":""}</button>`).join("")}</div>
   <div class="vbtn"><button class="btn" id="vp" ${VMAP[n-1]?"":"disabled"}>이전 편</button><button class="btn" id="vn" ${VMAP[n+1]?"":"disabled"}>다음 편</button></div>`;
-  bindX();
+  bindX();drawSave(n);
   const vv=$("vv");let last=-9;
+  const msg=()=>{if(!SAVED.has(n)&&!navigator.onLine){$("vm").hidden=false;$("vm").innerHTML="오프라인 상태입니다.<br><small>저장한 편만 인터넷 없이 볼 수 있어요. 인터넷에 연결되면 「오프라인 저장」을 눌러 두세요.</small>"}};
+  msg();vv.addEventListener("error",msg);
   const put=o=>{S.vids=S.vids||{};S.vids[n]=Object.assign({},S.vids[n],o);save()};
-  vv.addEventListener("loadedmetadata",()=>{const p=vst(n).p||0;if(p>5&&p<vv.duration-8)vv.currentTime=p});
+  vv.addEventListener("loadedmetadata",()=>{$("vm").hidden=true;const p=vst(n).p||0;if(p>5&&p<vv.duration-8)vv.currentTime=p});
   vv.addEventListener("timeupdate",()=>{const t=vv.currentTime;if(Math.abs(t-last)<4)return;last=t;
     put(vv.duration&&t/vv.duration>.85?{p:t,w:1}:{p:t})});
   vv.addEventListener("ended",()=>put({p:0,w:1}));
@@ -559,6 +621,7 @@ function settings(){
    <div class="li"><span class="sp">소리 테스트<small id="vs"></small></span><div class="seg"><button id="vt" class="on">재생</button></div></div>
   </div>
   <p class="note">소리가 안 나면: ① 아이폰 옆면의 <b>무음 스위치(무음 모드)를 끄고</b> 음량을 올려 주세요. 무음 모드에서는 발음이 재생되지 않습니다. ② 그래도 안 나면 설정 → 손쉬운 사용 → 말하기(읽기 및 말하기) → 음성 → 일본어에서 음성을 내려받아 주세요.</p>
+  ${canSave&&VIDS.length?`<h2>영상</h2><div class="set"><div class="li"><span class="sp">오프라인 저장한 영상<small id="vsz"></small></span><div class="seg"><button id="vclr">모두 삭제</button></div></div></div>`:""}
   <h2>기록</h2><div class="set"><button class="li danger" id="rs" style="width:100%">학습 기록 초기화</button></div>
   <p class="note">학습 순서: 훑어보기(그림 카드) → 퀴즈 → 다음 날부터 복습 카드.<br>
   복습 주기: 1일 → 3일 → 7일 → 14일 → 30일. "몰랐어요"는 1단계로 돌아가고, "헷갈려요"는 같은 단계에 머뭅니다.<br>
@@ -569,10 +632,11 @@ function settings(){
   const vs=()=>{if(!canSpeak){$("vs").textContent="이 브라우저는 음성 재생을 지원하지 않습니다";return}pickVoice();
     const n=speechSynthesis.getVoices().filter(x=>/^ja/i.test(x.lang)).length;$("vs").textContent=voice?`일본어 음성: ${voice.name} (${n}개 설치됨)`:"일본어 음성을 찾지 못했습니다"};
   vs();setTimeout(vs,700);$("vt").onclick=()=>{vs();speak("こんにちは。日本語の勉強を始めましょう。")};
+  if($("vclr")){vidRefresh();$("vclr").onclick=async()=>{if(SAVED.size&&confirm("저장한 영상을 모두 지울까요?")){for(const n of [...SAVED])await delVid(n)}}}
   $("rs").onclick=()=>{if(confirm("학습 기록을 모두 지울까요? 되돌릴 수 없습니다.")){S.words={};S.days={};S.streak={last:0,n:0};save();go("home")}};
 }
 
-home();
+home();loadSaved();
 if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").then(()=>navigator.serviceWorker.ready).then(r=>r.active&&r.active.postMessage("ensure")).catch(()=>{});
 </script>
 </body>
