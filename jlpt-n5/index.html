@@ -514,10 +514,12 @@ function poster(n){const v=VMAP[n];if(!v)return'<span class="po">준비 중</spa
 /* 오프라인 저장: 편 단위로 n5vid 캐시에 보관, 재생은 서비스 워커가 캐시에서 처리 */
 const VC="n5vid",SAVED=new Set(),SAVING={};
 const canSave="caches" in window&&"serviceWorker" in navigator&&isSecureContext;
-const vurl=n=>new URL(`video/ep${pad2(n)}.mp4`,location.href).href;
+const VBASE=new URL(window.VBASE||"video/",location.href).href;
+const vurl=n=>VBASE+`ep${pad2(n)}.mp4`;
 const mb=b=>b?Math.round(b/1048576)+"MB":"";
 const swPost=m=>{try{navigator.serviceWorker.controller&&navigator.serviceWorker.controller.postMessage(m)}catch(e){}};
-async function loadSaved(){if(!canSave)return;try{const c=await caches.open(VC);(await c.keys()).forEach(r=>{const m=r.url.match(/ep(\d+)\.mp4/);if(m)SAVED.add(+m[1])})}catch(e){}vidRefresh()}
+async function loadSaved(){if(!canSave)return;try{const c=await caches.open(VC);
+  for(const r of await c.keys()){const m=r.url.match(/ep(\d+)\.mp4/);if(m&&r.url===vurl(+m[1]))SAVED.add(+m[1]);else await c.delete(r)}}catch(e){}vidRefresh()}   // 주소가 바뀐 예전 저장본은 정리
 async function saveVid(n){
   if(SAVING[n]!=null||SAVED.has(n))return;SAVING[n]=0;vidRefresh(n);
   try{try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
@@ -572,7 +574,7 @@ function play(n,from){
   enter();view="player";ret=from||"vid";chrome(true);
   const v=VMAP[n],ds=epDays(n),ws=ds.flatMap(i=>DAYS[i].w.map(a=>W[a[0]]));
   app.innerHTML=`<div class="top"><button class="x" aria-label="닫기">✕</button><div class="cnt">${n}편 <span>/ ${EPS}</span></div><span></span></div>
-  <div class="player"><video id="vv" controls playsinline preload="metadata" poster="video/ep${pad2(n)}.jpg" src="video/ep${pad2(n)}.mp4"></video><div class="vmsg" id="vm" hidden></div></div>
+  <div class="player"><video id="vv" controls playsinline preload="metadata" poster="video/ep${pad2(n)}.jpg" crossorigin="anonymous" src="${vurl(n)}"></video><div class="vmsg" id="vm" hidden></div></div>
   <div class="vh"><div class="dn">DAY ${ds.map(i=>i+1).join("–")}${v.t?" · "+v.t:""}</div><h1>${esc(epTitle(n))}</h1></div>
   <div class="vsave" id="vs" data-n="${n}"></div>
   <div class="wch" id="wc">${ws.map(o=>`<button data-say="${esc(o.r)}"><span lang="ja">${esc(o.w)}</span><small>${esc(o.m)}</small></button>`).join("")}</div>

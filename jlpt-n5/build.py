@@ -3,11 +3,11 @@
 사용: python3 build.py [PNG 폴더]
  - PNG 폴더가 주어지면 <id>.png 를 img/<id>.webp (600px)로 변환한다.
  - assets.js (그림이 있는 단어 id 목록)와 sw.js (오프라인 캐시 목록)를 다시 만든다.
- - video/epNN.mp4 (+ epNN.jpg 포스터)를 찾아 videos.js (영상 강의 목록)를 만든다.
+ - 영상(epNN.mp4)은 별도 저장소 n5-video에 있다. N5_VIDEO_DIR로 그 폴더를 주면 videos.js (영상 강의 목록)를 다시 만든다.
    영상은 용량이 커서 자동 캐시에 넣지 않는다. 사용자가 '오프라인 저장'한 편만 n5vid 캐시에 들어가고,
    서비스 워커가 구간 요청(Range)을 캐시에서 처리한다. 저장하지 않은 편은 네트워크로 스트리밍한다.
 """
-import hashlib, json, os, shutil, subprocess, sys
+import hashlib, json, os, re, shutil, subprocess, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -25,7 +25,11 @@ if len(sys.argv) > 1:
 ids = sorted(p.stem for p in IMG.glob("*.webp"))
 (ROOT / "assets.js").write_text("window.IMGS=" + json.dumps(ids, separators=(",", ":")) + ";\n", encoding="utf-8")
 
-VID = ROOT / "video"
+# 영상 파일은 별도 저장소(thomlee76/n5-video, GitHub Pages)에 둔다 — 이 사이트의 1GB 한도를 넘지 않기 위해서다.
+# 목록을 다시 만들 때: N5_VIDEO_DIR=<n5-video 체크아웃 경로> python3 build.py
+# N5_VIDEO_DIR이 없거나 mp4가 없으면 기존 videos.js의 목록을 그대로 쓴다. 포스터(video/epNN.jpg)는 이 폴더에 둔다.
+VIDEO_BASE = "https://thomlee76.github.io/n5-video/"
+VID = Path(os.environ.get("N5_VIDEO_DIR", ROOT / "video"))
 vids = []
 for p in sorted(VID.glob("ep*.mp4")):
     n = int(p.stem[2:])
@@ -37,7 +41,11 @@ for p in sorted(VID.glob("ep*.mp4")):
             sec = round(float(out))
             v.update(s=sec, t="%d:%02d" % (sec // 60, sec % 60))
     vids.append(v)
-(ROOT / "videos.js").write_text("window.VIDS=" + json.dumps(vids, separators=(",", ":")) + ";\n", encoding="utf-8")
+VJS = ROOT / "videos.js"
+if not vids and VJS.exists():
+    m = re.search(r"window\.VIDS=(\[.*?\]);", VJS.read_text(encoding="utf-8"))
+    vids = json.loads(m.group(1)) if m else []
+VJS.write_text("window.VBASE=" + json.dumps(VIDEO_BASE) + ";window.VIDS=" + json.dumps(vids, separators=(",", ":")) + ";\n", encoding="utf-8")
 
 core = ["./", "index.html", "words.js", "assets.js", "videos.js", "manifest.webmanifest",
         "icon-192.png", "icon-512.png", "apple-touch-icon.png"]
@@ -58,8 +66,9 @@ async function ensure(){const c=await caches.open(CACHE);const have=new Set((awa
 self.addEventListener("message",e=>{if(e.data==="ensure")e.waitUntil(ensure())});
 /* 영상: 사용자가 '저장'한 편만 n5vid 캐시에 보관(버전이 바뀌어도 지우지 않음). 구간 요청(Range)을 캐시에서 잘라 돌려준다 */
 const VC="n5vid",VSET=new Set();
-caches.open(VC).then(c=>c.keys()).then(ks=>ks.forEach(r=>VSET.add(new URL(r.url).pathname))).catch(()=>{});
-self.addEventListener("message",e=>{const d=e.data;if(d&&d.vid){const p=new URL(d.url).pathname;if(d.vid==="add")VSET.add(p);else VSET.delete(p)}});
+const vk=u=>{u=new URL(u);return u.origin+u.pathname};
+caches.open(VC).then(c=>c.keys()).then(ks=>ks.forEach(r=>VSET.add(vk(r.url)))).catch(()=>{});
+self.addEventListener("message",e=>{const d=e.data;if(d&&d.vid){const p=vk(d.url);if(d.vid==="add")VSET.add(p);else VSET.delete(p)}});
 async function vidResp(req){const c=await caches.open(VC);const hit=await c.match(req.url,{ignoreSearch:true});
   if(!hit){try{return await fetch(req)}catch(err){return Response.error()}}
   const blob=await hit.blob(),size=blob.size,h={"Content-Type":"video/mp4","Accept-Ranges":"bytes"};
@@ -68,8 +77,9 @@ async function vidResp(req){const c=await caches.open(VC);const hit=await c.matc
   let s,en;if(m[1]===""){s=Math.max(0,size-Number(m[2]));en=size-1}else{s=Number(m[1]);en=m[2]===""?size-1:Math.min(Number(m[2]),size-1)}
   if(s>=size)return new Response(null,{status:416,headers:{"Content-Range":"bytes */"+size}});
   return new Response(blob.slice(s,en+1),{status:206,headers:Object.assign({"Content-Range":"bytes "+s+"-"+en+"/"+size,"Content-Length":String(en-s+1)},h)})}
-self.addEventListener("fetch",e=>{const u=new URL(e.request.url);if(e.request.method!=="GET"||u.origin!==location.origin)return;
-  if(/\.mp4$/.test(u.pathname)){if(VSET.has(u.pathname)||!self.navigator.onLine)e.respondWith(vidResp(e.request));return}
+self.addEventListener("fetch",e=>{const u=new URL(e.request.url);if(e.request.method!=="GET")return;
+  if(/\.mp4$/.test(u.pathname)){if(VSET.has(u.origin+u.pathname)||!self.navigator.onLine)e.respondWith(vidResp(e.request));return}
+  if(u.origin!==location.origin)return;
   if(e.request.mode==="navigate"||/\/(index\.html|words\.js|assets\.js|videos\.js)$/.test(u.pathname)){
     const key=e.request.mode==="navigate"?"index.html":e.request;
     e.respondWith((async()=>{const c=await caches.open(CACHE);
