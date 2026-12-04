@@ -2,6 +2,7 @@
   "permissions": {
     "allow": [
       "mcp__Figma",
+      "mcp__Canva",
       "mcp__Notion__notion-update-page"
     ]
   }
