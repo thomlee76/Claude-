@@ -1,0 +1,72 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:U;font-weight:500 800;src:url(../../docs/claude-16/fonts/Unbounded-cyrillic-cb504d.woff2) format('woff2');unicode-range:U+0400-045F}
+@font-face{font-family:U;font-weight:500 800;src:url(../../docs/claude-16/fonts/Unbounded-latin-37e641.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:720px;height:900px;overflow:hidden;background:#06070B;color:#F4F4F7;font-family:Inter,sans-serif}
+#bg{position:absolute;inset:0;background:radial-gradient(120% 60% at 50% -10%,#1B1E3A 0%,#0A0B14 55%,#06070B 100%)}
+#glow{position:absolute;right:-180px;bottom:-200px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(255,106,77,.13),rgba(255,106,77,0) 65%)}
+#stars i{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff}
+canvas#moon{position:absolute;left:300px;top:40px;width:420px;height:260px}
+.top{position:absolute;left:48px;right:48px;top:42px;display:flex;justify-content:space-between;font:600 13px Inter;letter-spacing:2.6px;color:#8B90A0}
+.bar{position:absolute;left:48px;right:48px;top:72px;display:flex;gap:4px}
+.bar i{flex:1;height:4px;border-radius:2px;background:#22253A}.bar i.on{background:#D4FF4F}
+.main{position:absolute;left:48px;right:48px;top:150px}
+.lbl{font:700 14px Inter;letter-spacing:3px;margin-bottom:22px}
+.badge{width:118px;height:118px;border-radius:30px;display:grid;place-items:center;font:800 46px U;color:#fff;box-shadow:0 18px 40px -12px rgba(0,0,0,.6),inset 0 2px 0 rgba(255,255,255,.25);margin-top:30px}
+.kick{font:700 13px Inter;letter-spacing:2.4px;margin:34px 0 14px}
+h1{font:800 44px/1.12 U;letter-spacing:-.5px}
+h2{font:800 30px/1.2 U;margin-bottom:22px}
+p.t{font:400 21px/1.5 Inter;color:#D5D7E0}
+.chips{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);font:500 15px Inter;color:#D5D7E0}
+.chip b{width:8px;height:8px;border-radius:50%;background:#D4FF4F}
+.chip.new{color:#D4FF4F;border-color:rgba(212,255,79,.4);background:rgba(212,255,79,.1)}
+.chip.upd{color:#B9A6FF;border-color:rgba(156,124,255,.45);background:rgba(156,124,255,.1)}
+.card{display:flex;gap:22px;align-items:center;padding:24px 26px;border-radius:22px;background:linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.025));border:1px solid rgba(255,255,255,.09);margin-bottom:14px}
+.card .n{flex:none;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font:800 22px U;color:#1A1205}
+.card .sq{flex:none;width:40px;height:40px;border-radius:11px;display:grid;place-items:center;font:800 18px U;background:#D4FF4F;color:#0A0A0A}
+.card .tt{font:700 22px/1.3 Inter}.card .dd{font:400 18px/1.4 Inter;color:#A9ADBB;margin-top:5px}
+.card.w{background:linear-gradient(160deg,rgba(255,181,71,.12),rgba(255,181,71,.03));border-color:rgba(255,181,71,.3)}
+.card.w .sq{background:#FFB547}
+.card.ok .sq{background:#D4FF4F;border-radius:50%}
+.arr{color:#FFB547;font-size:24px;margin:-6px 0 4px 40px;line-height:1}
+.box{border-radius:20px;padding:20px 22px;margin-bottom:14px;border:1px solid rgba(255,255,255,.09)}
+.box.u{background:rgba(255,255,255,.05);font:400 18px/1.5 ui-monospace,Menlo,monospace;color:#D5D7E0}
+.box.c{background:rgba(99,225,255,.06);border-color:rgba(99,225,255,.25)}
+.box .h{font:700 12px Inter;letter-spacing:2.4px;color:#8B90A0;margin-bottom:10px}
+.box.c li{font:400 18px/1.45 Inter;color:#E3E5EC;margin:0 0 8px 20px}
+.task{margin-top:16px;padding:20px 22px;border-radius:20px;background:linear-gradient(160deg,rgba(255,106,77,.18),rgba(255,106,77,.05));border:1px solid rgba(255,106,77,.45)}
+.task .h{font:700 12px Inter;letter-spacing:2.4px;color:#FF8A63;margin-bottom:8px}.task div{font:600 20px/1.4 Inter}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.col{border-radius:20px;padding:20px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09)}
+.col h3{font:700 17px Inter;margin-bottom:12px}.col li{font:400 17px/1.4 Inter;color:#D5D7E0;margin:0 0 10px 18px}
+.sub{position:absolute;left:40px;right:40px;bottom:36px;text-align:center;font:500 21px/1.45 Inter;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.9)}
+.sub span{background:rgba(6,7,11,.55);padding:3px 8px;border-radius:8px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+</style></head><body><div id="bg"></div><div id="glow"></div><div id="stars"></div><canvas id="moon" width="840" height="520"></canvas>
+<div class="top"><span>НЕВИДИМАЯ ПОЛОВИНА CLAUDE</span><span id="lesson"></span></div><div class="bar" id="bar"></div><div class="main" id="main"></div><div class="sub" id="sub"></div>
+<script>
+let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+(function(){let h='';for(let i=0;i<90;i++){const x=rnd()*720,y=rnd()*900,o=.15+rnd()*.6;h+=`<i style="left:${x}px;top:${y}px;opacity:${o}"></i>`}stars.innerHTML=h})();
+function moon(col){const c=document.getElementById('moon').getContext('2d');c.scale(2,2);const cx=270,cy=95,R=62;
+ c.save();c.translate(cx,cy);c.rotate(-.2);c.beginPath();c.ellipse(0,0,175,62,0,0,Math.PI*2);c.strokeStyle=col;c.globalAlpha=.45;c.lineWidth=1.4;c.stroke();c.globalAlpha=1;
+ [[-.6],[2.2],[3.6]].forEach(([a],i)=>{const x=175*Math.cos(a),y=62*Math.sin(a);c.beginPath();c.arc(x,y,i==1?6:5,0,7);c.fillStyle=col;c.globalAlpha=.75;c.fill();c.globalAlpha=1});c.restore();
+ const g=c.createRadialGradient(cx-20,cy-20,5,cx,cy,R);g.addColorStop(0,'#252838');g.addColorStop(1,'#0E1017');c.beginPath();c.arc(cx,cy,R,0,7);c.fillStyle=g;c.fill();
+ c.save();c.beginPath();c.arc(cx,cy,R,-Math.PI/2,Math.PI/2);c.ellipse(cx,cy,R*.7,R,0,Math.PI/2,-Math.PI/2,true);c.clip();const l=c.createRadialGradient(cx+30,cy-20,4,cx+10,cy,R*1.2);l.addColorStop(0,'#FFFBF2');l.addColorStop(1,'#A99A82');c.fillStyle=l;c.fillRect(cx-R,cy-R,R*2,R*2);c.restore();}
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const NC=['#FF6A4D','#FFB547','#63E1FF','#9C7CFF','#D4FF4F'];
+function render(S){const sc=S.scene,k=S.k;document.getElementById('lesson').textContent='УРОК '+S.num+' / '+S.total;
+ document.getElementById('bar').innerHTML=Array.from({length:S.nsc},(_,i)=>'<i class="'+(i<=S.si?'on':'')+'"></i>').join('');
+ const LC={text:'#63E1FF',list:'#63E1FF',why:'#FF8A63',steps:'#D4FF4F',prompt:'#D4FF4F',warn:'#FFB547',compare:'#9C7CFF',sum:'#D4FF4F'};
+ let h='';const lbl=sc.label?'<div class="lbl" style="color:'+(LC[sc.type]||'#63E1FF')+'">'+esc(sc.label)+'</div>':'';
+ if(sc.type==='title'){const gr=S.part==='app'?'linear-gradient(150deg,#FF8A63,#E2432B)':'linear-gradient(150deg,#7FE8FF,#2A8FD8)';
+  h='<div class="badge" style="background:'+gr+'">'+S.num+'</div><div class="kick" style="color:'+(S.part==='app'?'#FF8A63':'#63E1FF')+'">'+(S.part==='app'?'CLAUDE · ПРИЛОЖЕНИЕ И ЧАТ':'CLAUDE CODE')+' · УРОК '+S.num+'</div><h1>'+esc(sc.title)+'</h1><div class="chips"><span class="chip"><b></b>'+esc(sc.meta)+'</span>'+(sc.tag?'<span class="chip '+sc.tagc+'">'+esc(sc.tag)+'</span>':'')+'</div>';}
+ else if(sc.type==='text'){h=lbl+'<h2>'+esc(sc.h)+'</h2>'+(k>=1?'<p class="t">'+esc(sc.p)+'</p>':'');}
+ else if(sc.type==='list'||sc.type==='why'){h=lbl+sc.items.slice(0,k).map((it,i)=>(i&&sc.arrows?'<div class="arr">↓</div>':'')+'<div class="card"><div class="n" style="background:'+NC[i%5]+'">'+(i+1)+'</div><div><div class="tt">'+esc(it[0])+'</div>'+(it[1]?'<div class="dd">'+esc(it[1])+'</div>':'')+'</div></div>').join('');}
+ else if(sc.type==='steps'){h=lbl+sc.items.slice(0,k).map((it,i)=>'<div class="card"><div class="sq">'+(i+1)+'</div><div class="tt" style="font-weight:600;font-size:20px">'+esc(it)+'</div></div>').join('');}
+ else if(sc.type==='warn'){h=lbl+sc.items.slice(0,k).map(it=>'<div class="card w"><div class="sq">!</div><div class="tt" style="font-weight:600;font-size:20px">'+esc(it)+'</div></div>').join('');}
+ else if(sc.type==='prompt'){h=lbl+'<div class="box u"><div class="h">ВЫ ПИШЕТЕ</div>'+esc(sc.ask)+'</div>'+(k>=1?'<div class="box c"><div class="h">CLAUDE</div><ul>'+sc.ans.slice(0,k).map(a=>'<li>'+esc(a)+'</li>').join('')+'</ul></div>':'');}
+ else if(sc.type==='compare'){h=lbl+'<div class="cols"><div class="col"><h3 style="color:#FF8A63">'+esc(sc.a[0])+'</h3><ul>'+sc.a[1].map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>'+(k>=1?'<div class="col"><h3 style="color:#D4FF4F">'+esc(sc.b[0])+'</h3><ul>'+sc.b[1].map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>':'')+'</div>';}
+ else if(sc.type==='sum'){h=lbl+sc.items.slice(0,Math.min(k,sc.items.length)).map(it=>'<div class="card ok" style="padding:18px 22px"><div class="sq">✓</div><div class="tt" style="font-weight:600;font-size:19px">'+esc(it)+'</div></div>').join('')+(k>sc.items.length?'<div class="task"><div class="h">ЗАДАНИЕ НА СЕГОДНЯ</div><div>'+esc(sc.task)+'</div></div>':'');}
+ document.getElementById('main').innerHTML=h;document.getElementById('sub').innerHTML=S.sub?'<span>'+esc(S.sub)+'</span>':'';}
+window.setup=col=>moon(col);
+</script></body></html>
