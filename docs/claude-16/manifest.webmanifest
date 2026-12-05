@@ -1,7 +1,7 @@
 {
  "name": "Невидимая половина Claude",
  "short_name": "Невидимая половина",
- "description": "16 функций Claude и Claude Code, которыми вы пока не пользуетесь",
+ "description": "23 функции Claude и Claude Code, которыми вы пока не пользуетесь",
  "lang": "ru",
  "start_url": "./",
  "scope": "./",
