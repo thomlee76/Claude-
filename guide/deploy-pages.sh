@@ -2,7 +2,7 @@
 # Публикует справочник «Невидимая половина Claude» в ветку GitHub Pages (папка docs/claude-16).
 set -e
 cd "$(git rev-parse --show-toplevel)"
-PAGES=claude/english-learning-app-3ufdp7; DEST=docs/claude-16
+PAGES=gh-pages; DEST=docs/claude-16
 python3 guide/build.py
 git fetch -q origin $PAGES
 TMP=$(mktemp -d); git worktree add -q "$TMP" origin/$PAGES

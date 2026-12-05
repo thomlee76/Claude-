@@ -2,7 +2,7 @@
 # Публикует «Business English B1» в ветку GitHub Pages (папка docs/english-b1).
 set -e
 cd "$(git rev-parse --show-toplevel)"
-PAGES=claude/english-learning-app-3ufdp7; DEST=docs/english-b1
+PAGES=gh-pages; DEST=docs/english-b1
 python3 vocab/build.py
 git fetch -q origin $PAGES
 TMP=$(mktemp -d); git worktree add -q "$TMP" origin/$PAGES
