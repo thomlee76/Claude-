@@ -1,7 +1,7 @@
 name: drama-videos
 on:
   push:
-    branches: [claude/english-learning-app-3ufdp7]
+    branches: [gh-pages]
     paths: ['drama-video/request.txt']
   workflow_dispatch:
 permissions:
