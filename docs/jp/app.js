@@ -21,7 +21,7 @@ const SECS=[["gram","문법","文"],["word","단어","語"],["kanji","한자","�
 const VIDEO=l=>"video/lesson0"+l+".mp4";const HASVIDEO=l=>l>=1&&l<=7;
 const L2=l=>"L"+(l<10?"0"+l:l);
 const WIMG=i=>"img/m"+i+".webp";
-const APPV="v31";
+const APPV="v32";
 
 let known=new Set(store.get("known",[])),kknown=new Set(store.get("kknown",[]));
 const lessonOf=l=>GRAM.find(g=>g.l===l);
@@ -150,16 +150,16 @@ function renderHome(){
   v.appendChild(el("div","dayh",'<b>학습 '+dayNo()+'일째</b><span>'+(hmode==="study"?L2(l)+" · "+ESC(g.title):"전체 복습")+'</span>'));
   const car=el("div","car");
   if(hmode==="study"){
-    const vs=vocabOf(l),unk=vs.filter(([,i])=>!known.has(i)),kw=vs.length-unk.length;
-    car.appendChild(homeCard({art:stripArt(SH(unk.length?unk:vs)),title:"플래시카드",p:pct(kw,vs.length),left:kw?(unk.length?"진행 중":"완료"):"시작 전",right:mins(unk.length||vs.length),info:"복습단어 "+(unk.length||vs.length)+"개",fn:()=>go("flash/"+l)}));
-    const b=bests()["bestL"+l]||0,qsh=sheetsOf("gram",l)[0];
-    car.appendChild(homeCard({art:darkArt("問","LESSON QUIZ",qsh),title:"퀴즈",p:b,left:b?"최고 "+b+"%":"시작 전",right:"20문제",info:b?"다시 풀어 기록을 올려 보세요.":"실력을 확인하세요.",fn:()=>go("quiz/"+l)}));
     const seen=store.get("seen",{});const gs=seen["g"+l]?100:0;
     car.appendChild(homeCard({art:'<div class="big jp">文法</div>',title:"문법",p:gs,left:gs?"읽음":"시작 전",right:mins(g.items.length*8),info:"문법 포인트 "+g.items.length+"개",btn:"읽기",fn:()=>go("l"+l+"/gram")}));
+    const vs=vocabOf(l),unk=vs.filter(([,i])=>!known.has(i)),kw=vs.length-unk.length;
+    car.appendChild(homeCard({art:stripArt(SH(unk.length?unk:vs)),title:"플래시카드",p:pct(kw,vs.length),left:kw?(unk.length?"진행 중":"완료"):"시작 전",right:mins(unk.length||vs.length),info:"복습단어 "+(unk.length||vs.length)+"개",fn:()=>go("flash/"+l)}));
     const ks=kanjiOf(l),kk=ks.filter(([,i])=>kknown.has(i)).length;
     car.appendChild(homeCard({art:'<div class="big jp">'+ks.slice(0,3).map(([k])=>k[0]).join("")+'</div>',title:"한자",p:pct(kk,ks.length),left:kk?(kk===ks.length?"완료":"진행 중"):"시작 전",right:mins(ks.length),info:"한자 "+ks.length+"자 · 확인 "+kk+"자",btn:"학습하기",fn:()=>go("l"+l+"/kanji")}));
     const ds=DLGS.filter(d=>d.l===l),sp=SPEAK.filter(s=>s[2]===l),ts=seen["t"+l]?100:0;
     car.appendChild(homeCard({art:'<div class="big jp">会話</div>',title:"회화",p:ts,left:ts?"읽음":"시작 전",right:mins(ds.length*6),info:"대화 "+ds.length+" · 말하기 "+sp.length,btn:"열기",fn:()=>go("l"+l+"/talk")}));
+    const b=bests()["bestL"+l]||0,qsh=sheetsOf("gram",l)[0];
+    car.appendChild(homeCard({art:darkArt("問","LESSON QUIZ",qsh),title:"퀴즈",p:b,left:b?"최고 "+b+"%":"시작 전",right:"20문제",info:b?"다시 풀어 기록을 올려 보세요.":"실력을 확인하세요.",fn:()=>go("quiz/"+l)}));
     const sh=sheetsOf(0,l);
     car.appendChild(homeCard({art:sheetArt(sh),title:"수업 자료",p:seen["s"+l]?100:0,left:seen["s"+l]?"열어봄":"시작 전",right:sh.length+"장",info:"선생님 자료 원본 "+sh.length+"장",btn:"보기",fn:()=>go("l"+l+"/sheets")}));
   }else{
