@@ -21,7 +21,7 @@ const SECS=[["gram","문법","文"],["word","단어","語"],["kanji","한자","�
 const VIDEO=l=>"video/lesson0"+l+".mp4";const HASVIDEO=l=>l>=1&&l<=7;
 const L2=l=>"L"+(l<10?"0"+l:l);
 const WIMG=i=>"img/m"+i+".webp";
-const APPV="v29";
+const APPV="v30";
 
 let known=new Set(store.get("known",[])),kknown=new Set(store.get("kknown",[]));
 const lessonOf=l=>GRAM.find(g=>g.l===l);
@@ -147,7 +147,7 @@ function renderHome(){
   [["study","학습"],["review","복습"]].forEach(([k,lab],i)=>{if(i)seg.appendChild(el("span","sep"));const b=el("button",(hmode===k?"on":"")+(k==="review"&&nw?" dot":""),lab);b.onclick=()=>{hmode=k;store.set("hmode",k);render()};seg.appendChild(b)});
   ht.appendChild(seg);v.appendChild(ht);
   v.appendChild(weekStrip());
-  v.appendChild(el("div","dayh",'<b>Day '+dayNo()+'</b><span>'+(hmode==="study"?L2(l)+" · "+ESC(g.title):"전체 복습")+'</span>'));
+  v.appendChild(el("div","dayh",'<b>학습 '+dayNo()+'일째</b><span>'+(hmode==="study"?L2(l)+" · "+ESC(g.title):"전체 복습")+'</span>'));
   const car=el("div","car");
   if(hmode==="study"){
     const vs=vocabOf(l),unk=vs.filter(([,i])=>!known.has(i)),kw=vs.length-unk.length;
