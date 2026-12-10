@@ -12,8 +12,8 @@
   "orientation": "portrait",
   "start_url": "./index.html",
   "scope": "./",
-  "background_color": "#F7F7F8",
-  "theme_color": "#F7F7F8",
+  "background_color":"#17181B",
+  "theme_color":"#17181B",
   "categories": [
     "education"
   ],
