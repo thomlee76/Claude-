@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Медицинский туризм в Корею</title>
+<meta name="claude:search" content="Макет раздела сайта диагностического центра о медицинском туризме в Южную Корею: check-up, лечение и второе мнение корейского профессора. Тёмно-зелёная и мятная гамма, иллюстрация перелёта Алматы — Сеул, карточки услуг, направлений и семи клиник-партнёров, шаги, вопросы и форма заявки. Похоже на лендинг медицинского тура.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0b1716);--soft:light-dark(#f3f9f8,#10201f);--mint:light-dark(#e7f0ee,#16302e);
+--ink:light-dark(#0e1e1d,#e7f0ee);--mute:light-dark(#4b6260,#9fb8b5);--sage:#639a97;--deep:light-dark(#355351,#8fc2be);
+--dark:#0e1e1d;--line:light-dark(#d5e3e0,#24403d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+a{color:inherit}
+img,svg{max-width:100%}
+h1,h2,h3{margin:0;font-weight:600;line-height:1.08}
+h1{font-size:clamp(34px,5.2vw,58px);letter-spacing:-.01em}
+h2{font-size:clamp(28px,3.6vw,42px)}
+h3{font-size:20px;line-height:1.25}
+p{margin:0}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.tag{font-size:14px;color:var(--mute);margin-bottom:14px;display:flex;gap:8px;align-items:center}
+.tag::before{content:"";width:9px;height:9px;border-radius:50%;background:currentColor}
+.big{font-family:Oswald,"Arial Narrow",sans-serif;text-transform:uppercase;line-height:.95}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border-radius:40px;font:600 15px Manrope,sans-serif;text-decoration:none;border:1.5px solid transparent;cursor:pointer}
+.btn.fill{background:var(--sage);color:#fff}
+.btn.fill:hover{background:#4f8784}
+.btn.line{border-color:currentColor}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #8fc2be;outline-offset:2px}
+
+/* header */
+header{position:sticky;top:0;z-index:5;background:var(--dark);color:#e7f0ee}
+header .wrap{display:flex;align-items:center;gap:22px;min-height:68px;padding:0 max(5vw,16px);max-width:none}
+.logo{font:600 15px/1.1 Oswald,sans-serif;letter-spacing:.04em;text-decoration:none;white-space:nowrap}
+.logo small{display:block;font:500 11px Manrope,sans-serif;letter-spacing:0;color:#9fb8b5}
+nav{display:flex;gap:20px;font-size:14px;margin-left:auto}
+nav a{text-decoration:none;opacity:.8}nav a.on{opacity:1;border-bottom:2px solid var(--sage);padding-bottom:3px}
+header .tel{font-weight:600;font-size:14px;text-decoration:none;white-space:nowrap}
+header .btn{min-height:40px;padding:0 18px;font-size:13px}
+@media(max-width:900px){nav{display:none}header .tel{margin-left:auto}}
+@media(max-width:480px){header .tel{display:none}header .btn{margin-left:auto}}
+
+/* hero */
+.hero{background:var(--dark);color:#e7f0ee;padding-top:clamp(28px,4vw,56px)}
+.hero .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero .tag{color:#9fb8b5}
+.hero p.lead{font-size:18px;color:#c7d9d6;margin:22px 0 28px;max-width:34em}
+.hero .row{display:flex;flex-wrap:wrap;gap:12px}
+.hero .btn.line{color:#e7f0ee}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:#24403d;margin-top:clamp(32px,5vw,64px);border-radius:18px;overflow:hidden}
+.facts div{background:#132826;padding:20px}
+.facts b{display:block;font:600 34px/1 Oswald,sans-serif;color:#fff;margin-bottom:6px}
+.facts span{font-size:14px;color:#a9c3c0}
+.art{border-radius:24px;overflow:hidden;background:#132826}
+.art svg{display:block;width:100%;height:auto}
+@media(max-width:860px){.hero .split{grid-template-columns:minmax(0,1fr)}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* services */
+.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:36px}
+.card{background:var(--soft);border-radius:22px;padding:clamp(22px,2.6vw,32px);display:flex;flex-direction:column;gap:14px}
+.svc .card .big{font-size:clamp(44px,5vw,64px);color:var(--deep)}
+.svc ul{margin:0;padding-left:18px;color:var(--mute);font-size:15px}
+.svc li{margin:4px 0}
+.svc .meta{margin-top:auto;padding-top:14px;border-top:1px solid var(--line);font-size:14px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.svc .meta b{color:var(--ink)}
+@media(max-width:900px){.svc{grid-template-columns:minmax(0,1fr)}}
+.note{font-size:13px;color:var(--mute);margin-top:14px}
+
+/* second opinion highlight */
+.so{background:var(--mint)}
+.so .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,60px);align-items:center}
+.flow{display:grid;gap:10px}
+.flow div{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:center;background:var(--bg);border-radius:16px;padding:14px 18px}
+.flow i{font:600 22px Oswald,sans-serif;font-style:normal;color:#fff;background:var(--sage);width:44px;height:44px;border-radius:50%;display:grid;place-items:center}
+.flow small{display:block;color:var(--mute);font-size:14px}
+@media(max-width:860px){.so .wrap{grid-template-columns:minmax(0,1fr)}}
+
+/* directions */
+.dirs{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin-top:32px}
+.dir{border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:8px}
+.dir h3{font-size:18px}
+.dir p{font-size:14px;color:var(--mute)}
+.dir .who{margin-top:auto;font-size:13px;color:var(--deep);font-weight:600}
+
+/* clinics */
+.clin{background:var(--soft)}
+.cl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:32px}
+.c{background:var(--bg);border-radius:22px;padding:clamp(22px,2.4vw,30px);display:flex;flex-direction:column;gap:12px}
+.c .top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.c .orig{font-size:13px;color:var(--mute);margin-top:4px}
+.c .city{font-size:12px;font-weight:600;color:var(--deep);background:var(--mint);padding:5px 11px;border-radius:20px;white-space:nowrap}
+.c p{font-size:15px;color:var(--mute)}
+.c .num{display:flex;gap:22px;flex-wrap:wrap}
+.c .num b{display:block;font:600 28px/1 Oswald,sans-serif;color:var(--ink)}
+.c .num span{font-size:13px;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font-size:13px;border:1px solid var(--line);border-radius:20px;padding:4px 11px}
+.c a.src{font-size:13px;color:var(--deep);margin-top:auto}
+@media(max-width:860px){.cl{grid-template-columns:minmax(0,1fr)}}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:32px;counter-reset:s}
+.st{border-top:3px solid var(--sage);padding-top:16px;display:flex;flex-direction:column;gap:8px}
+.st h3{font-family:Oswald,sans-serif;text-transform:uppercase;font-size:22px;line-height:1.05}
+.st p{font-size:14px;color:var(--mute)}
+.st .d{font-size:13px;font-weight:600;color:var(--deep)}
+@media(max-width:980px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}}
+
+/* why */
+.why{background:var(--dark);color:#e7f0ee}
+.why .tag{color:#9fb8b5}
+.wg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:#24403d;border-radius:22px;overflow:hidden;margin-top:32px}
+.wg div{background:#132826;padding:26px;display:flex;flex-direction:column;gap:10px}
+.wg h3{font-family:Oswald,sans-serif;text-transform:uppercase;font-size:24px;line-height:1.05;color:#fff}
+.wg p{font-size:15px;color:#b4ccc9}
+@media(max-width:980px){.wg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.wg{grid-template-columns:minmax(0,1fr)}}
+
+/* faq */
+.faq{display:grid;gap:10px;margin-top:28px;max-width:900px}
+details{background:var(--soft);border-radius:16px;padding:0 22px}
+summary{cursor:pointer;font-weight:600;padding:18px 0;min-height:44px;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::after{content:"+";font:600 22px/1 Oswald,sans-serif;color:var(--sage)}
+details[open] summary::after{content:"–"}
+details p{padding:0 0 18px;color:var(--mute);font-size:15px}
+
+/* form */
+.form{background:var(--mint)}
+.form .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,60px)}
+form{display:grid;gap:12px;background:var(--bg);padding:clamp(20px,3vw,32px);border-radius:22px}
+label{font-size:14px;font-weight:600;display:grid;gap:6px}
+input,select,textarea{font:16px Manrope,sans-serif;color:var(--ink);background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-height:48px;width:100%}
+textarea{min-height:96px;resize:vertical}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:13px;color:var(--mute)}
+.chk input{width:20px;min-height:20px;margin-top:2px}
+#ok{display:none;background:var(--soft);border-radius:12px;padding:14px;font-size:15px}
+.contacts{display:grid;gap:18px;margin-top:26px}
+.contacts b{display:block;font-size:13px;color:var(--mute);font-weight:500}
+.contacts span{font-size:18px;font-weight:600}
+@media(max-width:860px){.form .wrap{grid-template-columns:minmax(0,1fr)}}
+
+footer{background:var(--dark);color:#a9c3c0;font-size:13px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:14px 30px;justify-content:space-between}
+.mock{font-size:13px;color:var(--mute)}
+@media(prefers-reduced-motion:no-preference){.plane{animation:fly 9s ease-in-out infinite}}
+@keyframes fly{0%,100%{offset-distance:8%}50%{offset-distance:88%}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="https://seoulmed.kz/">SEOUL MEDICAL CENTER<small>Диагностический центр · Алматы</small></a>
+    <nav>
+      <a href="https://seoulmed.kz/services/">Услуги</a>
+      <a class="on" href="#top">Медицинский туризм</a>
+      <a href="https://seoulmed.kz/about/">Клиника</a>
+      <a href="https://seoulmed.kz/blog/">Статьи</a>
+      <a href="https://seoulmed.kz/contact/">Контакты</a>
+    </nav>
+    <a class="tel" href="tel:+77719333939">+7 771 933 39 39</a>
+    <a class="btn fill" href="#form">Консультация</a>
+  </div>
+</header>
+
+<section class="band hero" id="top">
+  <div class="wrap split">
+    <div>
+      <div class="tag">медицинский туризм</div>
+      <h1>Обследование и лечение в ведущих клиниках Кореи</h1>
+      <p class="lead">Подберём клинику и профессора, составим программу и смету, организуем поездку и сопровождение. Перед поездкой МРТ, КТ и анализы можно пройти у нас в Алматы, а снимки отправить корейскому врачу онлайн.</p>
+      <div class="row">
+        <a class="btn fill" href="#form">Получить консультацию</a>
+        <a class="btn line" href="#second">Второе мнение по снимкам</a>
+      </div>
+    </div>
+    <div class="art" aria-label="Перелёт из Алматы в Сеул">
+      <svg viewBox="0 0 640 420" role="img">
+        <title>Алматы и Сеул, перелёт около 6 часов</title>
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d3a37"/><stop offset="1" stop-color="#3f6e6a"/></linearGradient>
+          <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3f9f8"/><stop offset="1" stop-color="#bfe0dc"/></linearGradient>
+        </defs>
+        <rect width="640" height="420" fill="url(#sky)"/>
+        <circle cx="585" cy="64" r="32" fill="url(#sun)" opacity=".9"/>
+        <!-- far mountains (Almaty) -->
+        <path d="M0 300 L70 200 L110 236 L170 150 L230 230 L270 196 L330 290 L330 420 L0 420Z" fill="#5f8f8b" opacity=".55"/>
+        <path d="M150 168 L170 150 L190 178 L178 174 L168 186 L160 172Z" fill="#f3f9f8"/>
+        <path d="M58 218 L70 200 L84 220 L72 216Z" fill="#f3f9f8"/>
+        <!-- near hills -->
+        <path d="M0 330 C80 300 150 318 230 300 C300 286 360 310 430 296 C520 280 580 300 640 288 L640 420 L0 420Z" fill="#2b4e4b"/>
+        <!-- Seoul: hill + tower -->
+        <path d="M430 300 C470 250 540 246 590 296Z" fill="#355351"/>
+        <rect x="508" y="200" width="6" height="64" fill="#e7f0ee"/>
+        <path d="M498 206 h26 l-4 14 h-18z" fill="#e7f0ee"/>
+        <rect x="503" y="190" width="16" height="10" rx="3" fill="#e7f0ee"/>
+        <rect x="509.5" y="160" width="3" height="30" fill="#e7f0ee"/>
+        <!-- Seoul skyline -->
+        <g fill="#16302e">
+          <rect x="420" y="300" width="22" height="60"/><rect x="446" y="282" width="18" height="78"/><rect x="468" y="292" width="26" height="68"/>
+          <rect x="560" y="276" width="20" height="84"/><rect x="584" y="296" width="30" height="64"/><rect x="616" y="286" width="24" height="74"/>
+        </g>
+        <!-- Almaty clinic building -->
+        <g>
+          <rect x="70" y="300" width="120" height="62" rx="4" fill="#e7f0ee"/>
+          <rect x="70" y="300" width="120" height="12" rx="4" fill="#639a97"/>
+          <g fill="#355351"><rect x="84" y="322" width="18" height="12"/><rect x="110" y="322" width="18" height="12"/><rect x="136" y="322" width="18" height="12"/><rect x="162" y="322" width="18" height="12"/></g>
+          <rect x="118" y="342" width="24" height="20" fill="#355351"/>
+        </g>
+        <rect x="0" y="362" width="640" height="58" fill="#132826"/>
+        <!-- route -->
+        <path id="route" d="M130 292 C200 120 420 70 511 154" fill="none" stroke="#f3f9f8" stroke-width="2.5" stroke-dasharray="7 9" opacity=".85"/>
+        <g class="plane" style="offset-path:path('M130 292 C200 120 420 70 511 154');offset-distance:55%;offset-rotate:auto">
+          <path d="M-14 0 L10 -3 L16 0 L10 3Z M-2 -1 L-8 -12 L-3 -12 L6 -1Z M-2 1 L-8 12 L-3 12 L6 1Z M-12 0 L-16 -6 L-13 -6 L-8 0Z" fill="#ffffff"/>
+        </g>
+        <g font-family="Manrope, Arial, sans-serif" fill="#ffffff">
+          <text x="70" y="394" font-size="17" font-weight="700">Алматы</text>
+          <text x="70" y="410" font-size="12" fill="#a9c3c0">диагностика в SMC</text>
+          <text x="470" y="394" font-size="17" font-weight="700">Сеул</text>
+          <text x="470" y="410" font-size="12" fill="#a9c3c0">клиники-партнёры</text>
+          <text x="292" y="176" font-size="15" font-weight="700">≈ 6 ч прямым рейсом</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+  <div class="wrap facts">
+    <div><b>7</b><span>клиник-партнёров в Сеуле и Пундане</span></div>
+    <div><b>3</b><span>направления: check-up, лечение, второе мнение</span></div>
+    <div><b>RU</b><span>перевод документов и сопровождение на русском</span></div>
+    <div><b>SMC</b><span>подготовка и наблюдение после поездки в Алматы</span></div>
+  </div>
+</section>
+
+<section class="band" id="services">
+  <div class="wrap">
+    <div class="tag">услуги</div>
+    <h2>Три формата помощи</h2>
+    <div class="svc">
+      <article class="card">
+        <div class="big">Check<br>up</div>
+        <h3>Check-up в Корее</h3>
+        <p>Комплексное обследование в университетской клинике за 1–2 дня. Программа подбирается по возрасту, полу, жалобам и семейному анамнезу.</p>
+        <ul>
+          <li>базовые, расширенные и премиум-программы</li>
+          <li>онкоскрининг, кардио- и неврологический блоки</li>
+          <li>МРТ, КТ, ПЭТ-КТ, эндоскопия под седацией</li>
+          <li>разбор результатов с врачом, перевод заключения</li>
+        </ul>
+        <div class="meta"><span>Длительность <b>1–2 дня</b></span><span>Смета <b>бесплатно</b></span></div>
+      </article>
+      <article class="card">
+        <div class="big">Лече<br>ние</div>
+        <h3>Лечение в Корее</h3>
+        <p>Подбираем клинику и профессора под диагноз, согласуем план и стоимость лечения до поездки, сопровождаем на всех этапах.</p>
+        <ul>
+          <li>онкология, кардиология, нейрохирургия</li>
+          <li>позвоночник и суставы, в том числе без операции</li>
+          <li>трансплантация, гинекология, урология</li>
+          <li>реабилитация и корейская медицина</li>
+        </ul>
+        <div class="meta"><span>Срок <b>по плану клиники</b></span><span>Подбор <b>бесплатно</b></span></div>
+      </article>
+      <article class="card" id="second">
+        <div class="big">2-е<br>мнение</div>
+        <h3>Второе мнение профессора из Кореи</h3>
+        <p>Корейский профессор изучает ваши снимки, выписки и анализы и даёт письменное заключение: подтверждение диагноза и рекомендации по лечению. Ехать не нужно.</p>
+        <ul>
+          <li>снимки МРТ/КТ в формате DICOM</li>
+          <li>перевод документов на корейский и обратно</li>
+          <li>письменное заключение на русском языке</li>
+          <li>при необходимости онлайн-консультация</li>
+        </ul>
+        <div class="meta"><span>Срок <b>5–10 рабочих дней</b></span><span>Формат <b>онлайн</b></span></div>
+      </article>
+    </div>
+    <p class="note">Стоимость обследования и лечения рассчитывается по прайсу выбранной клиники и согласуется до поездки.</p>
+  </div>
+</section>
+
+<section class="band so">
+  <div class="wrap">
+    <div>
+      <div class="tag">наше преимущество</div>
+      <h2>Начните обследование в Алматы, а заключение получите из Сеула</h2>
+      <p style="margin-top:18px;color:var(--mute)">Seoul Medical Center работает на корейском оборудовании SG Healthcare и использует корейскую модель диагностики. МРТ и КТ, сделанные у нас, передаются корейскому специалисту в цифровом виде без потери качества.</p>
+    </div>
+    <div class="flow">
+      <div><i>1</i><p>МРТ, КТ, УЗИ или анализы в SMC<small>результат в день обращения</small></p></div>
+      <div><i>2</i><p>Передаём снимки и перевод в клинику-партнёр<small>DICOM, защищённый канал</small></p></div>
+      <div><i>3</i><p>Заключение корейского профессора<small>на русском языке</small></p></div>
+      <div><i>4</i><p>Решение: лечение дома или поездка в Корею<small>смета и план заранее</small></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="directions">
+  <div class="wrap">
+    <div class="tag">направления лечения</div>
+    <h2>Выберите направление</h2>
+    <div class="dirs">
+      <div class="dir"><h3>Онкология</h3><p>Диагностика, операции, в том числе роботические, химио-, лучевая и протонная терапия.</p><span class="who">Самсунг · Асан · SNUBH</span></div>
+      <div class="dir"><h3>Кардиология</h3><p>Ишемическая болезнь, аритмии, клапаны, кардиохирургия.</p><span class="who">Асан · Самсунг · Конкук</span></div>
+      <div class="dir"><h3>Нейрохирургия и неврология</h3><p>Опухоли мозга, инсульт, эпилепсия, болезнь Паркинсона.</p><span class="who">SNUBH · Асан · Самсунг</span></div>
+      <div class="dir"><h3>Позвоночник</h3><p>Грыжи и стеноз: эндоскопическая хирургия или лечение без операции.</p><span class="who">Чхондам Харрисон · Чжасэн</span></div>
+      <div class="dir"><h3>Суставы и спортивные травмы</h3><p>Артроскопия, роботическое эндопротезирование, реабилитация.</p><span class="who">Чхондам Харрисон · Конкук</span></div>
+      <div class="dir"><h3>Трансплантация</h3><p>Пересадка печени и почки, в том числе от живого донора.</p><span class="who">Асан · Самсунг · Конкук</span></div>
+      <div class="dir"><h3>Гастроэнтерология</h3><p>Эндоскопия, лечение заболеваний печени, желудка и кишечника.</p><span class="who">Асан · Самсунг · SNUBH</span></div>
+      <div class="dir"><h3>Гинекология и урология</h3><p>Миомы, онкогинекология, простата, малоинвазивные операции.</p><span class="who">Асан · SNUBH · Конкук</span></div>
+      <div class="dir"><h3>Лучевая диагностика</h3><p>МРТ, КТ, пересмотр снимков радиологом узкой специализации.</p><span class="who">Хьюман · все клиники</span></div>
+      <div class="dir"><h3>Корейская медицина</h3><p>Чуна-терапия, иглоукалывание, фармакопунктура при болях в спине.</p><span class="who">Чжасэн</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band clin" id="clinics">
+  <div class="wrap">
+    <div class="tag">клиники-партнёры</div>
+    <h2>С кем мы работаем</h2>
+    <div class="cl">
+
+      <article class="c">
+        <div class="top"><div><h3>Медицинский центр Асан</h3><div class="orig">Asan Medical Center · 서울아산병원</div></div><span class="city">Сеул</span></div>
+        <p>Крупнейшая больница Кореи. Один из мировых центров по пересадке печени от живого донора, сильные онкология, кардиология и хирургия.</p>
+        <div class="num"><div><b>≈2 700</b><span>коек</span></div><div><b>топ-30</b><span>больниц мира, Newsweek 2026</span></div></div>
+        <div class="chips"><span>трансплантация</span><span>онкология</span><span>кардиология</span><span>check-up</span></div>
+        <a class="src" href="https://eng.amc.seoul.kr/">eng.amc.seoul.kr</a>
+      </article>
+
+      <article class="c">
+        <div class="top"><div><h3>Медицинский центр Самсунг</h3><div class="orig">Samsung Medical Center · 삼성서울병원</div></div><span class="city">Сеул</span></div>
+        <p>Лучшая больница Кореи в рейтинге Newsweek 2026. Онкологический центр с протонной терапией, высокотехнологичная хирургия.</p>
+        <div class="num"><div><b>№1</b><span>в Корее, 26-е место в мире, Newsweek 2026</span></div><div><b>≈2 000</b><span>коек</span></div></div>
+        <div class="chips"><span>онкология</span><span>протонная терапия</span><span>кардиология</span><span>check-up</span></div>
+        <a class="src" href="https://www.samsunghospital.com/">samsunghospital.com</a>
+      </article>
+
+      <article class="c">
+        <div class="top"><div><h3>Больница Сеульского национального университета в Пундане</h3><div class="orig">SNUBH · 분당서울대학교병원</div></div><span class="city">Соннам</span></div>
+        <p>Университетская клиника в 25 км от Сеула. Первая за пределами США больница с высшим 7-м уровнем цифровизации HIMSS. Первой в Корее получила аккредитацию GHA для иностранных пациентов (2019).</p>
+        <div class="num"><div><b>≈1 400</b><span>коек</span></div><div><b>GHA</b><span>международная аккредитация</span></div></div>
+        <div class="chips"><span>онкология</span><span>нейрохирургия</span><span>кардиология</span><span>check-up</span></div>
+        <a class="src" href="https://www.snubh.org/">snubh.org</a>
+      </article>
+
+      <article class="c">
+        <div class="top"><div><h3>Больница университета Конкук</h3><div class="orig">Konkuk University Medical Center · 건국대학교병원</div></div><span class="city">Сеул</span></div>
+        <p>Многопрофильная университетская больница. Центр здоровья для check-up работает с 2005 года, международная клиника для иностранных пациентов с 2010 года.</p>
+        <div class="num"><div><b>≈840</b><span>коек</span></div><div><b>с 2005</b><span>центр check-up</span></div></div>
+        <div class="chips"><span>check-up</span><span>кардиология</span><span>трансплантация</span><span>ортопедия</span></div>
+        <a class="src" href="https://www.kuh.ac.kr/">kuh.ac.kr</a>
+      </article>
+
+      <article class="c">
+        <div class="top"><div><h3>Больница Чхондам Харрисон</h3><div class="orig">Cheongdam Harrison Hospital · 청담해리슨병원</div></div><span class="city">Сеул</span></div>
+        <p>Специализированная клиника позвоночника и суставов. Эндоскопические операции на позвоночнике: более 1 000 за первые 9 месяцев работы. Роботическое эндопротезирование, артроскопия, спортивные травмы.</p>
+        <div class="num"><div><b>1 000+</b><span>эндоскопических операций за 9 месяцев</span></div><div><b>2023</b><span>год открытия</span></div></div>
+        <div class="chips"><span>грыжа диска</span><span>стеноз</span><span>эндопротезирование</span><span>артроскопия</span></div>
+        <a class="src" href="https://harrisonhospital.co.kr/">harrisonhospital.co.kr</a>
+      </article>
+
+      <article class="c">
+        <div class="top"><div><h3>Больница корейской медицины Чжасэн</h3><div class="orig">Jaseng Hospital of Korean Medicine · 자생한방병원</div></div><span class="city">Сеул</span></div>
+        <p>Известна нехирургическим лечением позвоночника и суставов: чуна-терапия, иглоукалывание, фармакопунктура. Собственный научный институт, есть международный центр.</p>
+        <div class="num"><div><b>без операции</b><span>грыжи и боли в спине</span></div></div>
+        <div class="chips"><span>позвоночник</span><span>суставы</span><span>реабилитация</span><span>корейская медицина</span></div>
+        <a class="src" href="https://www.jaseng.co.kr/">jaseng.co.kr</a>
+      </article>
+
+      <article class="c">
+        <div class="top"><div><h3>Центр лучевой диагностики «Хьюман»</h3><div class="orig">Human Medical Imaging Center · 휴먼영상의학센터</div></div><span class="city">Сеул</span></div>
+        <p>Диагностический центр рядом со станцией Синса. Снимки описывают радиологи узкой специализации. МРТ, КТ, ангиография на 160-срезовом КТ, интервенционные процедуры без операции.</p>
+        <div class="num"><div><b>МРТ · КТ</b><span>пересмотр снимков для второго мнения</span></div></div>
+        <div class="chips"><span>МРТ</span><span>КТ</span><span>второе мнение</span><span>интервенция</span></div>
+        <a class="src" href="https://home.humic.co.kr/">humic.co.kr</a>
+      </article>
+
+      <article class="c" style="background:var(--dark);color:#e7f0ee;justify-content:center">
+        <h3 style="font-family:Oswald,sans-serif;text-transform:uppercase;font-size:28px">Не знаете, какую клинику выбрать?</h3>
+        <p style="color:#b4ccc9">Пришлите выписки и снимки. Координатор предложит 2–3 подходящие клиники и сравнит сроки и стоимость.</p>
+        <a class="btn fill" href="#form" style="align-self:flex-start">Подобрать клинику</a>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section class="band" id="steps">
+  <div class="wrap">
+    <div class="tag">как это работает</div>
+    <h2>От заявки до наблюдения дома</h2>
+    <div class="steps">
+      <div class="st"><span class="d">День 1</span><h3>Заявка</h3><p>Через сайт, по телефону или в WhatsApp. Присылаете выписки, снимки и анализы.</p></div>
+      <div class="st"><span class="d">1–3 дня</span><h3>Подбор клиники</h3><p>Переводим документы, согласуем с клиникой врача, программу и предварительную смету.</p></div>
+      <div class="st"><span class="d">до поездки</span><h3>Подготовка</h3><p>Недостающие обследования в SMC Алматы, запись к профессору, помощь с билетами и проживанием.</p></div>
+      <div class="st"><span class="d">в Корее</span><h3>Сопровождение</h3><p>Встреча, медицинский переводчик, координатор на связи на всех этапах.</p></div>
+      <div class="st"><span class="d">после</span><h3>Наблюдение</h3><p>Перевод заключений, контрольные обследования в SMC и связь с корейским врачом.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band why">
+  <div class="wrap">
+    <div class="tag">почему SMC</div>
+    <h2>Корейская медицина начинается в Алматы</h2>
+    <div class="wg">
+      <div><h3>Корейская компания</h3><p>Seoul Medical Center создан производителем медицинского оборудования SG Healthcare (Корея).</p></div>
+      <div><h3>Своя диагностика</h3><p>МРТ, КТ, УЗИ, рентген и анализы в Алматы. Меньше дней и расходов в Корее.</p></div>
+      <div><h3>Прозрачная смета</h3><p>Стоимость по прайсу клиники согласуется до поездки, без скрытых платежей.</p></div>
+      <div><h3>На русском языке</h3><p>Координатор, переводчик и все заключения на русском до, во время и после поездки.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="faq">
+  <div class="wrap">
+    <div class="tag">вопросы</div>
+    <h2>Частые вопросы</h2>
+    <div class="faq">
+      <details><summary>Сколько стоит check-up или лечение в Корее?</summary><p>Зависит от клиники и программы. Мы присылаем смету по официальному прайсу клиники до поездки. Подбор клиники и расчёт стоимости бесплатны.</p></details>
+      <details><summary>Нужна ли виза гражданам Казахстана?</summary><p>Для поездки на обследование обычно достаточно безвизового режима. При длительном лечении клиника оформляет приглашение для медицинской визы. Актуальные правила въезда уточним при подготовке поездки.</p></details>
+      <details><summary>Как получить второе мнение, не выезжая из Казахстана?</summary><p>Пришлите снимки МРТ/КТ на диске или флешке в формате DICOM и выписки. Если снимков нет, их можно сделать в SMC Алматы. Заключение профессора приходит на русском языке.</p></details>
+      <details><summary>Сколько дней нужно на check-up?</summary><p>Само обследование занимает 1–2 дня. С перелётом и разбором результатов планируйте поездку на 3–5 дней.</p></details>
+      <details><summary>Можно ли поехать с сопровождающим?</summary><p>Да. Поможем с проживанием рядом с клиникой для вас и сопровождающего.</p></details>
+      <details><summary>Как оплачивается лечение?</summary><p>Медицинские услуги оплачиваются в клинике по её прайсу. Условия услуг координации и сопровождения фиксируются в договоре до поездки.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="band form" id="form">
+  <div class="wrap">
+    <div>
+      <div class="tag">заявка</div>
+      <h2>Оставьте заявку, и координатор свяжется с вами</h2>
+      <p style="margin-top:16px;color:var(--mute)">Расскажите о цели поездки и приложите документы в WhatsApp. Подберём клинику и ответим на вопросы.</p>
+      <div class="contacts">
+        <div><b>Телефон</b><span>+7 771 933 39 39</span></div>
+        <div><b>WhatsApp</b><span>+7 771 799 95 26</span></div>
+        <div><b>Адрес</b><span style="font-size:16px">г. Алматы, ул. Сатпаева, 90/26<br>г. Алматы, ул. Гагарина, 93</span></div>
+      </div>
+    </div>
+    <form id="lead" novalidate>
+      <label for="f-name">Имя<input id="f-name" name="name" autocomplete="name" required></label>
+      <label for="f-phone">Телефон или WhatsApp<input id="f-phone" name="phone" type="tel" autocomplete="tel" placeholder="+7" required></label>
+      <label for="f-svc">Услуга
+        <select id="f-svc" name="service">
+          <option>Check-up в Корее</option>
+          <option>Лечение в Корее</option>
+          <option>Второе мнение профессора</option>
+          <option>Пока не знаю, нужна консультация</option>
+        </select>
+      </label>
+      <label for="f-msg">Диагноз или вопрос<textarea id="f-msg" name="message" placeholder="Например: грыжа L4–L5, есть МРТ"></textarea></label>
+      <label class="chk" for="f-ok"><input id="f-ok" type="checkbox" checked> Нажимая кнопку, вы соглашаетесь с политикой конфиденциальности</label>
+      <button class="btn fill" type="submit">Отправить заявку</button>
+      <div id="ok" role="status">Это макет: на сайте форма будет отправлять заявку в CRM и на почту координатора.</div>
+    </form>
+  </div>
+</section>
+
+<footer class="band" style="padding-block:28px">
+  <div class="wrap">
+    <span>ТОО «Seoul Medical Center» · seoulmed.kz</span>
+    <span>Макет раздела «Медицинский туризм» для согласования, декабрь 2026</span>
+  </div>
+</footer>
+
+<script>
+{
+  const f=document.getElementById('lead');
+  f.addEventListener('submit',e=>{e.preventDefault();document.getElementById('ok').style.display='block';});
+}
+</script>
+</body>
+</html>
