@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Медицинский туризм в Корею</title>
-<meta name="claude:search" content="Макет раздела сайта диагностического центра о медицинском туризме в Южную Корею: check-up, лечение и второе мнение корейского профессора. Тёмно-зелёная и мятная гамма, иллюстрация перелёта Алматы — Сеул, карточки услуг, направлений и семи клиник-партнёров, шаги, вопросы и форма заявки. Похоже на лендинг медицинского тура.">
+<meta name="claude:search" content="Макет раздела сайта диагностического центра о медицинском туризме в Южную Корею: check-up, лечение и второе мнение корейского профессора. Тёмно-бирюзовые кинематографичные фото врачей и Сеула, карточки услуг, направлений и семи клиник-партнёров, шаги, вопросы и форма заявки. Похоже на лендинг медицинского тура.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
 <style>
@@ -18,6 +18,7 @@ html{scroll-padding-top:80px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,"Segoe UI",Arial,sans-serif;overflow-x:clip}
 a{color:inherit}
 img,svg{max-width:100%}
+img{height:auto}
 h1,h2,h3{margin:0;font-weight:600;line-height:1.08}
 h1{font-size:clamp(34px,5.2vw,58px);letter-spacing:-.01em}
 h2{font-size:clamp(28px,3.6vw,42px)}
@@ -47,23 +48,24 @@ header .btn{min-height:40px;padding:0 18px;font-size:13px}
 @media(max-width:480px){header .tel{display:none}header .btn{margin-left:auto}}
 
 /* hero */
-.hero{background:var(--dark);color:#e7f0ee;padding-top:clamp(28px,4vw,56px)}
-.hero .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero{color:#e7f0ee;background:linear-gradient(90deg,#0e1e1d 0%,rgba(14,30,29,.92) 34%,rgba(14,30,29,.35) 62%,rgba(14,30,29,.1) 100%),url(img/hero.webp) right center/cover no-repeat #0e1e1d;padding-top:clamp(48px,9vw,140px)}
+.hero .split>div{max-width:620px}
+.hero .split{display:block}
 .hero .tag{color:#9fb8b5}
 .hero p.lead{font-size:18px;color:#c7d9d6;margin:22px 0 28px;max-width:34em}
 .hero .row{display:flex;flex-wrap:wrap;gap:12px}
 .hero .btn.line{color:#e7f0ee}
 .facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:#24403d;margin-top:clamp(32px,5vw,64px);border-radius:18px;overflow:hidden}
-.facts div{background:#132826;padding:20px}
+.facts div{background:rgba(19,40,38,.88);padding:20px}
 .facts b{display:block;font:600 34px/1 Oswald,sans-serif;color:#fff;margin-bottom:6px}
 .facts span{font-size:14px;color:#a9c3c0}
-.art{border-radius:24px;overflow:hidden;background:#132826}
-.art svg{display:block;width:100%;height:auto}
-@media(max-width:860px){.hero .split{grid-template-columns:minmax(0,1fr)}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){.hero{background:linear-gradient(180deg,rgba(14,30,29,.55) 0%,#0e1e1d 62%),url(img/hero.webp) 70% top/auto 380px no-repeat #0e1e1d;padding-top:250px}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* services */
 .svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:36px}
 .card{background:var(--soft);border-radius:22px;padding:clamp(22px,2.6vw,32px);display:flex;flex-direction:column;gap:14px}
+.svc .card>img{display:block;width:calc(100% + 2*clamp(22px,2.6vw,32px));max-width:none;margin:calc(-1*clamp(22px,2.6vw,32px)) calc(-1*clamp(22px,2.6vw,32px)) 6px;aspect-ratio:4/3;object-fit:cover;border-radius:22px 22px 0 0}
+.svc .card{overflow:hidden}
 .svc .card .big{font-size:clamp(44px,5vw,64px);color:var(--deep)}
 .svc ul{margin:0;padding-left:18px;color:var(--mute);font-size:15px}
 .svc li{margin:4px 0}
@@ -106,6 +108,9 @@ header .btn{min-height:40px;padding:0 18px;font-size:13px}
 
 /* steps */
 .steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:32px;counter-reset:s}
+.stephead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,60px);align-items:end}
+.stephead img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:22px;display:block}
+@media(max-width:860px){.stephead{grid-template-columns:minmax(0,1fr)}}
 .st{border-top:3px solid var(--sage);padding-top:16px;display:flex;flex-direction:column;gap:8px}
 .st h3{font-family:Oswald,sans-serif;text-transform:uppercase;font-size:22px;line-height:1.05}
 .st p{font-size:14px;color:var(--mute)}
@@ -114,10 +119,10 @@ header .btn{min-height:40px;padding:0 18px;font-size:13px}
 @media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}}
 
 /* why */
-.why{background:var(--dark);color:#e7f0ee}
+.why{color:#e7f0ee;background:linear-gradient(180deg,rgba(14,30,29,.55),#0e1e1d 78%),url(img/seoul.webp) center top/cover no-repeat #0e1e1d;padding-top:clamp(120px,18vw,260px)}
 .why .tag{color:#9fb8b5}
 .wg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:#24403d;border-radius:22px;overflow:hidden;margin-top:32px}
-.wg div{background:#132826;padding:26px;display:flex;flex-direction:column;gap:10px}
+.wg div{background:rgba(19,40,38,.9);padding:26px;display:flex;flex-direction:column;gap:10px}
 .wg h3{font-family:Oswald,sans-serif;text-transform:uppercase;font-size:24px;line-height:1.05;color:#fff}
 .wg p{font-size:15px;color:#b4ccc9}
 @media(max-width:980px){.wg{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -149,8 +154,6 @@ textarea{min-height:96px;resize:vertical}
 footer{background:var(--dark);color:#a9c3c0;font-size:13px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:14px 30px;justify-content:space-between}
 .mock{font-size:13px;color:var(--mute)}
-@media(prefers-reduced-motion:no-preference){.plane{animation:fly 9s ease-in-out infinite}}
-@keyframes fly{0%,100%{offset-distance:8%}50%{offset-distance:88%}}
 </style>
 </head>
 <body>
@@ -181,54 +184,6 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:14px 30px;justify-content:space-bet
         <a class="btn line" href="#second">Второе мнение по снимкам</a>
       </div>
     </div>
-    <div class="art" aria-label="Перелёт из Алматы в Сеул">
-      <svg viewBox="0 0 640 420" role="img">
-        <title>Алматы и Сеул, перелёт около 6 часов</title>
-        <defs>
-          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d3a37"/><stop offset="1" stop-color="#3f6e6a"/></linearGradient>
-          <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3f9f8"/><stop offset="1" stop-color="#bfe0dc"/></linearGradient>
-        </defs>
-        <rect width="640" height="420" fill="url(#sky)"/>
-        <circle cx="585" cy="64" r="32" fill="url(#sun)" opacity=".9"/>
-        <!-- far mountains (Almaty) -->
-        <path d="M0 300 L70 200 L110 236 L170 150 L230 230 L270 196 L330 290 L330 420 L0 420Z" fill="#5f8f8b" opacity=".55"/>
-        <path d="M150 168 L170 150 L190 178 L178 174 L168 186 L160 172Z" fill="#f3f9f8"/>
-        <path d="M58 218 L70 200 L84 220 L72 216Z" fill="#f3f9f8"/>
-        <!-- near hills -->
-        <path d="M0 330 C80 300 150 318 230 300 C300 286 360 310 430 296 C520 280 580 300 640 288 L640 420 L0 420Z" fill="#2b4e4b"/>
-        <!-- Seoul: hill + tower -->
-        <path d="M430 300 C470 250 540 246 590 296Z" fill="#355351"/>
-        <rect x="508" y="200" width="6" height="64" fill="#e7f0ee"/>
-        <path d="M498 206 h26 l-4 14 h-18z" fill="#e7f0ee"/>
-        <rect x="503" y="190" width="16" height="10" rx="3" fill="#e7f0ee"/>
-        <rect x="509.5" y="160" width="3" height="30" fill="#e7f0ee"/>
-        <!-- Seoul skyline -->
-        <g fill="#16302e">
-          <rect x="420" y="300" width="22" height="60"/><rect x="446" y="282" width="18" height="78"/><rect x="468" y="292" width="26" height="68"/>
-          <rect x="560" y="276" width="20" height="84"/><rect x="584" y="296" width="30" height="64"/><rect x="616" y="286" width="24" height="74"/>
-        </g>
-        <!-- Almaty clinic building -->
-        <g>
-          <rect x="70" y="300" width="120" height="62" rx="4" fill="#e7f0ee"/>
-          <rect x="70" y="300" width="120" height="12" rx="4" fill="#639a97"/>
-          <g fill="#355351"><rect x="84" y="322" width="18" height="12"/><rect x="110" y="322" width="18" height="12"/><rect x="136" y="322" width="18" height="12"/><rect x="162" y="322" width="18" height="12"/></g>
-          <rect x="118" y="342" width="24" height="20" fill="#355351"/>
-        </g>
-        <rect x="0" y="362" width="640" height="58" fill="#132826"/>
-        <!-- route -->
-        <path id="route" d="M130 292 C200 120 420 70 511 154" fill="none" stroke="#f3f9f8" stroke-width="2.5" stroke-dasharray="7 9" opacity=".85"/>
-        <g class="plane" style="offset-path:path('M130 292 C200 120 420 70 511 154');offset-distance:55%;offset-rotate:auto">
-          <path d="M-14 0 L10 -3 L16 0 L10 3Z M-2 -1 L-8 -12 L-3 -12 L6 -1Z M-2 1 L-8 12 L-3 12 L6 1Z M-12 0 L-16 -6 L-13 -6 L-8 0Z" fill="#ffffff"/>
-        </g>
-        <g font-family="Manrope, Arial, sans-serif" fill="#ffffff">
-          <text x="70" y="394" font-size="17" font-weight="700">Алматы</text>
-          <text x="70" y="410" font-size="12" fill="#a9c3c0">диагностика в SMC</text>
-          <text x="470" y="394" font-size="17" font-weight="700">Сеул</text>
-          <text x="470" y="410" font-size="12" fill="#a9c3c0">клиники-партнёры</text>
-          <text x="292" y="176" font-size="15" font-weight="700">≈ 6 ч прямым рейсом</text>
-        </g>
-      </svg>
-    </div>
   </div>
   <div class="wrap facts">
     <div><b>7</b><span>клиник-партнёров в Сеуле и Пундане</span></div>
@@ -244,6 +199,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:14px 30px;justify-content:space-bet
     <h2>Три формата помощи</h2>
     <div class="svc">
       <article class="card">
+        <img src="img/checkup.webp" alt="Медсестра готовит пациентку к МРТ в центре check-up" width="1216" height="896">
         <div class="big">Check<br>up</div>
         <h3>Check-up в Корее</h3>
         <p>Комплексное обследование в университетской клинике за 1–2 дня. Программа подбирается по возрасту, полу, жалобам и семейному анамнезу.</p>
@@ -256,6 +212,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:14px 30px;justify-content:space-bet
         <div class="meta"><span>Длительность <b>1–2 дня</b></span><span>Смета <b>бесплатно</b></span></div>
       </article>
       <article class="card">
+        <img src="img/treatment.webp" alt="Корейские хирурги проводят роботическую операцию" width="1216" height="896">
         <div class="big">Лече<br>ние</div>
         <h3>Лечение в Корее</h3>
         <p>Подбираем клинику и профессора под диагноз, согласуем план и стоимость лечения до поездки, сопровождаем на всех этапах.</p>
@@ -268,6 +225,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:14px 30px;justify-content:space-bet
         <div class="meta"><span>Срок <b>по плану клиники</b></span><span>Подбор <b>бесплатно</b></span></div>
       </article>
       <article class="card" id="second">
+        <img src="img/second-opinion.webp" alt="Корейский профессор изучает снимки МРТ" width="1216" height="896">
         <div class="big">2-е<br>мнение</div>
         <h3>Второе мнение профессора из Кореи</h3>
         <p>Корейский профессор изучает ваши снимки, выписки и анализы и даёт письменное заключение: подтверждение диагноза и рекомендации по лечению. Ехать не нужно.</p>
@@ -393,8 +351,12 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:14px 30px;justify-content:space-bet
 
 <section class="band" id="steps">
   <div class="wrap">
-    <div class="tag">как это работает</div>
-    <h2>От заявки до наблюдения дома</h2>
+    <div class="stephead">
+      <div><div class="tag">как это работает</div>
+      <h2>От заявки до наблюдения дома</h2>
+      <p style="margin-top:16px;color:var(--mute)">Русскоязычный координатор ведёт вас от первой заявки до контрольного обследования в Алматы.</p></div>
+      <img src="img/coordinator.webp" alt="Координатор встречает пациентов в холле клиники" width="1216" height="896">
+    </div>
     <div class="steps">
       <div class="st"><span class="d">День 1</span><h3>Заявка</h3><p>Через сайт, по телефону или в WhatsApp. Присылаете выписки, снимки и анализы.</p></div>
       <div class="st"><span class="d">1–3 дня</span><h3>Подбор клиники</h3><p>Переводим документы, согласуем с клиникой врача, программу и предварительную смету.</p></div>
