@@ -1,6 +1,6 @@
 /* Offline support: app shell is network-first, illustrations are cache-first. */
-const CORE = "v200-core-1", IMG = "v200-img-1";
-const SHELL = ["./", "index.html", "icon.png", "manifest.json"];
+const CORE = "v200-core-2", IMG = "v200-img-1";
+const SHELL = ["./", "index.html", "icon.png", "icon-180.png", "icon-192.png", "icon-512.png", "manifest.json"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CORE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
