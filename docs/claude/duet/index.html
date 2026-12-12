@@ -12,7 +12,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#85ced1">
 <meta name="apple-mobile-web-app-title" content="Duet 배우기">
-<meta name="claude:search" content="A Korean-language learning app that teaches the features of Claude Duet as swipeable flashcards with Japanese anime-style illustrations. It has a fanned stack of cards at the top, full-bleed swipeable scene cards with captions, a dark band with tilted cards, a phone-frame card deck with round previous and next buttons, a ten-question quiz and a sticky aqua button at the bottom. Looks like a vocabulary flashcard app.">
+<meta name="claude:search" content="A Korean-language learning app that teaches the features of Claude Duet as swipeable flashcards with Japanese anime-style illustrations. It has a swipeable fanned card carousel at the top, full-bleed swipeable scene cards with captions, a dark band with tilted cards, a phone-frame card deck with round previous and next buttons, a ten-question quiz and a sticky aqua button at the bottom. Looks like a vocabulary flashcard app.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -37,11 +37,14 @@ main,section,footer{max-width:100%;overflow-x:clip}
 .head h1,.big{font-weight:900;font-size:clamp(28px,6vw,44px);line-height:1.2;letter-spacing:-.02em}
 .head p,.sub{color:var(--soft);font-size:16px;margin-top:12px}
 /* fan */
-.fan{position:relative;height:clamp(470px,62vw,540px);margin:28px auto 0;max-width:620px}
-.fc{position:absolute;left:50%;top:10px;width:min(66vw,300px);background:var(--card);border-radius:22px;box-shadow:var(--sh);overflow:hidden;text-align:left;border:0;padding:0;transform-origin:50% 100%}
-.fc:nth-child(1){transform:translateX(-50%) translateX(-38%) rotate(-9deg) scale(.92);opacity:.95}
-.fc:nth-child(2){transform:translateX(-50%) translateX(38%) rotate(8deg) scale(.92);opacity:.95}
-.fc:nth-child(3){transform:translateX(-50%);z-index:2}
+.fan{position:relative;height:540px;margin:28px auto 0;max-width:620px;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}
+.fc{position:absolute;left:50%;top:14px;width:min(64vw,300px);margin-left:calc(min(64vw,300px) / -2);background:var(--card);border-radius:22px;box-shadow:var(--sh);overflow:hidden;text-align:left;transform-origin:50% 60%;transition:transform .38s cubic-bezier(.2,.8,.2,1),opacity .38s;will-change:transform;-webkit-tap-highlight-color:transparent}
+.fan.drag .fc{transition:none}
+.fc img{pointer-events:none;-webkit-user-drag:none}
+.fnav{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:6px}
+.fnav .rb{width:44px;height:44px}
+.fnav .rb svg{width:18px;height:18px}
+.fcnt{font-size:14px;font-weight:700;color:var(--soft);min-width:56px}
 .fc img{width:100%;aspect-ratio:1/1;object-fit:cover}
 .cb{padding:14px 16px 16px}
 .cb h3{font-weight:900;font-size:28px;line-height:1.15}
@@ -131,10 +134,6 @@ footer{margin-top:clamp(48px,8vw,80px);padding:28px max(5vw,16px);font-size:13px
 .cta button{display:block;width:100%;min-height:68px;border:0;background:transparent;color:#111;font-weight:900;font-size:20px}
 @media(min-width:900px){.strip{justify-content:flex-start}}
 @media(max-width:600px){
- .fan{height:520px}
- .fc{width:min(62vw,300px)}
- .fc:nth-child(1){transform:translateX(-50%) translateX(-18%) rotate(-5deg) scale(.86)}
- .fc:nth-child(2){transform:translateX(-50%) translateX(18%) rotate(5deg) scale(.86)}
  .tc{width:min(38vw,240px);margin:0 -20px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -146,7 +145,8 @@ footer{margin-top:clamp(48px,8vw,80px);padding:28px max(5vw,16px);font-size:13px
 <section class="wrap head">
  <h1>하루 한 장,<br>Claude Duet 기능 카드</h1>
  <p>카드를 넘기며 10가지 핵심 기능을 익히고, 마지막에 퀴즈로 확인하세요.</p>
- <div class="fan" id="fan"></div>
+ <div class="fan" id="fan" aria-roledescription="carousel"></div>
+ <div class="fnav"><button class="rb" id="fprev" aria-label="이전 카드"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><span class="fcnt" id="fcnt">1 / 10</span><button class="rb" id="fnext" aria-label="다음 카드"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
 </section>
 
 <section class="stripwrap">
@@ -223,7 +223,7 @@ const sc=(id,v,[t,d])=>`<figure class="sc"><img src="img/${id}${v}.webp" alt="" 
 document.getElementById('strip1').innerHTML=S.map(s=>sc(s.id,'a',A[s.id])).join('');
 document.getElementById('strip2').innerHTML=['s1','s2','s3','s5','s6','s8','s9'].map(id=>sc(id,'b',B[id])).join('');
 document.getElementById('tilt').innerHTML=['s4','s7','s10'].map(id=>`<div class="tc"><img src="img/${id}b.webp" alt="" loading="lazy"><div><b>${B[id][0]}</b><span>${B[id][1]}</span></div></div>`).join('');
-document.getElementById('fan').innerHTML=[1,2,0].map(i=>{const s=S[i];return `<button class="fc" data-go="${i}" aria-label="${s.t} 카드 열기"><img src="img/${s.id}.webp" alt=""><div class="cb"><div class="row"><div><h3>${s.t}</h3><p class="rd">${s.r}</p></div><span class="ic">${copyIc}</span></div><p class="mn"><span class="tag">${s.tag}</span>${s.m}</p><hr><p class="exq">“${s.ex}”</p><p class="ext">이렇게 요청해 보세요</p></div></button>`}).join('');
+document.getElementById('fan').innerHTML=S.map((s,i)=>`<div class="fc" data-fi="${i}" role="button" tabindex="0" aria-label="${s.t} 카드"><img src="img/${s.id}.webp" alt=""><div class="cb"><div class="row"><div><h3>${s.t}</h3><p class="rd">${s.r}</p></div><span class="ic">${copyIc}</span></div><p class="mn"><span class="tag">${s.tag}</span>${s.m}</p><hr><p class="exq">“${s.ex}”</p><p class="ext">이렇게 요청해 보세요</p></div></div>`).join('');
 document.getElementById('cards').innerHTML=S.map((s,i)=>`<article class="dc" id="c${i}"><div class="dci"><img src="img/${s.id}.webp" alt="${s.t} 기능을 보여주는 애니메이션 일러스트" loading="lazy"><div class="cb"><p class="rd">${i+1}장 · ${s.r}</p><h3>${s.t}</h3><p class="mn" style="margin-top:6px"><span class="tag">${s.tag}</span>${s.m}</p><p class="lead">${s.lead}</p><ul>${s.p.map(x=>`<li>${x}</li>`).join('')}</ul><hr><div class="row"><div><p class="ext" style="margin:0 0 4px">${s.exl||'이렇게 요청해 보세요'}</p><p class="exq" data-ex>“${s.ex}”</p></div><button class="ic" data-copy="${i}" aria-label="예시 복사">${copyIc}</button></div>${s.tip?`<p class="tip">${s.tip}</p>`:''}</div></div></article>`).join('');
 document.getElementById('dots').innerHTML=S.map((s,i)=>`<button data-go="${i}" aria-label="${i+1}장 ${s.t}"></button>`).join('');
 const Q=[
@@ -277,6 +277,35 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,textarea'))return;if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
 addEventListener('resize',()=>cards.scrollTo({left:cur*cards.clientWidth}));
+const fan=document.getElementById('fan'),fcs=[...fan.querySelectorAll('.fc')],N=fcs.length;
+let fi=0,dx=0,sx=0,sy=0,act=false,moved=false,lock='';
+const wrap=d=>((d%N)+N+N/2)%N-N/2;
+function layFan(){
+ const w=fcs[0].offsetWidth||260;
+ fcs.forEach((c,i)=>{const d=wrap(i-fi)+dx/w,a=Math.abs(d);
+  c.style.transform=`translateX(${d*w*.62}px) rotate(${d*6}deg) scale(${1-Math.min(a,2)*.1})`;
+  c.style.opacity=a>1.6?0:1;c.style.zIndex=20-Math.round(a*4);
+  c.style.pointerEvents=a>1.4?'none':'';c.setAttribute('aria-hidden',a>.5)});
+ document.getElementById('fcnt').textContent=`${fi+1} / ${N}`;
+}
+function fitFan(){fan.style.height=Math.max(...fcs.map(c=>c.offsetHeight))+40+'px';layFan()}
+const fgo=i=>{fi=((i%N)+N)%N;dx=0;layFan()};
+fan.addEventListener('pointerdown',e=>{if(e.button)return;act=true;moved=false;lock='';sx=e.clientX;sy=e.clientY;dx=0});
+fan.addEventListener('pointermove',e=>{if(!act)return;const mx=e.clientX-sx,my=e.clientY-sy;
+ if(!lock){if(Math.abs(mx)>8&&Math.abs(mx)>Math.abs(my))lock='x';else if(Math.abs(my)>8)lock='y'}
+ if(lock==='y'){act=false;dx=0;fan.classList.remove('drag');layFan();return}
+ if(lock==='x'){moved=true;fan.classList.add('drag');try{fan.setPointerCapture(e.pointerId)}catch(x){}dx=mx;layFan()}});
+const endDrag=()=>{if(!act)return;act=false;fan.classList.remove('drag');const t=(fcs[0].offsetWidth||260)*.18;
+ if(dx<-t)fgo(fi+1);else if(dx>t)fgo(fi-1);else{dx=0;layFan()}};
+fan.addEventListener('pointerup',endDrag);fan.addEventListener('pointercancel',endDrag);
+fan.addEventListener('click',e=>{const c=e.target.closest('.fc');if(!c||moved){moved=false;return}
+ const i=+c.dataset.fi;if(i!==fi){fgo(i);return}go(i);document.getElementById('deck').scrollIntoView()});
+fan.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const c=e.target.closest('.fc');if(c){e.preventDefault();c.click()}}});
+document.getElementById('fprev').addEventListener('click',e=>{e.stopPropagation();fgo(fi-1)});
+document.getElementById('fnext').addEventListener('click',e=>{e.stopPropagation();fgo(fi+1)});
+fan.querySelectorAll('img').forEach(im=>im.addEventListener('load',fitFan,{once:true}));
+new ResizeObserver(fitFan).observe(fan);
+fitFan();
 paint();
 }
 </script>
