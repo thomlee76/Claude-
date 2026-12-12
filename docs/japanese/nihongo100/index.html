@@ -9,6 +9,7 @@
 <title>일본어 문법 100일</title>
 <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAIAAAAlC+aJAAAC9ElEQVR4nOya70sTYRzA77bbJrTT3XablWnmMoskEuqFSWEWoaGkxfKFkWhUBL6M6F/ojW96YYEV9GP9sCYxLAMroSh6YcNYssbGmgm1n7cfQpu7bT3uIGzG5T1LHobPh714nuee59nzee657b53D8VqNUQxQxFFDhZADRZADRZADRZADRZADRZADRZADRZAzVoVUCiohl31JEmCdGIhGeGi4UgsHo+vsDlN01pNqYYpK1GqQDabzdo+2VMpnpAOpIDl/vC2WmNe4c9Ewul0u9zeD1O2Z+MTSwekVCra2w7vadhdu7UaNCwpUeW1dThdx0x9hHRIiKBep9W8e20VrxOPz4+Mjl0fvg3O0oWzvSc629RqtXiTxuaOMBchJAJzBmQymZCwf3ZMvnlPUVS5gWVZrZ7VGfSsllmcEZpW95/u7unuAgJg+n+3BUP0B4KBYCgYDPv8QZ7nm/c31u/cDg7J5TJCOgVdxPaZL1eHbuYVMpqyo62HTMc7dtQZVSplriw743CNPLGOjU9EY/nXCavTCgJwwEiLw0Wi9x5YOk/2mR8+FUrumi1d3f3mR6PLR184MALCj88/mfo4LSRs03bR3ohCgFlCWYL8L99N/NkLCdUd/idGDRZADRZADRZADRZADRZADYwACW7nchw80HTnxubkQpLjIhwX8/kDLrfH6fJ8/+H7a8MN68vramuMNdXlBj3DlDKMRqVUVVdtEo6CyJiQDoxAOp0WEgYDCz7LK3ydnXtsscZi80KWptedO3PK1NVeVVkh2m2GkA4J96L71rXBfY17xevwKZ5SLE4Qz6cpSi5eGYSm5wcuEdIhC39TDx6xgCWh0zG5mFhv3FLZeqQFBIp51QLB8PMXLz3eOX8gAGLiUIgDSw7uUcpSyNXYagCi/pbmpssXByorNoKsd/bblcGhV5Nv4Va5OOTq7ZWQy+W9PaYUz4MQOZOBWd8rgcSbPRCDBVCDBVCDBVCDBVCDBVCDBVCDBVCDBVBT9AK/AAAA//+NJ/u1AAAABklEQVQDABhc5WAo0qU7AAAAAElFTkSuQmCC">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="NIHONGO">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -621,5 +622,6 @@ document.addEventListener("input",e=>{
 renderAll();
 </script>
 
+<script>if("serviceWorker" in navigator && (location.protocol==="https:"||location.hostname==="localhost")){addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));}</script>
 </body>
 </html>

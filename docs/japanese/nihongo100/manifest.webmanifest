@@ -1,0 +1,15 @@
+{
+ "name": "日本語文法100 — 일본어 문법 100일",
+ "short_name": "日本語文法100",
+ "description": "N5→N4 문법 100일 — 오프라인 지원",
+ "lang": "ko",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#F1E6D4",
+ "theme_color": "#F1E6D4",
+ "icons": [
+  {"src": "apple-touch-icon.png", "sizes": "180x180", "type": "image/png", "purpose": "any"},
+  {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}
+ ]
+}
