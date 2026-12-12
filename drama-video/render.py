@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parent
 REPO = ROOT.parent
 DATA = json.load(open(ROOT / "data.json", encoding="utf-8"))
 CAST = DATA["cast"]
-IMG = REPO / "docs/english-drama/img"
+IMG = REPO / "docs/english/english-drama/img"
 OUT = ROOT / "work/frames"; OUT.mkdir(parents=True, exist_ok=True)
 
 KO = "ko-KR-SunHiNeural"

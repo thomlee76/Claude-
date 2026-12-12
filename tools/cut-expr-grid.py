@@ -6,14 +6,14 @@
 
 Порядок: левый верхний, правый верхний, левый нижний, правый нижний.
 Ищет светлые «канавки» между панелями (если есть), срезает их и пишет
-docs/duo/img/e-001.jpg … (JPEG, ширина ≤ 960). Пропорции панели сохраняются:
+docs/english/duo/img/e-001.jpg … (JPEG, ширина ≤ 960). Пропорции панели сохраняются:
 Recraft иногда отдаёт сетку квадратом — кадрирует уже CSS (object-fit).
 """
 from PIL import Image
 import numpy as np, os, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = os.path.join(ROOT, 'docs/duo/img')
+OUT = os.path.join(ROOT, 'docs/english/duo/img')
 
 
 def split_at(profile, lo, hi):

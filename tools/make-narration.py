@@ -18,8 +18,8 @@ Supertonic 2 (Supertone Inc.) — открытая модель, работае�
 Вся озвучка (тексты берёт у `node tools/audio-texts.js ko`):
     python3 -I tools/make-narration.py --model-dir DIR --voice F1
 
-Результат: docs/audio/ko/<id>.mp3 и window.AUDIO_KO в docs/duo/audio-ids-ko.js.
-id — FNV-1a от исходного текста (как audioId() в docs/duo/app.js); перед синтезом
+Результат: docs/english/audio/ko/<id>.mp3 и window.AUDIO_KO в docs/english/duo/audio-ids-ko.js.
+id — FNV-1a от исходного текста (как audioId() в docs/english/duo/app.js); перед синтезом
 текст приводится к «произносимому» виду функцией spoken().
 """
 import argparse, json, os, re, subprocess, sys, time
@@ -163,7 +163,7 @@ def main():
         print("%s: %.1f с синтеза, %.1f с звука → %s" % (a.voice, time.time() - t0, len(wav) / tts.sr, a.out))
         return
 
-    out_dir = os.path.join(ROOT, "docs/audio", a.lang)
+    out_dir = os.path.join(ROOT, "docs/english/audio", a.lang)
     os.makedirs(out_dir, exist_ok=True)
     texts = json.loads(subprocess.check_output(["node", os.path.join(ROOT, "tools/audio-texts.js"), a.lang]))
     todo = [(audio_id(t), t) for t in texts]
@@ -176,8 +176,8 @@ def main():
     def write_ids():
         ids = sorted(f[:-4] for f in os.listdir(out_dir) if f.endswith(".mp3"))
         js = ("/* Автогенерируемый файл (tools/make-narration.py): какие пояснения озвучены голосом "
-              "Supertonic — docs/audio/%s/<id>.mp3 */\nwindow.AUDIO_%s = \"%s\";\n" % (a.lang, a.lang.upper(), " ".join(ids)))
-        open(os.path.join(ROOT, "docs/duo/audio-ids-%s.js" % a.lang), "w").write(js)
+              "Supertonic — docs/english/audio/%s/<id>.mp3 */\nwindow.AUDIO_%s = \"%s\";\n" % (a.lang, a.lang.upper(), " ".join(ids)))
+        open(os.path.join(ROOT, "docs/english/duo/audio-ids-%s.js" % a.lang), "w").write(js)
         return len(ids)
 
     for n, (i, t) in enumerate(todo, 1):
@@ -189,7 +189,7 @@ def main():
             el = time.time() - t0
             print("%d/%d  %.0f с, осталось ~%.0f мин" % (n, len(todo), el, el / n * (len(todo) - n) / 60), flush=True)
             write_ids()
-    print("готово: %d файлов в docs/audio/%s" % (write_ids(), a.lang))
+    print("готово: %d файлов в docs/english/audio/%s" % (write_ids(), a.lang))
 
 
 if __name__ == "__main__":

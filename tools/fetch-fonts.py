@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Скачивает шрифты Google Fonts в docs/fonts и пишет docs/fonts.css.
+"""Скачивает шрифты Google Fonts в docs/english/fonts и пишет docs/english/fonts.css.
 
 Приложение не обращается к fonts.googleapis.com: шрифты лежат рядом, поэтому
 работают офлайн и не тянут внешних запросов. Оставляем только подмножества
@@ -35,7 +35,7 @@ def main():
     op = opener()
     css = op.open("https://fonts.googleapis.com/css2?family=" + FAMILIES + "&display=swap",
                   timeout=60).read().decode()
-    out_dir = os.path.join(ROOT, "docs/fonts")
+    out_dir = os.path.join(ROOT, "docs/english/fonts")
     os.makedirs(out_dir, exist_ok=True)
 
     blocks, files = [], {}
@@ -56,11 +56,11 @@ def main():
     for name, data in files.items():
         open(os.path.join(out_dir, name), "wb").write(data)
 
-    open(os.path.join(ROOT, "docs/fonts.css"), "w", encoding="utf-8").write(
+    open(os.path.join(ROOT, "docs/english/fonts.css"), "w", encoding="utf-8").write(
         "/* Шрифты лежат рядом с приложением: офлайн работают, внешних запросов нет. */\n"
         "/* Пересобрать: tools/fetch-fonts.py */\n\n" + "\n\n".join(blocks) + "\n")
     kb = sum(len(d) for d in files.values()) // 1024
-    print("docs/fonts — %d файлов, %d КБ" % (len(files), kb))
+    print("docs/english/fonts — %d файлов, %d КБ" % (len(files), kb))
 
 
 if __name__ == "__main__":

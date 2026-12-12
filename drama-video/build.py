@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """Narrate (edge-tts) + encode episode videos from render.py output.
-usage: python3 drama-video/build.py 01 02 ...  -> docs/english-drama/video/epNN.mp4
+usage: python3 drama-video/build.py 01 02 ...  -> docs/english/english-drama/video/epNN.mp4
 """
 import asyncio, hashlib, json, subprocess, sys, wave
 from pathlib import Path
@@ -9,7 +9,7 @@ import edge_tts
 ROOT = Path(__file__).resolve().parent
 REPO = ROOT.parent
 WORK = ROOT / "work"; AUD = WORK / "audio"; SCN = WORK / "scenes"
-OUTV = REPO / "docs/english-drama/video"
+OUTV = REPO / "docs/english/english-drama/video"
 for d in (AUD, SCN, OUTV): d.mkdir(parents=True, exist_ok=True)
 SR = 24000
 

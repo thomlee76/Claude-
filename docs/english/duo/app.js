@@ -554,7 +554,7 @@ function viewSettings() {
       '<a class="link" target="_blank" rel="noopener" href="' + v.url + '">▶ ' + ui("ytVerb", v.from, v.to) + "</a>" +
       '<a class="link" target="_blank" rel="noopener" href="' + ytExpr(currentDay("expr")) + '">▶ ' + ui("ytExpr") + "</a></div>" +
     '<button class="danger" id="reset">' + ui("reset") + "</button>" +
-    '<p class="fine">' + ui("footer") + ' · v14</p><p class="fine"><a href="../">' + ui("otherApps") + " →</a></p></div>";
+    '<p class="fine">' + ui("footer") + ' · v14</p><p class="fine"><a href="../../">' + ui("otherApps") + " →</a></p></div>";
   render(html, "settings");
   wireSettings();
 }

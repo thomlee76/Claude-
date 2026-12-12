@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Собирает docs/duo/expr-data.js — курс «빨모쌤의 영어회화 기초표현 100».
+"""Собирает docs/english/duo/expr-data.js — курс «빨모쌤의 영어회화 기초표현 100».
 
 Источники:
   content/expr/toc.json         — оглавление книги (pattern, ko, page — цитата из книги)
@@ -87,10 +87,10 @@ if errors:
         print('  ' + e)
     sys.exit(1)
 
-# картинки уроков (docs/duo/img/e-NNN.jpg, нарезка tools/cut-expr-grid.py)
+# картинки уроков (docs/english/duo/img/e-NNN.jpg, нарезка tools/cut-expr-grid.py)
 for d in toc['days']:
     img = 'img/e-%03d.jpg' % d['day']
-    if os.path.exists(os.path.join(ROOT, 'docs/duo', img)):
+    if os.path.exists(os.path.join(ROOT, 'docs/english/duo', img)):
         d['image'] = img
     else:
         d.pop('image', None)
@@ -100,7 +100,7 @@ for b in lessons.values():
     b['examples'] = b.pop('work')
     b['more'] = b.pop('life')
 
-out_dir = os.path.join(ROOT, 'docs/duo')
+out_dir = os.path.join(ROOT, 'docs/english/duo')
 os.makedirs(out_dir, exist_ok=True)
 js = ("/* Автогенерируемый файл — правьте content/expr/* и запускайте tools/build-expr.py */\n"
       "window.EXPR_BOOK=" + json.dumps(toc['book'], ensure_ascii=False) + ";\n"
@@ -109,4 +109,4 @@ js = ("/* Автогенерируемый файл — правьте content/e
       "window.EXPR_LESSONS=" + json.dumps({str(k): v for k, v in sorted(lessons.items())}, ensure_ascii=False) + ";\n")
 open(os.path.join(out_dir, 'expr-data.js'), 'w', encoding='utf-8').write(js)
 missing = [d for d in range(1, 101) if d not in lessons]
-print('docs/duo/expr-data.js — %d уроков из 100, %d с картинкой' % (len(lessons), sum(1 for d in toc['days'] if d.get('image'))) + ('' if not missing else ' (нет: %s)' % ', '.join(map(str, missing))))
+print('docs/english/duo/expr-data.js — %d уроков из 100, %d с картинкой' % (len(lessons), sum(1 for d in toc['days'] if d.get('image'))) + ('' if not missing else ' (нет: %s)' % ', '.join(map(str, missing))))

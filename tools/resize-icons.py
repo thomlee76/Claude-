@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""PNG 1024 из папки (аргумент) → docs/icons/alt/<id>-{180,192,512}.png."""
+"""PNG 1024 из папки (аргумент) → docs/english/icons/alt/<id>-{180,192,512}.png."""
 import os, sys, glob
 from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-out = os.path.join(ROOT, 'docs/icons/alt')
+out = os.path.join(ROOT, 'docs/english/icons/alt')
 os.makedirs(out, exist_ok=True)
 for f in sorted(glob.glob(os.path.join(sys.argv[1], '*.png'))):
     name = os.path.basename(f)[:-4]

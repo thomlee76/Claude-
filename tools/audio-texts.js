@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /* Собирает все английские фразы, которые произносит приложение «동사 × 표현 100»
-   (docs/duo): примеры, диалоги, ключевые фразы, ответы тестов, выражения для видео.
+   (docs/english/duo): примеры, диалоги, ключевые фразы, ответы тестов, выражения для видео.
    Печатает JSON-массив уникальных строк — его читает tools/make-audio.py.
 
      node tools/audio-texts.js > /tmp/texts.json
@@ -8,18 +8,18 @@
 const path = require("path");
 const ROOT = path.join(__dirname, "..");
 global.window = {};
-require(path.join(ROOT, "docs/data.js"));
-require(path.join(ROOT, "docs/duo/expr-data.js"));
+require(path.join(ROOT, "docs/english/data.js"));
+require(path.join(ROOT, "docs/english/duo/expr-data.js"));
 const W = global.window;
 
-// то же, что speakable() в docs/duo/app.js — как выражение читается в видео главы
+// то же, что speakable() в docs/english/duo/app.js — как выражение читается в видео главы
 function speakable(p) {
   return p.replace(/p\.p\./g, "past participle").replace(/~|\.\.\./g, " ").replace(/-(ed|er|ing)\b/g, "$1")
     .replace(/[()]/g, "").replace(/\//g, " or ").replace(/\s+/g, " ").trim();
 }
 
 // ---- режим «ko» / «ru»: пояснения, которые диктор произносит в видео глав ----
-// Должно совпадать с buildChapterScript() в docs/duo/app.js.
+// Должно совпадать с buildChapterScript() в docs/english/duo/app.js.
 const MODE = process.argv[2] || "en";
 if (MODE === "ko" || MODE === "ru") {
   const ko = MODE === "ko", L = W.EXPR_LESSONS, set = new Set();

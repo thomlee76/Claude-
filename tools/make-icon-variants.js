@@ -1,5 +1,5 @@
 // Рендерит варианты ярлыка из tools/icons/variants.html в PNG 1024×1024 (папка — первый аргумент),
-// затем tools/resize-icons.py режет их в docs/icons/alt/<id>-{180,192,512}.png.
+// затем tools/resize-icons.py режет их в docs/english/icons/alt/<id>-{180,192,512}.png.
 // Нужен локальный сервер из корня репозитория (шрифты и исходник с одного адреса):
 //   python3 -m http.server 8733
 // Пример: node tools/make-icon-variants.js /tmp/icons [variants.html|duo-variants.html] && python3 tools/resize-icons.py /tmp/icons

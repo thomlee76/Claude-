@@ -15,15 +15,15 @@ Kokoro-82M — открытая модель (Apache-2.0), работает ло
     python3 tools/make-audio.py --model-dir <папка с моделью> [--voice af_heart] [--limit N]
 
 Результат:
-    docs/audio/en/<id>.mp3   — по файлу на фразу (mono 48 kbit/s)
-    docs/duo/audio-ids.js    — window.AUDIO_EN = "id id id…" (какие фразы озвучены)
-id = FNV-1a 32 бит от текста (UTF-16), как audioId() в docs/duo/app.js.
+    docs/english/audio/en/<id>.mp3   — по файлу на фразу (mono 48 kbit/s)
+    docs/english/duo/audio-ids.js    — window.AUDIO_EN = "id id id…" (какие фразы озвучены)
+id = FNV-1a 32 бит от текста (UTF-16), как audioId() в docs/english/duo/app.js.
 Уже записанные файлы пропускаются, так что скрипт можно перезапускать.
 """
 import argparse, json, os, subprocess, sys, time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = os.path.join(ROOT, 'docs/audio/en')
+OUT = os.path.join(ROOT, 'docs/english/audio/en')
 
 
 def audio_id(text):
@@ -38,8 +38,8 @@ def audio_id(text):
 def write_ids():
     ids = sorted(f[:-4] for f in os.listdir(OUT) if f.endswith('.mp3'))
     js = ('/* Автогенерируемый файл (tools/make-audio.py): какие английские фразы озвучены '
-          'голосом Kokoro — docs/audio/en/<id>.mp3 */\nwindow.AUDIO_EN = "' + ' '.join(ids) + '";\n')
-    open(os.path.join(ROOT, 'docs/duo/audio-ids.js'), 'w').write(js)
+          'голосом Kokoro — docs/english/audio/en/<id>.mp3 */\nwindow.AUDIO_EN = "' + ' '.join(ids) + '";\n')
+    open(os.path.join(ROOT, 'docs/english/duo/audio-ids.js'), 'w').write(js)
     return len(ids)
 
 
@@ -80,7 +80,7 @@ def main():
             write_ids()
     if os.path.exists(tmp):
         os.remove(tmp)
-    print('готово: %d файлов в docs/audio/en' % write_ids())
+    print('готово: %d файлов в docs/english/audio/en' % write_ids())
 
 
 if __name__ == '__main__':

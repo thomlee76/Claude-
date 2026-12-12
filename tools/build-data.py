@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
-"""Собирает docs/data.js из content/days.json и content/lessons.json.
+"""Собирает docs/english/data.js из content/days.json и content/lessons.json.
 
-Поле image берётся не из days.json, а с диска: ищется docs/images/day-NNN.*
+Поле image берётся не из days.json, а с диска: ищется docs/english/images/day-NNN.*
 в порядке jpg, jpeg, png, webp. Если файла нет, image = null и урок
 показывает заглушку. Так неважно, в каком формате пришла картинка.
 """
 import json, os
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-IMG_DIR = os.path.join(ROOT, 'docs/images')
-FONT_DIR = os.path.join(ROOT, 'docs/fonts')
+IMG_DIR = os.path.join(ROOT, 'docs/english/images')
+FONT_DIR = os.path.join(ROOT, 'docs/english/fonts')
 EXTS = ('jpg', 'jpeg', 'png', 'webp')
 
 
@@ -38,10 +38,10 @@ js = ("/* Автогенерируемый файл — правьте content/*
       "window.CHAPTERS=" + json.dumps(days['chapters'], ensure_ascii=False) + ";\n"
       "window.DAYS=" + json.dumps(slim, ensure_ascii=False) + ";\n"
       "window.LESSONS=" + json.dumps(lessons, ensure_ascii=False) + ";\n")
-open(os.path.join(ROOT, 'docs/data.js'), 'w', encoding='utf-8').write(js)
+open(os.path.join(ROOT, 'docs/english/data.js'), 'w', encoding='utf-8').write(js)
 
 with_img = [r['day'] for r in slim if r['image']]
-print('docs/data.js — %d уроков, %d с полным содержанием, %d с картинкой, %d шрифтов'
+print('docs/english/data.js — %d уроков, %d с полным содержанием, %d с картинкой, %d шрифтов'
       % (len(slim), len(lessons), len(with_img), len(fonts)))
 missing = [d for d in range(1, 101) if d not in with_img]
 if missing:

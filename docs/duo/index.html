@@ -1,35 +1,23 @@
-<!doctype html>
-<html lang="ko">
-<head>
+<!DOCTYPE html>
+<html lang="ru"><head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
-<title>동사 × 표현 100</title>
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="동사×표현">
-<meta name="theme-color" content="#FFE14D">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" sizes="180x180" href="../icons/alt/duo-180.png">
-<script>/* Ярлык: ?icon=duo1…duo10 (시안, ../icons/alt/) — iOS берёт картинку при «홈 화면에 추가» */
-try{var m=location.search.match(/[?&]icon=(duo\d+)/),ic=m?m[1]:localStorage.getItem("duo.icon");
-if(m)localStorage.setItem("duo.icon",ic);
-if(/^duo([1-9]|10)$/.test(ic))document.querySelectorAll('link[rel="apple-touch-icon"]').forEach(function(l){l.href="../icons/alt/"+ic+"-180.png"});}catch(e){}</script>
-<link rel="icon" type="image/png" sizes="192x192" href="../icons/alt/duo-192.png">
-<link rel="stylesheet" href="../fonts.css">
-<link rel="stylesheet" href="fonts/bhs.css">
-<link rel="stylesheet" href="duo.css?v=14">
-</head>
-<body>
-
-<main id="view"></main>
-<nav id="tabbar" hidden></nav>
-
-<script>window.IMG_BASE = "../images/";</script>
-<script src="../data.js"></script>
-<script src="expr-data.js?v=14"></script>
-<script src="audio-ids.js?v=14"></script>
-<script src="audio-ids-ko.js?v=14"></script>
-<script src="app.js?v=14"></script>
-</body>
-</html>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>동사 × 표현 100 — переехало</title>
+<meta http-equiv="refresh" content="0; url=/Claude-/english/duo/">
+<script>
+(function(){
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.getRegistrations().then(function(rs){
+      rs.forEach(function(r){ if (location.pathname.indexOf(new URL(r.scope).pathname) === 0) r.unregister(); });
+    }).catch(function(){});
+  }
+  location.replace("/Claude-/english/duo/" + location.search + location.hash);
+})();
+</script>
+<style>body{font-family:-apple-system,system-ui,sans-serif;padding:32px;line-height:1.5}</style>
+</head><body>
+<p>«동사 × 표현 100» переехало по новому адресу:</p>
+<p><a href="/Claude-/english/duo/">/Claude-/english/duo/</a></p>
+<p>Если открыли с иконки на iPhone, удалите её и добавьте заново с новой страницы.</p>
+</body></html>

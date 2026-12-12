@@ -1,3 +1,16 @@
+# Мои приложения (GitHub Pages: thomlee76.github.io/Claude-/)
+
+Сайт публикуется из ветки gh-pages, папка docs/. Каталог: https://thomlee76.github.io/Claude-/
+
+- docs/english/ — 비즈니스 동사 200 (verbs-200), 동사 × 표현 100 (duo), 영어 드라마 B1 (english-drama), EN·日本 (english-b1); общие файлы duo: audio, data.js, fonts, icons, images, app.css
+- docs/japanese/ — 日本語文法100 (nihongo100), にほんご (nigongo), 日本語 復習ノート (jp), JLPT N5 단어 (jlpt-n5), N5 그림 프롬프트 (n5-prompts)
+- docs/work/ — 메일 트래커 (mail), 메일 브리핑 (mail-briefing)
+- docs/claude/ — 클로드 실습 가이드 (claude-guide), Невидимая половина Claude (claude-16)
+
+Старые адреса (docs/duo, docs/jp и т.д.) — страницы-переадресации на новые папки. Видео N5 лежат в отдельном репозитории n5-video.
+
+---
+
 # Verb 100
 
 Приложение для iPhone (PWA) по книге **«김재우의 기본 동사 100»** — 58 базовых
@@ -32,7 +45,7 @@ tools/
   build-artifact.py  app/            →  build/artifact.html
   cut-grid.py        композит 2×2    →  четыре app/images/day-NNN.jpg
   make-icons.py      иконки приложения (книга в стиле обложки)
-  fetch-fonts.py     шрифты в docs/fonts + docs/fonts.css
+  fetch-fonts.py     шрифты в docs/english/fonts + docs/english/fonts.css
 ```
 
 ## Урок дня
@@ -60,7 +73,7 @@ python3 -m http.server 8000 --directory docs
 
 Прогресс хранится в localStorage на устройстве, сервер не нужен.
 
-Шрифты лежат в `docs/fonts`, внешних запросов приложение не делает.
+Шрифты лежат в `docs/english/fonts`, внешних запросов приложение не делает.
 В настройках есть кнопка «Скачать всё для офлайна»: она кладёт в кэш
 все 100 картинок, код и шрифты (~16 МБ), после чего приложение работает
 без интернета целиком. Service worker обслуживает кэш `verb100-v2`;
@@ -81,7 +94,7 @@ python3 -m http.server 8000 --directory docs
 
 ## Иллюстрации
 
-Файлы кладутся в `docs/images/` с именами `day-001` … `day-100`, расширение
+Файлы кладутся в `docs/english/images/` с именами `day-001` … `day-100`, расширение
 любое из jpg / jpeg / png / webp — `build-data.py` находит его сам. Пропорции
 3:2, минимум 1350×900. Если файла нет, урок показывает заглушку.
 
@@ -108,13 +121,13 @@ python3 tools/build-data.py
 - Интерфейс приведён к виду «Фразовых глаголов 100»: палитра «Пастель», шрифты Bricolage Grotesque / Golos Text / Literata (локально, `tools/fetch-fonts.py`), липкая шапка, урок одной лентой с вкладками «1 · Примеры / 2 · Small talk / 3 · Тест» и таймером, карта 100 дней и настройки на главной, без нижней панели вкладок.
 - `docs/sw.js`: код и данные — сначала сеть (3 с), затем кэш; картинки и шрифты — сначала кэш.
 
-## 동사 × 표현 100 (`docs/duo/`) — два курса параллельно
+## 동사 × 표현 100 (`docs/english/duo/`) — два курса параллельно
 
 https://thomlee76.github.io/Claude-/duo/
 
-- ① 《김재우의 기본 동사 100》 — данные общие с Verb 100 (`docs/data.js`, картинки `docs/images/`).
-- ② 《빨모쌤의 영어회화 기초표현 100》 — `content/expr/toc.json` (оглавление книги, перенесено с фото пользователя) + `content/expr/src/lessons_*.py` (авторские уроки) → `tools/build-expr.py` → `docs/duo/expr-data.js`.
+- ① 《김재우의 기본 동사 100》 — данные общие с Verb 100 (`docs/english/data.js`, картинки `docs/english/images/`).
+- ② 《빨모쌤의 영어회화 기초표현 100》 — `content/expr/toc.json` (оглавление книги, перенесено с фото пользователя) + `content/expr/src/lessons_*.py` (авторские уроки) → `tools/build-expr.py` → `docs/english/duo/expr-data.js`.
 - Главная: по уроку каждого курса в день, независимый прогресс, общая очередь интервальных карточек. Прогресс «Базовых глаголов» один раз импортируется из `verb100.v1` (тот же сайт), его можно поправить в настройках.
 - Цитирование: в каждом уроке блок «📖 책 인용» — название книги, Day, страницы (для 기초표현), выражение и перевод из оглавления / ключевая фраза дня. Текст книги не копируется: примеры, диалоги, заметки и тесты — авторские.
-- Дизайн — вариант A «POP 노트» (макет `brief/mockups/a-pop.png`): жёлтый фон, чёрные рамки и жёсткие тени, красный = 기본 동사, синий = 기초표현, нижние вкладки 오늘 / 100일 / 복습 / 설정, урок по шагам 1–5 (표현·인용 → 예문 → Small talk → Further Studies → 테스트). Стили — только `docs/duo/duo.css` (не зависит от `../app.css`); заголовки — подмножество Black Han Sans (`tools/fetch-duo-font.py` → `docs/duo/fonts/`).
-- `docs/duo/sw.js` — свой офлайн-кэш `duo100-*`; иконка `docs/icons/alt/duo-*.png` (исходник `tools/icons/variants.html`, id `duo`).
+- Дизайн — вариант A «POP 노트» (макет `brief/mockups/a-pop.png`): жёлтый фон, чёрные рамки и жёсткие тени, красный = 기본 동사, синий = 기초표현, нижние вкладки 오늘 / 100일 / 복습 / 설정, урок по шагам 1–5 (표현·인용 → 예문 → Small talk → Further Studies → 테스트). Стили — только `docs/english/duo/duo.css` (не зависит от `../app.css`); заголовки — подмножество Black Han Sans (`tools/fetch-duo-font.py` → `docs/english/duo/fonts/`).
+- `docs/english/duo/sw.js` — свой офлайн-кэш `duo100-*`; иконка `docs/english/icons/alt/duo-*.png` (исходник `tools/icons/variants.html`, id `duo`).

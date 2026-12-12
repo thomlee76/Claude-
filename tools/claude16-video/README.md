@@ -1,4 +1,4 @@
-# Видеоуроки «Невидимая половина Claude» (docs/claude-16/video)
+# Видеоуроки «Невидимая половина Claude» (docs/claude/claude-16/video)
 
 Слайды 720×900 в стиле приложения + русская озвучка (Piper, голос ru_RU-irina-medium) + субтитры.
 
