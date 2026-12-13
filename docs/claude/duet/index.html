@@ -214,7 +214,7 @@ footer{margin-top:clamp(48px,8vw,80px);padding:28px max(5vw,16px);font-size:13px
  <h2 class="big">2분 강의 10편</h2>
  <p class="sub">영상으로 보고, 단계와 예시로 바로 따라 해 보세요.</p>
  <div class="lsl" id="lsl"></div>
- <p class="sub" style="font-size:13px;margin-top:14px">영상은 소리 없이 재생되고, 대본은 휴대폰에 들어 있는 한국어 음성이 읽어 줘요. 소리가 안 나면 무음 모드를 끄고 볼륨을 올려 주세요.</p><div class="vbar"><button class="vt" id="vt" aria-pressed="true">🔊 음성 읽기 켜짐</button><button class="vt" id="vtest" style="background:transparent">🔈 음성 테스트</button><span class="vs" id="vs"></span></div><p class="vs" id="vdiag" hidden style="margin:4px 0 0;font-family:ui-monospace,monospace;font-size:11px"></p><div class="off" id="off" hidden><b>인터넷 없이 보기</b><br>페이지와 그림은 한 번 열면 이 기기에 저절로 저장돼요. 영상까지 인터넷 없이 보려면 10편(약 37MB)을 미리 받아 두세요. 와이파이에서 받기를 권해요.<br><button id="offsave">영상 10편 저장</button><button id="offdel" hidden>저장한 영상 지우기</button><span class="pg" id="offpg"></span></div>
+ <p class="sub" style="font-size:13px;margin-top:14px">영상은 소리 없이 재생되고, 대본은 휴대폰에 들어 있는 한국어 음성이 읽어 줘요. 소리가 안 나면 무음 모드를 끄고 볼륨을 올려 주세요.</p><div class="vbar"><button class="vt" id="vt" aria-pressed="true">🔊 음성 읽기 켜짐</button><button class="vt" id="vtest" style="background:transparent">🔈 음성 테스트</button><select id="vsel" hidden aria-label="목소리 고르기" style="border:1.5px solid #1b1b1b;border-radius:999px;padding:6px 10px;font:600 13px inherit;background:#fff;color:#1b1b1b;max-width:100%"></select><span class="vs" id="vs"></span></div><p class="vs" id="vdiag" hidden style="margin:4px 0 0;font-family:ui-monospace,monospace;font-size:11px"></p><div class="off" id="off" hidden><b>인터넷 없이 보기</b><br>페이지와 그림은 한 번 열면 이 기기에 저절로 저장돼요. 영상까지 인터넷 없이 보려면 10편(약 37MB)을 미리 받아 두세요. 와이파이에서 받기를 권해요.<br><button id="offsave">영상 10편 저장</button><button id="offdel" hidden>저장한 영상 지우기</button><span class="pg" id="offpg"></span></div>
 </section>
 
 <section class="fade">
@@ -235,7 +235,7 @@ footer{margin-top:clamp(48px,8vw,80px);padding:28px max(5vw,16px);font-size:13px
  <div class="score"><b id="sc">0</b><span id="scm">/ 10 정답. 문제를 풀어 보세요.</span><button class="ghost" id="reset">퀴즈 다시 풀기</button></div>
 </section>
 
-<footer><span style="opacity:.6">빌드 v4 12-13 09:55 · </span>기능 설명은 2026년 12월 기준입니다. 일부 기능(Mac 앱, 1Password, 사용량 크레딧, 모델 선택)은 계정·지역·앱 버전에 따라 보이지 않을 수 있습니다. 일러스트 33장은 모두 Recraft로 생성했습니다.</footer>
+<footer><span style="opacity:.6">빌드 v5 12-13 11:05 · </span>기능 설명은 2026년 12월 기준입니다. 일부 기능(Mac 앱, 1Password, 사용량 크레딧, 모델 선택)은 계정·지역·앱 버전에 따라 보이지 않을 수 있습니다. 일러스트 33장은 모두 Recraft로 생성했습니다.</footer>
 
 <div class="cta"><button id="cta">다음 카드 학습하기</button></div>
 
@@ -363,14 +363,19 @@ const $=id=>document.getElementById(id);
 const VT={"s1":[0.0,22.72,41.72,68.2,87.72,107.6,125.08,142.24,160.8],"s2":[0.0,16.04,35.92,56.6,76.84,93.28,109.12,127.52,142.84],"s3":[0.0,17.32,34.84,53.4,71.68,87.12,105.36,125.64,138.36],"s4":[0.0,16.56,31.48,50.96,69.16,87.28,103.2,118.28,131.48],"s5":[0.0,16.48,32.96,51.04,67.32,75.36,93.04,110.44,120.04],"s6":[0.0,14.88,30.08,50.2,67.32,83.12,98.08,110.8,124.56],"s7":[0.0,16.76,32.44,45.76,65.88,83.0,99.56,116.08,128.72],"s8":[0.0,17.88,35.32,56.88,75.88,91.52,107.72,121.88,133.88],"s9":[0.0,13.84,25.48,40.76,54.88,70.72,81.44,94.24,116.16,128.32],"s10":[0.0,13.68,31.0,45.64,60.96,78.36,100.64,115.52,133.6]};
 const VSUB=[['claude.ai','클로드 닷 에이아이'],['Claude','클로드'],['Duet','듀엣'],['Anthropic','앤트로픽'],['Gmail','지메일'],['Google','구글'],['Slack','슬랙'],['Notion','노션'],['Canva','캔바'],['HubSpot','허브스팟'],['Stripe','스트라이프'],['Trip.com','트립닷컴'],['iOS','아이오에스'],['Android','안드로이드'],['PDF','피디에프'],['Opus','오퍼스'],['Fable','페이블']];
 const SS=window.speechSynthesis;let voOn=(()=>{try{return localStorage.getItem('duetVoice')!=='0'}catch(x){return true}})(),koV=null,unl=false;
-const pickV=()=>{if(!SS)return;const vs=SS.getVoices().filter(v=>/^ko/i.test(v.lang));koV=vs.find(v=>/yuna/i.test(v.name)&&/enhanced|premium|고품질/i.test(v.name))||vs.find(v=>/yuna/i.test(v.name))||vs.find(v=>v.localService)||vs[0]||null;vstat()};
+const vq=v=>{const s=(v.name+' '+(v.voiceURI||'')).toLowerCase();return /premium|프리미엄/.test(s)?3:/enhanced|향상|고품질/.test(s)?2:/compact|eloquence/.test(s)?0:1};
+const vqL=['기본','표준','향상됨','프리미엄'];
+const vkey=v=>v.voiceURI||v.name;
+const pickV=()=>{if(!SS)return;const vs=SS.getVoices().filter(v=>/^ko/i.test(v.lang));let saved='';try{saved=localStorage.getItem('duetVoiceName')||''}catch(x){}
+ koV=vs.find(v=>vkey(v)===saved)||vs.slice().sort((a,b)=>(vq(b)+(/yuna/i.test(b.name)?.3:0))-(vq(a)+(/yuna/i.test(a.name)?.3:0)))[0]||null;
+ const sel=$('vsel');if(sel){sel.innerHTML=vs.map(v=>`<option value="${vkey(v).replace(/"/g,'&quot;')}">${v.name} · ${vqL[vq(v)]}</option>`).join('');sel.hidden=vs.length<2;if(koV)sel.value=vkey(koV)}vstat()};
 const vstat=()=>{const b=$('vt'),s=$('vs');if(!b)return;b.setAttribute('aria-pressed',voOn);b.textContent=voOn?'🔊 음성 읽기 켜짐':'🔇 음성 끔 (자막만)';
  s.textContent=!SS?'이 브라우저는 음성 읽기를 지원하지 않아요. 자막으로 보세요.':(voOn&&SS.getVoices().length&&!koV?'한국어 음성을 찾지 못했어요. 설정 › 손쉬운 사용 › 읽기 및 말하기 › 음성에서 한국어를 받아 주세요.':(koV&&voOn?'목소리: '+koV.name:''))};
 if(SS){pickV();SS.addEventListener?SS.addEventListener('voiceschanged',pickV):(SS.onvoiceschanged=pickV)}
 const HINT='음성이 시작되지 않았어요. 무음 모드(옆면 스위치)를 끄고 볼륨을 올린 뒤 다시 눌러 주세요.';
 const asess=()=>{try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(x){}};
-const VER='v4 12-13 09:55';const KEEP=[];
-const mkU=t=>{const u=new SpeechSynthesisUtterance(t);KEEP.push(u);if(KEEP.length>20)KEEP.shift();u.lang='ko-KR';if(koV)u.voice=koV;u.rate=1;u.volume=1;return u};
+const VER='v5 12-13 11:05';const KEEP=[];
+const mkU=t=>{const u=new SpeechSynthesisUtterance(t);KEEP.push(u);if(KEEP.length>20)KEEP.shift();u.lang='ko-KR';if(koV)u.voice=koV;u.rate=.97;u.pitch=1;u.volume=1;return u};
 const watch=u=>{let ok=false;u.onstart=()=>{ok=true};setTimeout(()=>{if(!ok&&$('vs'))$('vs').textContent=HINT},3500)};
 const vtxt=t=>{VSUB.forEach(([a,b])=>t=t.split(a).join(b));return t};
 const slideAt=(k,t)=>{const a=VT[k];let i=0;while(i<a.length-2&&t>=a[i+1]-.05)i++;return i};
@@ -395,16 +400,18 @@ const vlab=()=>document.querySelectorAll('#lsl video').forEach(v=>VS.get(v).f())
 document.querySelectorAll('#lsl video').forEach(v=>{const b=v.nextElementSibling;const f=VS.get(v).f=()=>{const on=!v.paused||VS.get(v).hold;b.classList.toggle('on',on);b.textContent=on?'❚❚ 일시정지':(voOn?'▶ 음성과 함께 재생':'▶ 재생 (자막만)')};f();['play','pause','ended'].forEach(ev=>v.addEventListener(ev,f))});
 $('vtest').addEventListener('click',()=>{const L=[],out=()=>{$('vdiag').textContent=L.join(' · ')};$('vdiag').hidden=false;
  L.push('빌드 '+VER);if(!SS){L.push('speechSynthesis 없음');out();return}
+ pickV();
  let vs=[];try{vs=SS.getVoices()}catch(x){}const ko=vs.filter(v=>/^ko/i.test(v.lang));
- L.push('음성 '+vs.length+'개','한국어 '+(ko.length?ko.map(v=>v.name).slice(0,3).join('/'):'없음'));
+ L.push('음성 '+vs.length+'개','한국어 '+(ko.length?ko.map(v=>v.name+'/'+vqL[vq(v)]).join(', '):'없음'));
  try{L.push('오디오세션 '+(navigator.audioSession?navigator.audioSession.type:'없음'))}catch(x){}
  L.push('speaking='+SS.speaking+' paused='+SS.paused);out();
- const u=new SpeechSynthesisUtterance('안녕하세요. 듀엣 배우기 음성 테스트입니다.');u.lang='ko-KR';if(koV)u.voice=koV;u.volume=1;u.rate=1;KEEP.push(u);
+ const u=mkU('안녕하세요. 듀엣 배우기 음성 테스트입니다. 이 목소리로 강의를 읽어 드릴게요.');L.push('선택 '+(koV?koV.name+' ('+vqL[vq(koV)]+')':'자동'));out();
  let ev=false;u.onstart=()=>{ev=true;L.push('시작됨');out();$('vs').textContent='지금 소리가 들리면 정상이에요.'};
  u.onend=()=>{ev=true;L.push('끝남');out()};u.onerror=e=>{ev=true;L.push('오류 '+(e&&e.error));out()};
  if(SS.paused)try{SS.resume()}catch(x){}
  if(SS.speaking||SS.pending){SS.cancel();setTimeout(()=>SS.speak(u),150)}else SS.speak(u);
  setTimeout(()=>{if(!ev){L.push('반응 없음');out();$('vs').textContent=HINT}},4000)});
+$('vsel').addEventListener('change',e=>{const v=SS&&SS.getVoices().find(x=>vkey(x)===e.target.value);if(v){koV=v;try{localStorage.setItem('duetVoiceName',e.target.value)}catch(x){}vstat()}});
 $('vt').addEventListener('click',()=>{voOn=!voOn;try{localStorage.setItem('duetVoice',voOn?'1':'0')}catch(x){}if(!voOn)document.querySelectorAll('#lsl video').forEach(vStop);vstat();vlab()});
 vstat();
 
