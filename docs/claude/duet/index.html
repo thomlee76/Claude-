@@ -235,7 +235,7 @@ footer{margin-top:clamp(48px,8vw,80px);padding:28px max(5vw,16px);font-size:13px
  <div class="score"><b id="sc">0</b><span id="scm">/ 10 정답. 문제를 풀어 보세요.</span><button class="ghost" id="reset">퀴즈 다시 풀기</button></div>
 </section>
 
-<footer><span style="opacity:.6">빌드 v6 12-13 11:10 · </span>기능 설명은 2026년 12월 기준입니다. 일부 기능(Mac 앱, 1Password, 사용량 크레딧, 모델 선택)은 계정·지역·앱 버전에 따라 보이지 않을 수 있습니다. 일러스트 33장은 모두 Recraft로 생성했습니다.</footer>
+<footer><span style="opacity:.6">빌드 v7 12-13 11:20 · </span>기능 설명은 2026년 12월 기준입니다. 일부 기능(Mac 앱, 1Password, 사용량 크레딧, 모델 선택)은 계정·지역·앱 버전에 따라 보이지 않을 수 있습니다. 일러스트 33장은 모두 Recraft로 생성했습니다.</footer>
 
 <div class="cta"><button id="cta">다음 카드 학습하기</button></div>
 
@@ -365,27 +365,39 @@ const VSUB=[['claude.ai','클로드 닷 에이아이'],['Claude','클로드'],['
 const SS=window.speechSynthesis;let voOn=(()=>{try{return localStorage.getItem('duetVoice')!=='0'}catch(x){return true}})(),koV=null,unl=false;
 const vq=v=>{const s=(v.name+' '+(v.voiceURI||'')).toLowerCase();return /premium|프리미엄/.test(s)?3:/enhanced|향상|고품질/.test(s)?2:/compact|eloquence/.test(s)?0:1};
 const vqL=['기본','표준','향상됨','프리미엄'];
+const VBAD=new Set();
+const vauto=v=>(/yuna|유나/i.test(v.name)?1:0)+(v.localService===false?-3:0)-(vq(v)>=2?2:0);
 const vkey=v=>v.voiceURI||v.name;
 const pickV=()=>{if(!SS)return;const vs=SS.getVoices().filter(v=>/^ko/i.test(v.lang));let saved='';try{saved=localStorage.getItem('duetVoiceName')||''}catch(x){}
- koV=vs.find(v=>vkey(v)===saved)||vs.slice().sort((a,b)=>(vq(b)+(/yuna|유나/i.test(b.name)?.3:0))-(vq(a)+(/yuna|유나/i.test(a.name)?.3:0)))[0]||null;
+ koV=vs.find(v=>vkey(v)===saved&&!VBAD.has(saved))||vs.slice().sort((a,b)=>vauto(b)-vauto(a))[0]||null;
  const sel=$('vsel');if(sel){sel.innerHTML=vs.map(v=>`<option value="${vkey(v).replace(/"/g,'&quot;')}">${v.name} · ${vqL[vq(v)]}</option>`).join('');sel.hidden=vs.length<2;if(koV)sel.value=vkey(koV)}vstat()};
 const vstat=()=>{const b=$('vt'),s=$('vs');if(!b)return;b.setAttribute('aria-pressed',voOn);b.textContent=voOn?'🔊 음성 읽기 켜짐':'🔇 음성 끔 (자막만)';
  s.textContent=!SS?'이 브라우저는 음성 읽기를 지원하지 않아요. 자막으로 보세요.':(voOn&&SS.getVoices().length&&!koV?'한국어 음성을 찾지 못했어요. 설정 › 손쉬운 사용 › 읽기 및 말하기 › 음성에서 한국어를 받아 주세요.':(koV&&voOn?'목소리: '+koV.name:''))};
 if(SS){pickV();SS.addEventListener?SS.addEventListener('voiceschanged',pickV):(SS.onvoiceschanged=pickV)}
 const HINT='음성이 시작되지 않았어요. 무음 모드(옆면 스위치)를 끄고 볼륨을 올린 뒤 다시 눌러 주세요.';
 const asess=()=>{try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(x){}};
-const VER='v6 12-13 11:10';const KEEP=[];
-const mkU=t=>{const u=new SpeechSynthesisUtterance(t);KEEP.push(u);if(KEEP.length>20)KEEP.shift();u.lang='ko-KR';if(koV)u.voice=koV;u.rate=.97;u.pitch=1;u.volume=1;return u};
-const watch=u=>{let ok=false;u.onstart=()=>{ok=true};setTimeout(()=>{if(!ok&&$('vs'))$('vs').textContent=HINT},3500)};
+const VER='v7 12-13 11:20';const KEEP=[];
 const vtxt=t=>{VSUB.forEach(([a,b])=>t=t.split(a).join(b));return t};
 const slideAt=(k,t)=>{const a=VT[k];let i=0;while(i<a.length-2&&t>=a[i+1]-.05)i++;return i};
-const VS=new WeakMap();
-function vSpeak(v,i){const k=v.dataset.k,st=VS.get(v);const busy=SS.speaking||SS.pending;if(busy)SS.cancel();st.say=i;st.talking=true;
- const u=mkU(vtxt(LX[k].script[i][1]));watch(u);
- st.u=u;u.onend=u.onerror=()=>{if(st.u!==u)return;st.talking=false;if(st.hold){st.hold=false;v.play().catch(()=>{})}};
+/* say(): 목소리가 1.8초 안에 시작하지 않으면 그 목소리를 빼고 다음 한국어 목소리로 다시 읽는다 */
+function cands(){const vs=SS.getVoices().filter(v=>/^ko/i.test(v.lang)&&!VBAD.has(vkey(v)));const f=koV&&!VBAD.has(vkey(koV))?[koV]:[];return f.concat(vs.filter(v=>!f.includes(v)).sort((a,b)=>vauto(b)-vauto(a)))}
+function say(text,H,tried){tried=tried||[];const list=cands(),v=list[0]||null;
+ const u=new SpeechSynthesisUtterance(text);KEEP.push(u);if(KEEP.length>20)KEEP.shift();u.lang='ko-KR';if(v)u.voice=v;u.rate=.97;u.pitch=1;u.volume=1;
+ let started=false;H.cur=u;
+ const fail=why=>{if(H.cur!==u||started)return;if(v){VBAD.add(vkey(v));tried.push(v.name+(why?'('+why+')':''))}
+  if(v){try{SS.cancel()}catch(x){}setTimeout(()=>{if(H.cur===u)say(text,H,tried)},200)}
+  else{H.cur=null;if($('vs'))$('vs').textContent=HINT;H.onfail&&H.onfail(tried);H.onend&&H.onend(true)}};
+ u.onstart=()=>{if(H.cur!==u)return;started=true;if(v&&koV!==v){koV=v;try{localStorage.setItem('duetVoiceName',vkey(v))}catch(x){}pickV()}H.onstart&&H.onstart(v,tried)};
+ u.onend=()=>{if(H.cur!==u)return;if(!started)return fail('무음');H.cur=null;H.onend&&H.onend()};
+ u.onerror=ev=>{if(H.cur!==u)return;if(!started)return fail(ev&&ev.error);H.cur=null;H.onend&&H.onend()};
+ setTimeout(()=>fail('시간초과'),1800);
  if(SS.paused)try{SS.resume()}catch(x){}
- if(busy)setTimeout(()=>{if(st.u===u)SS.speak(u)},150);else SS.speak(u)}
-function vStop(v){const st=VS.get(v);if(!st)return;st.say=-1;st.talking=false;st.hold=false;st.u=null;if(SS)SS.cancel()}
+ if(SS.speaking||SS.pending){SS.cancel();setTimeout(()=>{if(H.cur===u)SS.speak(u)},150)}else SS.speak(u)}
+const VS=new WeakMap();
+function vSpeak(v,i){const k=v.dataset.k,st=VS.get(v);st.say=i;st.talking=true;
+ const H={onend(){if(st.h!==H)return;st.talking=false;if(st.hold){st.hold=false;v.play().catch(()=>{})}}};st.h=H;
+ say(vtxt(LX[k].script[i][1]),H)}
+function vStop(v){const st=VS.get(v);if(!st)return;st.say=-1;st.talking=false;st.hold=false;if(st.h)st.h.cur=null;st.h=null;if(SS)SS.cancel()}
 document.querySelectorAll('#lsl video').forEach(v=>{VS.set(v,{say:-1,talking:false,hold:false});v.muted=true;
  v.addEventListener('play',()=>{document.querySelectorAll('#lsl video').forEach(o=>{if(o!==v&&!o.paused)o.pause()});const st=VS.get(v);
   if(st.hold)return;if(voOn&&SS&&st.say<0)vSpeak(v,slideAt(v.dataset.k,v.currentTime))});
@@ -398,20 +410,16 @@ document.getElementById('lsl').addEventListener('click',e=>{const b=e.target.clo
  const v=b.previousElementSibling,st=VS.get(v);if(st.hold){vStop(v);st.f()}else if(v.paused){if(voOn&&SS){document.querySelectorAll('#lsl video').forEach(o=>{if(o!==v){if(!o.paused)o.pause();vStop(o)}});vSpeak(v,slideAt(v.dataset.k,v.currentTime))}v.play().catch(()=>{})}else v.pause()});
 const vlab=()=>document.querySelectorAll('#lsl video').forEach(v=>VS.get(v).f());
 document.querySelectorAll('#lsl video').forEach(v=>{const b=v.nextElementSibling;const f=VS.get(v).f=()=>{const on=!v.paused||VS.get(v).hold;b.classList.toggle('on',on);b.textContent=on?'❚❚ 일시정지':(voOn?'▶ 음성과 함께 재생':'▶ 재생 (자막만)')};f();['play','pause','ended'].forEach(ev=>v.addEventListener(ev,f))});
-$('vtest').addEventListener('click',()=>{const L=[],out=()=>{$('vdiag').textContent=L.join(' · ')};$('vdiag').hidden=false;
+function vTest(){const L=[],out=()=>{$('vdiag').textContent=L.join(' · ')};$('vdiag').hidden=false;
  L.push('빌드 '+VER);if(!SS){L.push('speechSynthesis 없음');out();return}
- pickV();
- let vs=[];try{vs=SS.getVoices()}catch(x){}const ko=vs.filter(v=>/^ko/i.test(v.lang));
- L.push('음성 '+vs.length+'개','한국어 '+(ko.length?ko.map(v=>v.name+'/'+vqL[vq(v)]).join(', '):'없음'));
- try{L.push('오디오세션 '+(navigator.audioSession?navigator.audioSession.type:'없음'))}catch(x){}
- L.push('speaking='+SS.speaking+' paused='+SS.paused);out();
- const u=mkU('안녕하세요. 듀엣 배우기 음성 테스트입니다. 이 목소리로 강의를 읽어 드릴게요.');L.push('선택 '+(koV?koV.name+' ('+vqL[vq(koV)]+')':'자동'));out();
- let ev=false;u.onstart=()=>{ev=true;L.push('시작됨');out();$('vs').textContent='지금 소리가 들리면 정상이에요.'};
- u.onend=()=>{ev=true;L.push('끝남');out()};u.onerror=e=>{ev=true;L.push('오류 '+(e&&e.error));out()};
- if(SS.paused)try{SS.resume()}catch(x){}
- if(SS.speaking||SS.pending){SS.cancel();setTimeout(()=>SS.speak(u),150)}else SS.speak(u);
- setTimeout(()=>{if(!ev){L.push('반응 없음');out();$('vs').textContent=HINT}},4000)});
-$('vsel').addEventListener('change',e=>{const v=SS&&SS.getVoices().find(x=>vkey(x)===e.target.value);if(v){koV=v;try{localStorage.setItem('duetVoiceName',e.target.value)}catch(x){}vstat()}});
+ pickV();let vs=[];try{vs=SS.getVoices()}catch(x){}const ko=vs.filter(v=>/^ko/i.test(v.lang));
+ L.push('한국어 '+(ko.length?ko.map(v=>v.name+'/'+vqL[vq(v)]).join(', '):'없음'));out();
+ say('안녕하세요. 듀엣 배우기 음성 테스트입니다. 이 목소리로 강의를 읽어 드릴게요.',{
+  onstart(v,tried){if(tried.length)L.push('소리 안 남: '+tried.join(', '));L.push('재생: '+(v?v.name:'기본값'));out();$('vs').textContent='지금 소리가 들리면 정상이에요. 목소리: '+(v?v.name:'기본값')},
+  onend(bad){L.push(bad?'모든 목소리 실패':'끝남');out()},
+  onfail(tried){L.push('소리 안 남: '+tried.join(', '));out()}})}
+$('vtest').addEventListener('click',()=>{asess();vTest()});
+$('vsel').addEventListener('change',e=>{const v=SS&&SS.getVoices().find(x=>vkey(x)===e.target.value);if(v){VBAD.delete(e.target.value);koV=v;try{localStorage.setItem('duetVoiceName',e.target.value)}catch(x){}vstat();asess();vTest()}});
 $('vt').addEventListener('click',()=>{voOn=!voOn;try{localStorage.setItem('duetVoice',voOn?'1':'0')}catch(x){}if(!voOn)document.querySelectorAll('#lsl video').forEach(vStop);vstat();vlab()});
 vstat();
 
