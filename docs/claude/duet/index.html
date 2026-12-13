@@ -214,7 +214,7 @@ footer{margin-top:clamp(48px,8vw,80px);padding:28px max(5vw,16px);font-size:13px
  <h2 class="big">2분 강의 10편</h2>
  <p class="sub">영상으로 보고, 단계와 예시로 바로 따라 해 보세요.</p>
  <div class="lsl" id="lsl"></div>
- <p class="sub" style="font-size:13px;margin-top:14px">영상은 소리 없이 재생되고, 대본은 휴대폰에 들어 있는 한국어 음성이 읽어 줘요. 소리가 안 나면 무음 모드를 끄고 볼륨을 올려 주세요.</p><div class="vbar"><button class="vt" id="vt" aria-pressed="true">🔊 음성 읽기 켜짐</button><span class="vs" id="vs"></span></div><div class="off" id="off" hidden><b>인터넷 없이 보기</b><br>페이지와 그림은 한 번 열면 이 기기에 저절로 저장돼요. 영상까지 인터넷 없이 보려면 10편(약 37MB)을 미리 받아 두세요. 와이파이에서 받기를 권해요.<br><button id="offsave">영상 10편 저장</button><button id="offdel" hidden>저장한 영상 지우기</button><span class="pg" id="offpg"></span></div>
+ <p class="sub" style="font-size:13px;margin-top:14px">영상은 소리 없이 재생되고, 대본은 휴대폰에 들어 있는 한국어 음성이 읽어 줘요. 소리가 안 나면 무음 모드를 끄고 볼륨을 올려 주세요.</p><div class="vbar"><button class="vt" id="vt" aria-pressed="true">🔊 음성 읽기 켜짐</button><button class="vt" id="vtest" style="background:transparent">🔈 음성 테스트</button><span class="vs" id="vs"></span></div><div class="off" id="off" hidden><b>인터넷 없이 보기</b><br>페이지와 그림은 한 번 열면 이 기기에 저절로 저장돼요. 영상까지 인터넷 없이 보려면 10편(약 37MB)을 미리 받아 두세요. 와이파이에서 받기를 권해요.<br><button id="offsave">영상 10편 저장</button><button id="offdel" hidden>저장한 영상 지우기</button><span class="pg" id="offpg"></span></div>
 </section>
 
 <section class="fade">
@@ -367,14 +367,17 @@ const pickV=()=>{if(!SS)return;const vs=SS.getVoices().filter(v=>/^ko/i.test(v.l
 const vstat=()=>{const b=$('vt'),s=$('vs');if(!b)return;b.setAttribute('aria-pressed',voOn);b.textContent=voOn?'🔊 음성 읽기 켜짐':'🔇 음성 끔 (자막만)';
  s.textContent=!SS?'이 브라우저는 음성 읽기를 지원하지 않아요. 자막으로 보세요.':(voOn&&SS.getVoices().length&&!koV?'한국어 음성을 찾지 못했어요. 설정 › 손쉬운 사용 › 읽기 및 말하기 › 음성에서 한국어를 받아 주세요.':(koV&&voOn?'목소리: '+koV.name:''))};
 if(SS){pickV();SS.addEventListener?SS.addEventListener('voiceschanged',pickV):(SS.onvoiceschanged=pickV)}
-const unlock=()=>{if(unl||!SS)return;unl=true;try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;SS.speak(u)}catch(x){}};
+const HINT='음성이 시작되지 않았어요. 무음 모드(옆면 스위치)를 끄고 볼륨을 올린 뒤 다시 눌러 주세요.';
+const asess=()=>{try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(x){}};
+const mkU=t=>{const u=new SpeechSynthesisUtterance(t);u.lang='ko-KR';if(koV)u.voice=koV;u.rate=1;u.volume=1;return u};
+const watch=u=>{let ok=false;u.onstart=()=>{ok=true};setTimeout(()=>{if(!ok&&$('vs'))$('vs').textContent=HINT},3500)};
 const vtxt=t=>{VSUB.forEach(([a,b])=>t=t.split(a).join(b));return t};
 const slideAt=(k,t)=>{const a=VT[k];let i=0;while(i<a.length-2&&t>=a[i+1]-.05)i++;return i};
 const VS=new WeakMap();
-function vSpeak(v,i){const k=v.dataset.k,st=VS.get(v);if(SS.speaking||SS.pending)SS.cancel();st.say=i;st.talking=true;
- const u=new SpeechSynthesisUtterance(vtxt(LX[k].script[i][1]));u.lang='ko-KR';if(koV)u.voice=koV;u.rate=1;
+function vSpeak(v,i){const k=v.dataset.k,st=VS.get(v);const busy=SS.speaking||SS.pending;if(busy)SS.cancel();st.say=i;st.talking=true;
+ const u=mkU(vtxt(LX[k].script[i][1]));watch(u);
  st.u=u;u.onend=u.onerror=()=>{if(st.u!==u)return;st.talking=false;if(st.hold){st.hold=false;v.play().catch(()=>{})}};
- SS.speak(u)}
+ if(busy)setTimeout(()=>{if(st.u===u)SS.speak(u)},150);else SS.speak(u)}
 function vStop(v){const st=VS.get(v);if(!st)return;st.say=-1;st.talking=false;st.hold=false;st.u=null;if(SS)SS.cancel()}
 document.querySelectorAll('#lsl video').forEach(v=>{VS.set(v,{say:-1,talking:false,hold:false});v.muted=true;
  v.addEventListener('play',()=>{document.querySelectorAll('#lsl video').forEach(o=>{if(o!==v&&!o.paused)o.pause()});const st=VS.get(v);
@@ -384,12 +387,12 @@ document.querySelectorAll('#lsl video').forEach(v=>{VS.set(v,{say:-1,talking:fal
  v.addEventListener('pause',()=>{const st=VS.get(v);if(!st.hold)vStop(v)});
  v.addEventListener('seeking',()=>{const st=VS.get(v);if(!st.hold)vStop(v)});
  v.addEventListener('ended',()=>vStop(v))});
-document.getElementById('lsl').addEventListener('click',e=>{const b=e.target.closest('button[data-vp]');if(!b)return;e.stopPropagation();unlock();
- const v=b.previousElementSibling,st=VS.get(v);if(st.hold){vStop(v);st.f()}else if(v.paused){v.play().catch(()=>{})}else v.pause()});
+document.getElementById('lsl').addEventListener('click',e=>{const b=e.target.closest('button[data-vp]');if(!b)return;e.stopPropagation();asess();
+ const v=b.previousElementSibling,st=VS.get(v);if(st.hold){vStop(v);st.f()}else if(v.paused){if(voOn&&SS){document.querySelectorAll('#lsl video').forEach(o=>{if(o!==v){if(!o.paused)o.pause();vStop(o)}});vSpeak(v,slideAt(v.dataset.k,v.currentTime))}v.play().catch(()=>{})}else v.pause()});
 const vlab=()=>document.querySelectorAll('#lsl video').forEach(v=>VS.get(v).f());
 document.querySelectorAll('#lsl video').forEach(v=>{const b=v.nextElementSibling;const f=VS.get(v).f=()=>{const on=!v.paused||VS.get(v).hold;b.classList.toggle('on',on);b.textContent=on?'❚❚ 일시정지':(voOn?'▶ 음성과 함께 재생':'▶ 재생 (자막만)')};f();['play','pause','ended'].forEach(ev=>v.addEventListener(ev,f))});
-['touchend','click'].forEach(ev=>document.addEventListener(ev,unlock,{once:true,passive:true}));
-$('vt').addEventListener('click',()=>{voOn=!voOn;try{localStorage.setItem('duetVoice',voOn?'1':'0')}catch(x){}if(!voOn)document.querySelectorAll('#lsl video').forEach(vStop);else unlock();vstat();vlab()});
+$('vtest').addEventListener('click',()=>{asess();if(!SS){vstat();return}SS.cancel();const u=mkU('안녕하세요. 듀엣 배우기 음성 테스트입니다.');let ok=false;u.onstart=()=>{ok=true;$('vs').textContent='지금 소리가 들리면 정상이에요.'};SS.speak(u);setTimeout(()=>{if(!ok)$('vs').textContent=HINT},3500)});
+$('vt').addEventListener('click',()=>{voOn=!voOn;try{localStorage.setItem('duetVoice',voOn?'1':'0')}catch(x){}if(!voOn)document.querySelectorAll('#lsl video').forEach(vStop);vstat();vlab()});
 vstat();
 
 /* 오프라인: GitHub Pages 판에서만 서비스 워커를 쓴다(claude.ai 미리보기에서는 쓸 수 없음) */
