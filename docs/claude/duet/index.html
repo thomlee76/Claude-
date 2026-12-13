@@ -235,7 +235,7 @@ footer{margin-top:clamp(48px,8vw,80px);padding:28px max(5vw,16px);font-size:13px
  <div class="score"><b id="sc">0</b><span id="scm">/ 10 정답. 문제를 풀어 보세요.</span><button class="ghost" id="reset">퀴즈 다시 풀기</button></div>
 </section>
 
-<footer><span style="opacity:.6">빌드 v5 12-13 11:05 · </span>기능 설명은 2026년 12월 기준입니다. 일부 기능(Mac 앱, 1Password, 사용량 크레딧, 모델 선택)은 계정·지역·앱 버전에 따라 보이지 않을 수 있습니다. 일러스트 33장은 모두 Recraft로 생성했습니다.</footer>
+<footer><span style="opacity:.6">빌드 v6 12-13 11:10 · </span>기능 설명은 2026년 12월 기준입니다. 일부 기능(Mac 앱, 1Password, 사용량 크레딧, 모델 선택)은 계정·지역·앱 버전에 따라 보이지 않을 수 있습니다. 일러스트 33장은 모두 Recraft로 생성했습니다.</footer>
 
 <div class="cta"><button id="cta">다음 카드 학습하기</button></div>
 
@@ -367,14 +367,14 @@ const vq=v=>{const s=(v.name+' '+(v.voiceURI||'')).toLowerCase();return /premium
 const vqL=['기본','표준','향상됨','프리미엄'];
 const vkey=v=>v.voiceURI||v.name;
 const pickV=()=>{if(!SS)return;const vs=SS.getVoices().filter(v=>/^ko/i.test(v.lang));let saved='';try{saved=localStorage.getItem('duetVoiceName')||''}catch(x){}
- koV=vs.find(v=>vkey(v)===saved)||vs.slice().sort((a,b)=>(vq(b)+(/yuna/i.test(b.name)?.3:0))-(vq(a)+(/yuna/i.test(a.name)?.3:0)))[0]||null;
+ koV=vs.find(v=>vkey(v)===saved)||vs.slice().sort((a,b)=>(vq(b)+(/yuna|유나/i.test(b.name)?.3:0))-(vq(a)+(/yuna|유나/i.test(a.name)?.3:0)))[0]||null;
  const sel=$('vsel');if(sel){sel.innerHTML=vs.map(v=>`<option value="${vkey(v).replace(/"/g,'&quot;')}">${v.name} · ${vqL[vq(v)]}</option>`).join('');sel.hidden=vs.length<2;if(koV)sel.value=vkey(koV)}vstat()};
 const vstat=()=>{const b=$('vt'),s=$('vs');if(!b)return;b.setAttribute('aria-pressed',voOn);b.textContent=voOn?'🔊 음성 읽기 켜짐':'🔇 음성 끔 (자막만)';
  s.textContent=!SS?'이 브라우저는 음성 읽기를 지원하지 않아요. 자막으로 보세요.':(voOn&&SS.getVoices().length&&!koV?'한국어 음성을 찾지 못했어요. 설정 › 손쉬운 사용 › 읽기 및 말하기 › 음성에서 한국어를 받아 주세요.':(koV&&voOn?'목소리: '+koV.name:''))};
 if(SS){pickV();SS.addEventListener?SS.addEventListener('voiceschanged',pickV):(SS.onvoiceschanged=pickV)}
 const HINT='음성이 시작되지 않았어요. 무음 모드(옆면 스위치)를 끄고 볼륨을 올린 뒤 다시 눌러 주세요.';
 const asess=()=>{try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(x){}};
-const VER='v5 12-13 11:05';const KEEP=[];
+const VER='v6 12-13 11:10';const KEEP=[];
 const mkU=t=>{const u=new SpeechSynthesisUtterance(t);KEEP.push(u);if(KEEP.length>20)KEEP.shift();u.lang='ko-KR';if(koV)u.voice=koV;u.rate=.97;u.pitch=1;u.volume=1;return u};
 const watch=u=>{let ok=false;u.onstart=()=>{ok=true};setTimeout(()=>{if(!ok&&$('vs'))$('vs').textContent=HINT},3500)};
 const vtxt=t=>{VSUB.forEach(([a,b])=>t=t.split(a).join(b));return t};
