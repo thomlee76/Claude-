@@ -16,12 +16,12 @@ const el=(tag,cls,html)=>{const e=document.createElement(tag);if(cls)e.className
 const SFILE=s=>"l"+s.l+"-"+(s.p<10?"0"+s.p:s.p);
 const KLABEL={gram:"문법",word:"단어",kanji:"한자",talk:"회화",sum:"정리"};
 const LESSONS=GRAM.map(g=>g.l);
-const LSHORT={1:"희망·계획",2:"비교·순위",3:"날짜·색·옷",4:"희망·주문·부탁",5:"추측·날짜·거리",6:"역접·변화·교토",7:"목적·변화·출장",8:"의무·허용·호텔",9:"이외·대신·과거"};
+const LSHORT={1:"희망·계획",2:"비교·순위",3:"날짜·색·옷",4:"희망·주문·부탁",5:"추측·날짜·거리",6:"역접·변화·교토",7:"목적·변화·출장",8:"의무·허용·호텔",9:"이외·대신·과거",10:"나열·의무·형용사"};
 const SECS=[["gram","문법","文"],["word","단어","語"],["kanji","한자","漢"],["talk","회화","話"],["sheets","자료","資"],["video","영상","映"]];
 const VIDEO=l=>"video/lesson0"+l+".mp4";const HASVIDEO=l=>l>=1&&l<=7;
 const L2=l=>"L"+(l<10?"0"+l:l);
 const WIMG=i=>"img/m"+i+".webp";
-const APPV="v35";
+const APPV="v36";
 
 let known=new Set(store.get("known",[])),kknown=new Set(store.get("kknown",[]));
 const lessonOf=l=>GRAM.find(g=>g.l===l);
@@ -272,7 +272,7 @@ function renderWord(){
   v.appendChild(el("div","lhd",'<div class="k">단어 '+pairs.length+'개 · 외움 '+kw+'</div><b>'+ESC(lessonOf(l).title)+'</b>'));
   const two=el("div","two");const a=el("button","bigbtn","플래시카드로 외우기");a.onclick=()=>go("flash/"+l);two.appendChild(a);v.appendChild(two);
   const cats=[...new Set(pairs.map(([v])=>v[6]))];if(wcat!=="전체"&&cats.indexOf(wcat)<0)wcat="전체";
-  const ch=el("div","chips scroll");[["전체","전체 "+pairs.length]].concat(cats.map(c=>[c,c.replace(/^L\d /,"")+" "+pairs.filter(([v])=>v[6]===c).length])).forEach(([k,lab])=>{const b=el("button","chip"+(wcat===k?" on":""),lab);b.onclick=()=>{wcat=k;render()};ch.appendChild(b)});v.appendChild(ch);
+  const ch=el("div","chips scroll");[["전체","전체 "+pairs.length]].concat(cats.map(c=>[c,c.replace(/^L\d+ /,"")+" "+pairs.filter(([v])=>v[6]===c).length])).forEach(([k,lab])=>{const b=el("button","chip"+(wcat===k?" on":""),lab);b.onclick=()=>{wcat=k;render()};ch.appendChild(b)});v.appendChild(ch);
   vocabRows(pairs.filter(([v])=>wcat==="전체"||v[6]===wcat),v);
 }
 function kanjiGrid(pairs,host){
@@ -349,7 +349,7 @@ function renderFlash(){
       const d=el("div","fdone",'<div class="em">🎉</div><b>'+(total?"오늘 카드 "+total+"장 완료":"외울 단어가 없습니다")+'</b><p>알고 있어요 '+nKnow+' · 학습할게요 '+nStudy+'</p>');
       const r=el("div","two");const a=el("button","bigbtn w","다시");a.onclick=()=>render();const b=el("button","bigbtn","홈으로");b.onclick=()=>go("home");r.appendChild(a);r.appendChild(b);d.appendChild(r);host.appendChild(d);return}
     btns.classList.remove("hid");
-    const idx=deck[di],w=VOCAB[idx],cat=(w[6]||"").replace(/^L\d /,""),hn=(idx%4)+1;
+    const idx=deck[di],w=VOCAB[idx],cat=(w[6]||"").replace(/^L\d+ /,""),hn=(idx%4)+1;
     const c=el("div","fcard"+(peek?" peek":""));
     c.innerHTML='<div class="hero h'+hn+'"><img class="hi" src="'+WIMG(idx)+'" alt="" decoding="async"><span class="em">'+(w[7]||"✎")+'</span><span class="cat">'+ESC(cat)+'</span><button class="bm" aria-label="자료">'+ICO.bm+'</button></div>'+
       '<div class="body"><div class="w jp"><span>'+RW(w[0],w[1])+'</span><span class="spk" aria-hidden="true">'+(di+1)+'/'+total+'</span></div><div class="rd jp">['+ESC(w[1])+']</div>'+
