@@ -21,7 +21,7 @@ const SECS=[["gram","문법","文"],["word","단어","語"],["kanji","한자","�
 const VIDEO=l=>"video/lesson"+(l<10?"0"+l:l)+".mp4";const HASVIDEO=l=>l>=1&&l<=10;
 const L2=l=>"L"+(l<10?"0"+l:l);
 const WIMG=i=>"img/m"+i+".webp";
-const APPV="v38";
+const APPV="v39";
 
 let known=new Set(store.get("known",[])),kknown=new Set(store.get("kknown",[]));
 const lessonOf=l=>GRAM.find(g=>g.l===l);
@@ -151,6 +151,7 @@ function renderHome(){
   const car=el("div","car");
   if(hmode==="study"){
     const seen=store.get("seen",{});const gs=seen["g"+l]?100:0;
+    if(HASVIDEO(l))car.appendChild(homeCard({art:'<div class="big jp">映像</div>',title:"영상",p:seen["v"+l]?100:0,left:seen["v"+l]?"시청함":"시작 전",right:l<=7?"~15분":"~10분",info:"문법 · 단어 · 회화 복습 영상",btn:"보기",fn:()=>go("l"+l+"/video")}));
     car.appendChild(homeCard({art:'<div class="big jp">文法</div>',title:"문법",p:gs,left:gs?"읽음":"시작 전",right:mins(g.items.length*8),info:"문법 포인트 "+g.items.length+"개",btn:"읽기",fn:()=>go("l"+l+"/gram")}));
     const vs=vocabOf(l),unk=vs.filter(([,i])=>!known.has(i)),kw=vs.length-unk.length;
     car.appendChild(homeCard({art:stripArt(SH(unk.length?unk:vs)),title:"플래시카드",p:pct(kw,vs.length),left:kw?(unk.length?"진행 중":"완료"):"시작 전",right:mins(unk.length||vs.length),info:"복습단어 "+(unk.length||vs.length)+"개",fn:()=>go("flash/"+l)}));
@@ -162,7 +163,6 @@ function renderHome(){
     car.appendChild(homeCard({art:darkArt("問","LESSON QUIZ",qsh),title:"퀴즈",p:b,left:b?"최고 "+b+"%":"시작 전",right:"20문제",info:b?"다시 풀어 기록을 올려 보세요.":"실력을 확인하세요.",fn:()=>go("quiz/"+l)}));
     const sh=sheetsOf(0,l);
     car.appendChild(homeCard({art:sheetArt(sh),title:"수업 자료",p:seen["s"+l]?100:0,left:seen["s"+l]?"열어봄":"시작 전",right:sh.length+"장",info:"선생님 자료 원본 "+sh.length+"장",btn:"보기",fn:()=>go("l"+l+"/sheets")}));
-    if(HASVIDEO(l))car.appendChild(homeCard({art:'<div class="big jp">映像</div>',title:"영상",p:seen["v"+l]?100:0,left:seen["v"+l]?"시청함":"시작 전",right:l<=7?"~15분":"~10분",info:"문법 · 단어 · 회화 복습 영상",btn:"보기",fn:()=>go("l"+l+"/video")}));
   }else{
     const unkAll=VOCAB.map((v,i)=>[v,i]).filter(([,i])=>!known.has(i));
     car.appendChild(homeCard({art:darkArt("誤","WRONG ANSWERS",sheetsOf("word",l)[0]),title:"오답 퀴즈",p:nw?0:100,left:nw?"남은 오답 "+nw:"오답 없음",right:nw?mins(nw*2):"",info:nw?"틀린 문제 "+nw+"개를 다시 풉니다.":"틀린 문제가 없습니다.",cls:nw?"":"g",fn:()=>{if(nw)go("quiz/wrong")}}));
