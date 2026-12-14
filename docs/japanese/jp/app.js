@@ -21,7 +21,7 @@ const SECS=[["gram","문법","文"],["word","단어","語"],["kanji","한자","�
 const VIDEO=l=>"video/lesson"+(l<10?"0"+l:l)+".mp4";const HASVIDEO=l=>l>=1&&l<=10;
 const L2=l=>"L"+(l<10?"0"+l:l);
 const WIMG=i=>"img/m"+i+".webp";
-const APPV="v40";
+const APPV="v41";
 
 let known=new Set(store.get("known",[])),kknown=new Set(store.get("kknown",[]));
 const lessonOf=l=>GRAM.find(g=>g.l===l);
@@ -316,13 +316,26 @@ function renderTalk(){
     v.appendChild(c);
   }
 }
+const VCACHE="jpn-video-v1",VLAST=10,VDL={};const vUrl=l=>new URL(VIDEO(l),location.href).href;
+const vHas=l=>("caches" in window)?caches.open(VCACHE).then(c=>c.match(vUrl(l))).then(r=>!!r).catch(()=>false):Promise.resolve(false);
+function vPaint(l){const b=$("vsave");if(b&&+b.dataset.l===l){if(VDL[l]!=null){b.textContent="저장 중 "+VDL[l]+"%";b.className="bigbtn g"}else vHas(l).then(h=>{b.textContent=h?"오프라인 저장됨 ✓ (탭하면 삭제)":"오프라인 저장";b.className=h?"bigbtn w":"bigbtn";b.dataset.has=h?"1":""})}
+  const s=$("vc-stat");if(s)Promise.all(Array.from({length:VLAST},(_,i)=>vHas(i+1))).then(a=>{const busy=Object.keys(VDL);s.textContent="저장 "+a.filter(Boolean).length+" / "+VLAST+(busy.length?" · L"+busy[0]+" 받는 중 "+VDL[busy[0]]+"%":"")})}
+async function vSave(l){if(VDL[l]!=null)return false;VDL[l]=0;vPaint(l);let ok=false;
+  try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
+    const r=await fetch(vUrl(l),{cache:"no-store"});if(!r.ok)throw 0;const tot=+r.headers.get("content-length")||0;let blob;
+    if(r.body&&r.body.getReader){const rd=r.body.getReader(),parts=[];let got=0,last=-1;for(;;){const x=await rd.read();if(x.done)break;parts.push(x.value);got+=x.value.length;const p=tot?Math.min(99,Math.round(got/tot*100)):0;if(p!==last){last=p;VDL[l]=p;vPaint(l)}}blob=new Blob(parts,{type:"video/mp4"})}else blob=await r.blob();
+    if(tot&&blob.size!==tot)throw 0;
+    const c=await caches.open(VCACHE);await c.put(vUrl(l),new Response(blob,{headers:{"Content-Type":"video/mp4","Content-Length":String(blob.size)}}));ok=true}catch(e){}
+  delete VDL[l];vPaint(l);return ok}
 function renderVideo(){
   const v=$("view"),l=R.lesson,g=lessonOf(l);markSeen("v"+l);
   const c=el("div","vidwrap");
   c.innerHTML='<video controls playsinline preload="metadata" src="'+VIDEO(l)+'"></video>'+
-    '<div class="vidinfo"><b>'+L2(l)+' 복습 영상</b><p>'+ESC(g.title)+'</p><p class="muted">문법 → 단어 → 회화 순서로 약 10~15분. 일본어 설명이 중심이고, 핵심 포인트만 한국어로 보충합니다. 인터넷 연결이 필요합니다.</p>'+
+    '<div class="vidinfo"><b>'+L2(l)+' 복습 영상</b><p>'+ESC(g.title)+'</p><p class="muted">문법 → 단어 → 회화 순서로 약 10~15분. 일본어 설명이 중심이고, 핵심 포인트만 한국어로 보충합니다. 「오프라인 저장」을 눌러 두면 인터넷 없이도 재생됩니다.</p>'+
+    '<button class="bigbtn" id="vsave" data-l="'+l+'">오프라인 저장</button>'+
     '<a class="bigbtn w" href="'+VIDEO(l)+'" download>영상 파일 저장</a></div>';
   v.appendChild(c);
+  const sb=$("vsave");sb.onclick=()=>{if(VDL[l]!=null)return;if(sb.dataset.has){if(confirm("저장한 영상을 삭제할까요?"))caches.open(VCACHE).then(c=>c.delete(vUrl(l))).then(()=>vPaint(l))}else vSave(l).then(ok=>{if(!ok)alert("저장하지 못했습니다. 인터넷 연결과 저장 공간을 확인해 주세요.")})};vPaint(l);
 }
 function renderSheets(){
   const v=$("view"),list=sheetsOf(0,R.lesson);markSeen("s"+R.lesson);
@@ -612,6 +625,9 @@ function renderSet(){
   const pcr=el("button","srow",'<div>오프라인 자료<span class="d" id="pc-stat">'+pcText()+'</span></div><span class="v">다시 확인</span>');
   pcr.onclick=()=>{pcRefresh();if(navigator.serviceWorker&&navigator.serviceWorker.controller)navigator.serviceWorker.controller.postMessage({type:"precache",urls:(()=>{const t=[],f=[],w=[];SHEETS.forEach(s=>{t.push("sheets/thumb/"+SFILE(s)+".webp");f.push("sheets/"+SFILE(s)+".webp")});VOCAB.forEach((v,i)=>w.push(WIMG(i)));return w.concat(t,f)})()})};
   r3.appendChild(pcr);if("caches" in window)pcRefresh();
+  const vcr=el("button","srow",'<div>오프라인 영상<span class="d" id="vc-stat">확인 중…</span></div><span class="v">전체 저장</span>');
+  vcr.onclick=async()=>{if(Object.keys(VDL).length)return;if(!confirm("영상 10편(약 190MB)을 모두 저장할까요? Wi-Fi 연결을 권장합니다."))return;for(let i=1;i<=VLAST;i++){if(await vHas(i))continue;if(!await vSave(i)){alert("L"+i+" 영상을 저장하지 못했습니다. 인터넷 연결과 저장 공간을 확인해 주세요.");break}}vPaint(0)};
+  r3.appendChild(vcr);setTimeout(()=>vPaint(0),0);
   const ex=el("button","srow",'<div>학습 기록 내보내기<span class="d">클립보드에 JSON 복사</span></div><span class="v">›</span>');ex.onclick=()=>{const o={};["known","kknown","bests","wrong","qstats","days","note","seen"].forEach(k=>o[k]=store.get(k,null));navigator.clipboard&&navigator.clipboard.writeText(JSON.stringify(o)).then(()=>alert("복사했습니다."),()=>alert("복사할 수 없습니다."))};r3.appendChild(ex);
   const rs=el("button","srow danger",'<div>진도 기록 초기화</div><span class="v">›</span>');rs.onclick=()=>{if(!confirm("단어·한자·퀴즈·활동 기록을 모두 지웁니다."))return;known=new Set();kknown=new Set();["known","kknown"].forEach(k=>store.set(k,[]));["bests","wrong","qstats","days","seen"].forEach(k=>store.set(k,{}));render()};r3.appendChild(rs);
   v.appendChild(r3);
