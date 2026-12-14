@@ -21,7 +21,7 @@ const SECS=[["gram","문법","文"],["word","단어","語"],["kanji","한자","�
 const VIDEO=l=>"video/lesson"+(l<10?"0"+l:l)+".mp4";const HASVIDEO=l=>l>=1&&l<=10;
 const L2=l=>"L"+(l<10?"0"+l:l);
 const WIMG=i=>"img/m"+i+".webp";
-const APPV="v41";
+const APPV="v42";
 
 let known=new Set(store.get("known",[])),kknown=new Set(store.get("kknown",[]));
 const lessonOf=l=>GRAM.find(g=>g.l===l);
@@ -40,9 +40,10 @@ const dayNo=()=>{const days=store.get("days",{});const k=dkey();const n=Object.k
 /* ===================== 라우팅 ===================== */
 let R={pg:"home",lesson:store.get("lesson",LESSONS[LESSONS.length-1]),arg:null,sec:null};
 function go(h){if(location.hash.slice(1)===h)route();else location.hash=h}
-let lastHash="";
+let lastHash="",routed=false;const CAME={};
 function route(){
   const h=decodeURIComponent(location.hash.slice(1)),p=h.split("/");
+  if(h!==lastHash)CAME[h]=routed&&(lastHash===""||lastHash==="home");routed=true;
   const n=parseInt((p[1]||"").replace("l",""),10);
   if(p[0]===""||p[0]==="home")R={...R,pg:"home"};
   else if(p[0]==="lib")R={...R,pg:"lib",arg:p[1]||"lessons"};
@@ -69,7 +70,7 @@ const ICO={back:'<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>',more
   plane:'<svg viewBox="0 0 24 24"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg>'};
 function topbar(opts){
   const t=el("div","tb");
-  const l=el("button","ic",ICO.back);l.setAttribute("aria-label","뒤로");l.onclick=()=>go(opts.back||"home");t.appendChild(l);
+  const l=el("button","ic",ICO.back);l.setAttribute("aria-label","뒤로");l.onclick=()=>go(CAME[decodeURIComponent(location.hash.slice(1))]?"home":(opts.back||"home"));t.appendChild(l);
   const m=el("div","mid");if(opts.mid)m.appendChild(opts.mid);else if(opts.title)m.textContent=opts.title;t.appendChild(m);
   const r=el("button","ic",opts.right||"");if(opts.onRight)r.onclick=opts.onRight;else r.style.visibility="hidden";t.appendChild(r);
   return t;
