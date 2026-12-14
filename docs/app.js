@@ -21,7 +21,7 @@ const SECS=[["gram","문법","文"],["word","단어","語"],["kanji","한자","�
 const VIDEO=l=>"video/lesson"+(l<10?"0"+l:l)+".mp4";const HASVIDEO=l=>l>=1&&l<=10;
 const L2=l=>"L"+(l<10?"0"+l:l);
 const WIMG=i=>"img/m"+i+".webp";
-const APPV="v37";
+const APPV="v38";
 
 let known=new Set(store.get("known",[])),kknown=new Set(store.get("kknown",[]));
 const lessonOf=l=>GRAM.find(g=>g.l===l);
@@ -162,6 +162,7 @@ function renderHome(){
     car.appendChild(homeCard({art:darkArt("問","LESSON QUIZ",qsh),title:"퀴즈",p:b,left:b?"최고 "+b+"%":"시작 전",right:"20문제",info:b?"다시 풀어 기록을 올려 보세요.":"실력을 확인하세요.",fn:()=>go("quiz/"+l)}));
     const sh=sheetsOf(0,l);
     car.appendChild(homeCard({art:sheetArt(sh),title:"수업 자료",p:seen["s"+l]?100:0,left:seen["s"+l]?"열어봄":"시작 전",right:sh.length+"장",info:"선생님 자료 원본 "+sh.length+"장",btn:"보기",fn:()=>go("l"+l+"/sheets")}));
+    if(HASVIDEO(l))car.appendChild(homeCard({art:'<div class="big jp">映像</div>',title:"영상",p:seen["v"+l]?100:0,left:seen["v"+l]?"시청함":"시작 전",right:l<=7?"~15분":"~10분",info:"문법 · 단어 · 회화 복습 영상",btn:"보기",fn:()=>go("l"+l+"/video")}));
   }else{
     const unkAll=VOCAB.map((v,i)=>[v,i]).filter(([,i])=>!known.has(i));
     car.appendChild(homeCard({art:darkArt("誤","WRONG ANSWERS",sheetsOf("word",l)[0]),title:"오답 퀴즈",p:nw?0:100,left:nw?"남은 오답 "+nw:"오답 없음",right:nw?mins(nw*2):"",info:nw?"틀린 문제 "+nw+"개를 다시 풉니다.":"틀린 문제가 없습니다.",cls:nw?"":"g",fn:()=>{if(nw)go("quiz/wrong")}}));
@@ -319,7 +320,7 @@ function renderVideo(){
   const v=$("view"),l=R.lesson,g=lessonOf(l);markSeen("v"+l);
   const c=el("div","vidwrap");
   c.innerHTML='<video controls playsinline preload="metadata" src="'+VIDEO(l)+'"></video>'+
-    '<div class="vidinfo"><b>'+L2(l)+' 복습 영상</b><p>'+ESC(g.title)+'</p><p class="muted">문법 → 단어 → 회화 순서로 10~15분. 일본어 설명이 중심이고, 핵심 포인트만 한국어로 보충합니다. 인터넷 연결이 필요합니다.</p>'+
+    '<div class="vidinfo"><b>'+L2(l)+' 복습 영상</b><p>'+ESC(g.title)+'</p><p class="muted">문법 → 단어 → 회화 순서로 약 10~15분. 일본어 설명이 중심이고, 핵심 포인트만 한국어로 보충합니다. 인터넷 연결이 필요합니다.</p>'+
     '<a class="bigbtn w" href="'+VIDEO(l)+'" download>영상 파일 저장</a></div>';
   v.appendChild(c);
 }
