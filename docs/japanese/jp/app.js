@@ -18,10 +18,10 @@ const KLABEL={gram:"문법",word:"단어",kanji:"한자",talk:"회화",sum:"정�
 const LESSONS=GRAM.map(g=>g.l);
 const LSHORT={1:"희망·계획",2:"비교·순위",3:"날짜·색·옷",4:"희망·주문·부탁",5:"추측·날짜·거리",6:"역접·변화·교토",7:"목적·변화·출장",8:"의무·허용·호텔",9:"이외·대신·과거",10:"나열·의무·형용사"};
 const SECS=[["gram","문법","文"],["word","단어","語"],["kanji","한자","漢"],["talk","회화","話"],["sheets","자료","資"],["video","영상","映"]];
-const VIDEO=l=>"video/lesson0"+l+".mp4";const HASVIDEO=l=>l>=1&&l<=7;
+const VIDEO=l=>"video/lesson"+(l<10?"0"+l:l)+".mp4";const HASVIDEO=l=>l>=1&&l<=10;
 const L2=l=>"L"+(l<10?"0"+l:l);
 const WIMG=i=>"img/m"+i+".webp";
-const APPV="v36";
+const APPV="v37";
 
 let known=new Set(store.get("known",[])),kknown=new Set(store.get("kknown",[]));
 const lessonOf=l=>GRAM.find(g=>g.l===l);
