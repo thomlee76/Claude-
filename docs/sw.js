@@ -1,10 +1,11 @@
 /* 日本語 復習ノート — 오프라인 서비스 워커
    앱 셸: 미리 캐시(cache-first) · 수업 자료: 열어본 것만 캐시(앱 업데이트해도 유지)
    외부 자원(구글 폰트): stale-while-revalidate */
-const VERSION = 'jpn-v40';
+const VERSION = 'jpn-v41';
 const SHELL = VERSION + '-shell';
 const RUNTIME = VERSION + '-runtime';
-const SHEETS = 'jpn-sheets-v2';   // 버전과 무관 — 한 번 받은 자료는 다시 받지 않음
+const SHEETS = 'jpn-sheets-v2';
+const VIDEO = 'jpn-video-v1';     // 사용자가 저장한 영상 — 버전과 무관   // 버전과 무관 — 한 번 받은 자료는 다시 받지 않음
 
 const SHELL_FILES = [
   './',
@@ -27,7 +28,7 @@ self.addEventListener('install', e => {
 });
 
 self.addEventListener('activate', e => {
-  const keep = [SHELL, RUNTIME, SHEETS];
+  const keep = [SHELL, RUNTIME, SHEETS, VIDEO];
   e.waitUntil(
     caches.keys()
       .then(keys => Promise.all(keys.filter(k => keep.indexOf(k) < 0).map(k => caches.delete(k))))
@@ -66,6 +67,24 @@ async function precache(urls) {
   precaching = false;
 }
 
+// 영상: 저장해 둔 파일이 있으면 Range 요청에 맞춰 잘라서 응답(오프라인 재생), 없으면 네트워크
+async function videoResp(req) {
+  let hit = null;
+  try { hit = await (await caches.open(VIDEO)).match(req.url, { ignoreSearch: true }); } catch (err) {}
+  if (!hit) return fetch(req);
+  const blob = await hit.blob(), size = blob.size;
+  const h = { 'Content-Type': 'video/mp4', 'Accept-Ranges': 'bytes' };
+  const m = /^bytes=(\d*)-(\d*)$/.exec(req.headers.get('range') || '');
+  if (!m || (m[1] === '' && m[2] === '')) { h['Content-Length'] = String(size); return new Response(blob, { status: 200, headers: h }); }
+  let start, end;
+  if (m[1] === '') { start = Math.max(0, size - parseInt(m[2], 10)); end = size - 1; }
+  else { start = parseInt(m[1], 10); end = m[2] === '' ? size - 1 : Math.min(parseInt(m[2], 10), size - 1); }
+  if (start >= size || start > end) return new Response(null, { status: 416, headers: { 'Content-Range': 'bytes */' + size } });
+  h['Content-Range'] = 'bytes ' + start + '-' + end + '/' + size;
+  h['Content-Length'] = String(end - start + 1);
+  return new Response(blob.slice(start, end + 1, 'video/mp4'), { status: 206, headers: h });
+}
+
 function cacheFirst(req, cacheName) {
   return caches.open(cacheName).then(c =>
     c.match(req, { ignoreSearch: true }).then(hit => hit || fetch(req).then(res => {
@@ -98,7 +117,7 @@ self.addEventListener('fetch', e => {
 
   if (url.origin === location.origin) {
     // 영상: 캐시하지 않고 네트워크로 바로 (range 요청 지원)
-    if (url.pathname.indexOf('/video/') >= 0) return;
+    if (url.pathname.indexOf('/video/') >= 0) { e.respondWith(videoResp(req)); return; }
     // 수업 자료 이미지: 열어본 것만 따로 보관
     if (url.pathname.indexOf('/sheets/') >= 0 || url.pathname.indexOf('/img/m') >= 0) { e.respondWith(cacheFirst(req, SHEETS)); return; }
     // 그 밖의 같은 출처 파일: 앱 셸 캐시
