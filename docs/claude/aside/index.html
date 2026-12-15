@@ -132,6 +132,15 @@ em{font-style:normal}
 .lh h1{margin:8px 0 4px;font-size:27px;line-height:1.25;font-weight:850;letter-spacing:-.04em}
 .lh p{margin:0;color:var(--muted)}
 .box{margin-top:18px;background:var(--card);border-radius:var(--r);padding:16px 16px;border:1px solid var(--line);box-shadow:var(--shadow)}
+.dl .bar{height:10px;border-radius:99px;background:var(--line);overflow:hidden;margin:12px 0 10px}
+.dl .bar span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--mint),#7BE0C9);transition:width .25s}
+.dl p{margin:0;font-size:13px;color:var(--muted)}
+.dl .row{display:flex;gap:8px;margin-top:12px}
+.dl .row button{flex:1;border:0;border-radius:14px;padding:13px 10px;font:inherit;font-weight:800;font-size:14px;background:var(--mint);color:#fff;cursor:pointer}
+.dl .row button.ghost{flex:0 0 auto;background:transparent;color:var(--muted);border:1px solid var(--line)}
+.dl .row button:disabled{opacity:.55}
+.vnote{font-size:12px;color:var(--muted);margin:6px 2px 0;display:flex;gap:6px;align-items:center}
+.vnote.ok{color:#1E8E7A;font-weight:700}
 .box h3{margin:0 0 8px;font-size:15px;font-weight:850;display:flex;align-items:center;gap:7px;letter-spacing:-.02em}
 .box h3 i{width:24px;height:24px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;font-style:normal;font-size:13px}
 .box.why{background:linear-gradient(135deg,var(--coral-soft),var(--card) 70%)}
@@ -303,6 +312,65 @@ function renderHome() {
   $('#checked').textContent = `정보 확인일: ${D.checked} · Aside 2.0 기준`;
 }
 
+/* 오프라인 영상: 12편을 별도 캐시(yeopjari-vid)에 저장, 재생은 서비스 워커가 캐시에서 Range까지 처리 */
+const VC = 'yeopjari-vid', SAVED = new Set();
+const canSave = 'caches' in window && 'serviceWorker' in navigator && window.isSecureContext;
+const vurl = id => new URL(`video/L${pad(id)}.mp4`, location.href).href;
+const vTotal = () => Object.values(D.vbytes).reduce((a, b) => a + b, 0);
+const MB = b => (b / 1048576).toFixed(b < 10485760 ? 1 : 0) + ' MB';
+let dl = null;   // 저장 중일 때 {got, total}
+async function loadSaved() {
+  if (!canSave) return;
+  try { const c = await caches.open(VC); for (const r of await c.keys()) { const m = r.url.match(/L(\d+)\.mp4/); if (m) SAVED.add(+m[1]); } } catch (e) {}
+  dlRefresh();
+}
+function vNote(id) {
+  if (SAVED.has(id)) return '<p class="vnote ok">✓ 오프라인 저장됨 · 인터넷 없이 재생</p>';
+  if (!navigator.onLine) return '<p class="vnote">📶 영상은 인터넷 연결이 필요합니다 · 치트시트에서 12편을 미리 저장할 수 있어요</p>';
+  return '';
+}
+async function saveAll() {
+  if (dl || !canSave) return;
+  if (!navigator.onLine) { alert('인터넷에 연결된 상태에서 저장해 주세요.'); return; }
+  try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch (e) {}
+  const todo = L.map(l => l.id).filter(id => !SAVED.has(id));
+  dl = {got: [...SAVED].reduce((a, id) => a + D.vbytes[id], 0), total: vTotal()}; dlRefresh();
+  try {
+    const c = await caches.open(VC);
+    for (const id of todo) {
+      const r = await fetch(vurl(id), {cache: 'no-store'}); if (!r.ok) throw new Error(r.status);
+      const rd = r.body.getReader(), parts = []; let last = 0;
+      for (;;) { const {done, value} = await rd.read(); if (done) break; parts.push(value); dl.got += value.length;
+        if (Date.now() - last > 200) { last = Date.now(); dlRefresh(); } }
+      const blob = new Blob(parts, {type: 'video/mp4'});
+      await c.put(vurl(id), new Response(blob, {headers: {'Content-Type': 'video/mp4', 'Content-Length': String(blob.size)}}));
+      SAVED.add(id); dlRefresh();
+    }
+  } catch (e) { alert(navigator.onLine ? '저장하지 못했습니다. 휴대폰 저장 공간을 확인하고 다시 눌러 주세요. 받은 편은 그대로 남아 있습니다.' : '인터넷이 끊겼습니다. 다시 연결되면 버튼을 한 번 더 눌러 주세요.'); }
+  dl = null; dlRefresh();
+}
+async function delAll() {
+  if (!confirm('저장한 영상 12편을 지울까요? 온라인에서는 계속 볼 수 있습니다.')) return;
+  try { await caches.delete(VC); } catch (e) {}
+  SAVED.clear(); dlRefresh();
+}
+function dlHTML() {
+  if (!canSave) return '<p>이 브라우저에서는 오프라인 저장을 지원하지 않습니다. 홈 화면 아이콘(https)으로 열어 주세요.</p>';
+  const all = SAVED.size === N, pct = dl ? dl.got / dl.total * 100 : SAVED.size / N * 100;
+  const msg = dl ? `저장 중 ${Math.round(pct)}% · ${MB(dl.got)} / ${MB(dl.total)}`
+    : all ? `✓ 12편 모두 저장됨 · ${MB(vTotal())} · 비행기 안에서도 재생됩니다`
+    : SAVED.size ? `${SAVED.size}/${N}편 저장됨 · 나머지를 이어서 받습니다` : `영상 12편 · ${MB(vTotal())} · 와이파이에서 1분 안팎`;
+  return `<div class="bar"><span style="width:${pct.toFixed(1)}%"></span></div><p id="dlMsg">${msg}</p>
+    <div class="row">${all ? '' : `<button id="dlGo" ${dl ? 'disabled' : ''}>${dl ? '저장 중…' : SAVED.size ? '이어서 저장' : '영상 12편 모두 저장'}</button>`}
+    ${SAVED.size && !dl ? `<button class="ghost" id="dlDel">${all ? '저장한 영상 지우기' : '지우기'}</button>` : ''}</div>`;
+}
+function dlRefresh() {
+  const box = $('#dlBox'); if (!box) return;
+  box.innerHTML = dlHTML();
+  const g = $('#dlGo'); if (g) g.onclick = saveAll;
+  const d = $('#dlDel'); if (d) d.onclick = delAll;
+}
+
 function lessonHTML(l) {
   const steps = l.steps.map(s => `<li><b>${esc(s.t)}</b>${s.key ? `<em class="key">${esc(s.key)}</em>` : ''}${s.path ? `<em class="path">${esc(s.path)}</em>` : ''}${s.d ? `<span>${esc(s.d)}</span>` : ''}</li>`).join('');
   const table = l.table ? `<div class="box"><h3><i style="background:var(--gold-soft)">📊</i>어떤 일에 무엇을</h3><table class="t"><tr>${l.table.head.map(h => `<th>${esc(h)}</th>`).join('')}</tr>${l.table.rows.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</table></div>` : '';
@@ -311,6 +379,7 @@ function lessonHTML(l) {
   const warn = l.warn ? `<div class="box warn"><h3><i style="background:var(--gold)">!</i>주의</h3><p>${esc(l.warn)}</p></div>` : '';
   return `
     <div class="video"><video id="vid" src="video/L${pad(l.id)}.mp4" poster="video/L${pad(l.id)}.jpg" playsinline muted controls preload="metadata"></video></div>
+    ${vNote(l.id)}
     <div class="gal">${[1, 2, 3, 4].map(k => `<button data-src="${img(l.id, k)}"><img loading="lazy" src="${img(l.id, k)}" alt="${esc(l.captions[k - 1])}"></button>`).join('')}</div>
     <div class="lh"><div class="meta"><em class="badge ${l.plan.startsWith('Pro') ? 'pro' : ''}">${esc(l.plan)}</em>${l.isNew ? '<em class="badge" style="background:var(--coral);color:#fff">안 써 본 기능</em>' : ''}<span class="t">⏱ ${esc(l.time)}</span></div>
       <h1>${esc(l.title)}</h1><p>${esc(l.sub)}</p></div>
@@ -417,6 +486,8 @@ function renderHomePill() { $('#pill').textContent = `탭 ${S.pinned.length}/${N
 function renderSheet() {
   $('#v-sheet').innerHTML = `
     <div class="sec"><small>CHEAT SHEET</small><h2>한 장으로 보는 Aside</h2><p>단축키, 요금제, 나에게 맞춘 추천 설정</p></div>
+    <div class="box dl"><h3><i style="background:var(--mint-soft)">⬇</i>오프라인 영상</h3><div id="dlBox"></div>
+      <p style="margin-top:10px">글·그림·퀴즈는 한 번 열면 인터넷 없이 됩니다. 영상만 여기서 미리 받아 두세요. 홈 화면 아이콘으로 연 앱에서 저장해야 그 앱에서 재생됩니다.</p></div>
     <div class="box"><h3><i style="background:var(--mint-soft)">✓</i>추천 설정 8가지 <span style="margin-left:auto;font-size:12px;color:var(--muted)" id="setN"></span></h3>
       ${D.setup.map((s, i) => `<button class="chk ${S.setup.includes(i) ? 'on' : ''}" data-i="${i}"><i>✓</i><div><b>${esc(s.t)}</b><span>${esc(s.d)} · TAB ${pad(s.l)}</span></div></button>`).join('')}</div>
     <div class="box"><h3><i style="background:var(--ink);color:var(--bg)">⌘</i>단축키</h3><table class="t">${D.shortcuts.map(r => `<tr><td><em class="key" style="margin:0">${esc(r[0])}</em></td><td>${esc(r[1])}</td></tr>`).join('')}</table></div>
@@ -425,6 +496,7 @@ function renderSheet() {
     <div class="box"><img src="img/X-4.webp" alt="" style="border-radius:16px;margin-bottom:12px"><h3><i style="background:var(--coral-soft)">🔗</i>출처</h3><div class="src">${D.sources.map(s => `<div><a href="${s[1]}" target="_blank" rel="noopener">${esc(s[0])}</a></div>`).join('')}</div>
       <p style="font-size:12px;color:var(--muted);margin-top:10px">확인일 ${D.checked}. 메뉴 이름과 요금은 자주 바뀝니다. 앱 화면과 다르면 설정 안에서 ⌘/Ctrl+K로 검색하세요.</p></div>`;
   $('#setN').textContent = `${S.setup.length}/${D.setup.length}`;
+  dlRefresh();
   $('#v-sheet').querySelectorAll('.chk').forEach(b => b.onclick = () => {
     const i = +b.dataset.i; S.setup = S.setup.includes(i) ? S.setup.filter(x => x !== i) : S.setup.concat(i); save();
     b.classList.toggle('on'); $('#setN').textContent = `${S.setup.length}/${D.setup.length}`;
@@ -464,6 +536,7 @@ $('#mainCta').onclick = () => {
 renderHome();
 const m = location.hash.match(/^#t(\d+)/); if (m) openLesson(+m[1]);
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+loadSaved();
 </script>
 </body>
 </html>
