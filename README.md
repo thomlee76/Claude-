@@ -5,7 +5,7 @@
 - docs/english/ — 비즈니스 동사 200 (verbs-200), 동사 × 표현 100 (duo), 영어 드라마 B1 (english-drama), EN·日本 (english-b1); общие файлы duo: audio, data.js, fonts, icons, images, app.css
 - docs/japanese/ — 日本語文法100 (nihongo100), にほんご (nigongo), 日本語 復習ノート (jp), JLPT N5 단어 (jlpt-n5), N5 그림 프롬프트 (n5-prompts)
 - docs/work/ — 메일 트래커 (mail), 메일 브리핑 (mail-briefing)
-- docs/claude/ — 클로드 실습 가이드 (claude-guide), Невидимая половина Claude (claude-16), Claude Duet 배우기 (duet, без ссылки в каталоге)
+- docs/claude/ — 클로드 실습 가이드 (claude-guide), Невидимая половина Claude (claude-16), Claude Duet 배우기 (duet, без ссылки в каталоге), 옆자리 AI: Aside × Claude × ChatGPT (aside)
 
 Старые адреса (docs/duo, docs/jp и т.д.) — страницы-переадресации на новые папки. Видео N5 лежат в отдельном репозитории n5-video.
 
