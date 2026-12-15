@@ -79,6 +79,14 @@ em{font-style:normal}
 .sec h2{margin:2px 0 2px;font-size:22px;font-weight:850;letter-spacing:-.035em}
 .sec p{margin:0;color:var(--muted);font-size:14px}
 .next{display:flex;gap:14px;align-items:center;background:var(--card);border-radius:var(--r);padding:12px;box-shadow:var(--shadow);border:1px solid var(--line);width:100%;text-align:left;margin-top:12px}
+.full{position:relative;display:block;width:100%;margin-top:12px;border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line);background:var(--card);padding:0;text-align:left}
+.full img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.full .pl{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:rgba(255,122,89,.95);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(255,122,89,.45)}
+.full .pl::after{content:'';border-left:20px solid #fff;border-top:12px solid transparent;border-bottom:12px solid transparent;margin-left:5px}
+.full div{padding:12px 14px}.full b{display:block;font-size:16px;letter-spacing:-.03em}.full span{font-size:13px;color:var(--muted)}
+.fv{position:fixed;inset:0;z-index:85;background:#000;display:none;flex-direction:column;align-items:center;justify-content:center}
+.fv.on{display:flex}.fv video{width:100%;max-height:100%;background:#000}
+.fv button{position:absolute;top:calc(12px + env(safe-area-inset-top));right:14px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.18);color:#fff;font-size:20px;z-index:2}
 .next img{width:84px;height:84px;border-radius:16px;object-fit:cover}
 .next b{display:block;font-size:17px;line-height:1.3;letter-spacing:-.03em}
 .next span{font-size:13px;color:var(--muted)}
@@ -238,6 +246,8 @@ table.t td:first-child{font-weight:700}
     </div>
     <div class="sec"><small>다음 탭</small><h2>지금 열면 좋은 탭</h2></div>
     <button class="next" id="nextCard"></button>
+    <div class="sec"><small>전체 강의</small><h2>12개 탭을 영상 하나로</h2></div>
+    <button class="full" id="fullCard"><img src="video/full.jpg" alt="전체 강의 영상" loading="lazy"><i class="pl"></i><div><b>옆자리 AI 전체 강의 · 음성 해설</b><span id="fullMeta">한국어 내레이션 · 자막 · 가로 화면 권장</span></div></button>
     <div id="parts"></div>
     <p class="foot" id="checked"></p>
   </section>
@@ -273,6 +283,7 @@ table.t td:first-child{font-weight:700}
 </article>
 
 <div class="lb" id="lb"><img alt=""></div>
+<div class="fv" id="fv"><button id="fvClose" aria-label="닫기">✕</button><video id="fvid" controls playsinline preload="none" poster="video/full.jpg"></video></div>
 
 <script src="data.js"></script>
 <script>
@@ -319,9 +330,11 @@ const vurl = id => new URL(`video/L${pad(id)}.mp4`, location.href).href;
 const vTotal = () => Object.values(D.vbytes).reduce((a, b) => a + b, 0);
 const MB = b => (b / 1048576).toFixed(b < 10485760 ? 1 : 0) + ' MB';
 let dl = null;   // 저장 중일 때 {got, total}
+let fullSaved = false, fullDl = null;
+const furl = () => new URL('video/full.mp4', location.href).href;
 async function loadSaved() {
   if (!canSave) return;
-  try { const c = await caches.open(VC); for (const r of await c.keys()) { const m = r.url.match(/L(\d+)\.mp4/); if (m) SAVED.add(+m[1]); } } catch (e) {}
+  try { const c = await caches.open(VC); for (const r of await c.keys()) { const m = r.url.match(/L(\d+)\.mp4/); if (m) SAVED.add(+m[1]); if (/full\.mp4/.test(r.url)) fullSaved = true; } } catch (e) {}
   dlRefresh();
 }
 function vNote(id) {
@@ -349,10 +362,31 @@ async function saveAll() {
   } catch (e) { alert(navigator.onLine ? '저장하지 못했습니다. 휴대폰 저장 공간을 확인하고 다시 눌러 주세요. 받은 편은 그대로 남아 있습니다.' : '인터넷이 끊겼습니다. 다시 연결되면 버튼을 한 번 더 눌러 주세요.'); }
   dl = null; dlRefresh();
 }
+function openFull() {
+  const v = $('#fvid'); if (!v.src) v.src = 'video/full.mp4';
+  $('#fv').classList.add('on'); v.play().catch(() => {});
+}
+function closeFull() { const v = $('#fvid'); v.pause(); $('#fv').classList.remove('on'); }
+async function saveFull() {
+  if (fullDl || fullSaved || !canSave || !D.full) return;
+  if (!navigator.onLine) { alert('인터넷에 연결된 상태에서 저장해 주세요.'); return; }
+  try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch (e) {}
+  fullDl = {got: 0, total: D.full.bytes}; dlRefresh();
+  try {
+    const r = await fetch(furl(), {cache: 'no-store'}); if (!r.ok) throw new Error(r.status);
+    const rd = r.body.getReader(), parts = []; let last = 0;
+    for (;;) { const {done, value} = await rd.read(); if (done) break; parts.push(value); fullDl.got += value.length;
+      if (Date.now() - last > 250) { last = Date.now(); dlRefresh(); } }
+    const blob = new Blob(parts, {type: 'video/mp4'});
+    await (await caches.open(VC)).put(furl(), new Response(blob, {headers: {'Content-Type': 'video/mp4', 'Content-Length': String(blob.size)}}));
+    fullSaved = true;
+  } catch (e) { alert(navigator.onLine ? '저장하지 못했습니다. 휴대폰 저장 공간을 확인해 주세요.' : '인터넷이 끊겼습니다. 다시 연결되면 한 번 더 눌러 주세요.'); }
+  fullDl = null; dlRefresh();
+}
 async function delAll() {
-  if (!confirm('저장한 영상 12편을 지울까요? 온라인에서는 계속 볼 수 있습니다.')) return;
+  if (!confirm('저장한 영상을 모두 지울까요? 온라인에서는 계속 볼 수 있습니다.')) return;
   try { await caches.delete(VC); } catch (e) {}
-  SAVED.clear(); dlRefresh();
+  SAVED.clear(); fullSaved = false; dlRefresh();
 }
 function dlHTML() {
   if (!canSave) return '<p>이 브라우저에서는 오프라인 저장을 지원하지 않습니다. 홈 화면 아이콘(https)으로 열어 주세요.</p>';
@@ -362,13 +396,15 @@ function dlHTML() {
     : SAVED.size ? `${SAVED.size}/${N}편 저장됨 · 나머지를 이어서 받습니다` : `영상 12편 · ${MB(vTotal())} · 와이파이에서 1분 안팎`;
   return `<div class="bar"><span style="width:${pct.toFixed(1)}%"></span></div><p id="dlMsg">${msg}</p>
     <div class="row">${all ? '' : `<button id="dlGo" ${dl ? 'disabled' : ''}>${dl ? '저장 중…' : SAVED.size ? '이어서 저장' : '영상 12편 모두 저장'}</button>`}
-    ${SAVED.size && !dl ? `<button class="ghost" id="dlDel">${all ? '저장한 영상 지우기' : '지우기'}</button>` : ''}</div>`;
+    ${(SAVED.size || fullSaved) && !dl && !fullDl ? `<button class="ghost" id="dlDel">${all ? '저장한 영상 지우기' : '지우기'}</button>` : ''}</div>
+    ${D.full ? `<div class="row"><button id="flGo" style="background:var(--coral)" ${fullDl || fullSaved ? 'disabled' : ''}>${fullSaved ? `✓ 전체 강의 저장됨 (${D.full.mb} MB)` : fullDl ? `전체 강의 저장 중 ${Math.round(fullDl.got / fullDl.total * 100)}%` : `전체 강의 ${D.full.min}분도 저장 (${D.full.mb} MB)`}</button></div>` : ''}`;
 }
 function dlRefresh() {
   const box = $('#dlBox'); if (!box) return;
   box.innerHTML = dlHTML();
   const g = $('#dlGo'); if (g) g.onclick = saveAll;
   const d = $('#dlDel'); if (d) d.onclick = delAll;
+  const f = $('#flGo'); if (f) f.onclick = saveFull;
 }
 
 function lessonHTML(l) {
@@ -537,6 +573,8 @@ renderHome();
 const m = location.hash.match(/^#t(\d+)/); if (m) openLesson(+m[1]);
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 loadSaved();
+$('#fullCard').onclick = openFull; $('#fvClose').onclick = closeFull;
+if (D.full) $('#fullMeta').textContent = `${D.full.min}분 · 한국어 내레이션 · 자막 · ${D.full.mb} MB · 가로 화면 권장`;
 </script>
 </body>
 </html>

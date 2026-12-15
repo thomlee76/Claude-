@@ -1,4 +1,4 @@
-const CACHE = 'yeopjari-v2';
+const CACHE = 'yeopjari-v3';
 const VC = 'yeopjari-vid';            // 사용자가 저장한 영상: 버전이 바뀌어도 지우지 않음
 const SHELL = __SHELL__;
 self.addEventListener('install', e => {

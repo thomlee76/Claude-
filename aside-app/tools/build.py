@@ -4,6 +4,10 @@ root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 data = json.load(open(os.path.join(root, 'content/lessons.json'), encoding='utf-8'))
 # video sizes for the offline-download progress bar
 data['vbytes'] = {l['id']: os.path.getsize(os.path.join(root, 'video/L%02d.mp4' % l['id'])) for l in data['lessons']}
+full = os.path.join(root, 'video/full.mp4')
+if os.path.exists(full):
+    sec = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', full], capture_output=True, text=True).stdout)
+    data['full'] = {'min': round(sec / 60), 'sec': round(sec), 'mb': round(os.path.getsize(full) / 1048576), 'bytes': os.path.getsize(full)}
 open(os.path.join(root, 'data.js'), 'w', encoding='utf-8').write('window.ASIDE_DATA = ' + json.dumps(data, ensure_ascii=False, separators=(',', ':')) + ';\n')
 if len(sys.argv) > 1:
     src = sys.argv[1]  # PretendardVariable.woff2
