@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Word Sprint</title>
+<meta name="claude:search" content="A flashcard app for memorizing English vocabulary from tutoring lessons, laid out like a mobile class-marketplace app: white screens, hot-pink accents, a swipeable hero carousel of illustrated words, a pink icon grid, horizontal rows of word cards per lesson and a bottom tab bar. Each card shows an anime-style illustration, the word, its Korean and Russian meaning, an example and a pronunciation button; you rate cards for spaced repetition, take quizzes, search and browse lessons. Similar to Anki or illustrated vocabulary apps.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@800;900&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111114);--ink:light-dark(#111114,#f2f2f5);--sub:light-dark(#46464e,#c9c9d1);--mute:light-dark(#8b8b94,#8f8f99);
+ --line:light-dark(#ececf0,#26262d);--soft:light-dark(#f4f4f7,#1c1c22);--pink:#ff3d71;--pink2:light-dark(#ffc3d3,#70304a);--tint:light-dark(#fff0f4,#2a1720);
+ --side:light-dark(#fff6f9,#18141a);--blue:light-dark(#3a78f2,#8db1ff);--bluet:light-dark(#ecf3ff,#172236);--green:#20b765;--red:#ef4b43;--sh:0 8px 24px light-dark(#0000000d,#00000066)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Pretendard Variable",Pretendard,-apple-system,system-ui,"Noto Sans KR",sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent;letter-spacing:-.2px}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0;text-align:inherit;letter-spacing:inherit}
+button:focus-visible,input:focus-visible,.hero:focus-visible{outline:3px solid var(--pink);outline-offset:2px;border-radius:10px}
+img{display:block;max-width:100%}
+svg{display:block}
+.ic{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.mute{color:var(--mute)}
+
+header{position:sticky;top:0;z-index:8;background:var(--bg);padding:max(8px,env(safe-area-inset-top)) 20px 6px}
+header.off{display:none}
+.hin{max-width:560px;margin:0 auto;display:flex;align-items:center;min-height:54px}
+.logo{font:900 27px/1 "Inter Tight",sans-serif;color:var(--pink);letter-spacing:-1.4px;transform:skewX(-8deg)}
+.hic{margin-left:auto;display:flex;gap:2px;margin-right:-8px}
+.hic button{width:44px;height:44px;display:grid;place-items:center}
+.hic svg{width:28px;height:28px}
+.htitle{flex:1;text-align:center;font-weight:700;font-size:19px}
+header.t .logo,header.t .hic{display:none}header:not(.t) .htitle{display:none}
+main{max-width:560px;margin:0 auto;padding:0 20px calc(96px + env(safe-area-inset-bottom))}
+.view{display:none}.view.on{display:block;animation:fade .3s ease both}
+
+/* hero */
+.hero{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:6px -20px 0;padding:0 28px;scroll-padding:0 28px;scrollbar-width:none}
+.hero::-webkit-scrollbar,.hs::-webkit-scrollbar,.pills::-webkit-scrollbar{display:none}
+.slide{flex:none;width:100%;scroll-snap-align:center;position:relative;border-radius:28px;overflow:hidden;aspect-ratio:1/.92;background:var(--soft);color:#fff;text-align:left}
+.slide img{width:100%;height:100%;object-fit:cover}
+.slide::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 42%,#000000a6)}
+.spark{position:absolute;top:18px;left:18px;z-index:1;width:34px;height:34px;color:#fff;filter:drop-shadow(0 1px 4px #0006)}
+.spark svg{width:100%;height:100%}
+.cap{position:absolute;left:22px;right:22px;bottom:20px;z-index:1;display:flex;flex-direction:column;gap:2px;text-shadow:0 1px 8px #0006}
+.cap b{font-size:31px;font-weight:800;line-height:1.1;letter-spacing:-.6px}
+.cap span{font-size:18px;font-weight:600}
+.cap small{font-size:14px;opacity:.85}
+.dots{display:flex;justify-content:center;gap:2px;margin:10px 0 0}
+.dots button{width:22px;height:22px;display:grid;place-items:center}
+.dots button::before{content:"";width:7px;height:7px;border-radius:4px;background:var(--line);transition:width .25s,background .25s}
+.dots button.on::before{background:var(--ink);width:18px}
+
+/* icon grid */
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px 2px;margin:16px 0 4px}
+.gi{display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--sub);position:relative;padding:4px 0;border-radius:14px;text-align:center}
+.gi svg{width:48px;height:48px;transition:transform .15s}
+.gi:active svg{transform:scale(.88)}
+.gi .a{fill:var(--pink)}.gi .b{fill:var(--pink2)}
+.gi span{font-size:14px;line-height:1.2}
+.cnt{position:absolute;top:0;left:calc(50% + 10px);min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:var(--pink);color:#fff;font:700 12px/18px system-ui;text-align:center;border:2px solid var(--bg);font-style:normal}
+.cnt[hidden]{display:none}
+.hr{height:1px;background:var(--line);margin:26px -20px 0}
+
+/* sections */
+.sh{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:40px 0 16px}
+.sh h2{font-size:23px;font-weight:700;margin:0;letter-spacing:-.6px;line-height:1.25}
+.sh h2 small{font-size:15px;font-weight:600;color:var(--pink);margin-left:6px}
+.all{font-size:15px;color:var(--sub);display:flex;align-items:center;gap:2px;min-height:44px;white-space:nowrap;flex:none}
+.all svg{width:18px;height:18px}
+.empty{color:var(--mute);padding:16px 0;margin:0}
+
+.stat{border:1px solid var(--line);border-radius:18px;padding:22px 16px;text-align:center;box-shadow:var(--sh)}
+.stat p{margin:0;color:var(--sub);font-size:16px}
+.stat strong{display:block;font-size:clamp(40px,12vw,56px);font-weight:800;color:var(--pink);letter-spacing:-1.5px;line-height:1.15;margin:2px 0;font-variant-numeric:tabular-nums}
+.goal{border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:14px;box-shadow:var(--sh)}
+.gtop{display:grid;grid-template-columns:112px minmax(0,1fr);gap:14px;align-items:start}
+.gimg{position:relative;aspect-ratio:1;border-radius:12px;overflow:hidden;background:#111}
+.gimg img{width:100%;height:100%;object-fit:cover;opacity:.8}
+.gimg span{position:absolute;left:9px;bottom:8px;color:#fff;font-weight:800;font-size:14px;line-height:1.2;text-shadow:0 1px 6px #000c}
+.gimg i{position:absolute;top:0;right:0;background:#ffe14a;color:#111;font:italic 800 11px/1 "Inter Tight",sans-serif;padding:5px 8px;border-bottom-left-radius:10px}
+.ginfo p{margin:0;font-size:17px;line-height:1.35;color:var(--sub)}
+.gbig{display:flex;align-items:baseline;gap:6px;margin:4px 0 8px;flex-wrap:wrap}
+.gbig strong{font-size:40px;font-weight:800;letter-spacing:-1.2px;line-height:1}
+.gbig span{color:var(--sub);font-size:17px}
+.chips2{display:flex;flex-wrap:wrap;gap:6px}
+.chips2 span{font-size:13px;padding:3px 8px;border-radius:6px;white-space:nowrap}
+.cb{background:var(--bluet);color:var(--blue)}.cp{background:var(--tint);color:var(--pink)}
+.alarm{display:flex;align-items:center;gap:12px;background:var(--tint);border-radius:14px;padding:14px;margin-top:16px}
+.alarm svg{width:44px;height:44px;flex:none}
+.alarm div{flex:1}
+.alarm b{display:block;font-size:17px;line-height:1.3}
+.alarm small{color:var(--pink);font-size:14px}
+.pbtn{background:var(--pink);color:#fff;font-weight:700;border-radius:10px;padding:0 16px;min-height:46px;flex:none;text-align:center;transition:transform .15s}
+.pbtn:active,.obtn:active{transform:scale(.97)}
+.feed{display:grid;gap:10px;margin-top:14px}
+.frow{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:14px;padding:12px 14px;width:100%;text-align:left}
+.fic{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;flex:none}
+.fic i{display:block}
+.fic.g{background:var(--green)}.fic.g i{width:15px;height:15px;border:3.5px solid #fff;border-radius:50%}
+.fic.r{background:var(--red)}.fic.r i{width:13px;height:13px;background:#fff;border-radius:2px}
+.fic.t{background:var(--ink)}.fic.t i{width:0;height:0;border-left:8px solid transparent;border-right:8px solid transparent;border-bottom:13px solid var(--bg);margin-top:-2px}
+.ft{flex:1}
+.ft b{display:block;font-size:16px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ft small{display:block;color:var(--mute);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.frow em{font-style:normal;color:var(--pink);font-weight:700;font-size:16px;white-space:nowrap}
+
+.pills{display:flex;gap:8px;margin:-4px 0 16px;overflow-x:auto;scrollbar-width:none}
+.pills button{flex:none;min-height:42px;padding:0 20px;border-radius:999px;border:1.5px solid var(--line);font-size:16px;color:var(--sub);transition:background .2s,color .2s}
+.pills button.on{background:var(--ink);border-color:var(--ink);color:var(--bg);font-weight:600}
+.hs{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:0 20px 4px;scroll-padding:0 20px;scrollbar-width:none}
+.wc{flex:none;width:min(44%,210px);scroll-snap-align:start;text-align:left;display:flex;flex-direction:column;gap:6px;animation:rise .35s ease both}
+.wimg{position:relative;display:block;aspect-ratio:1;border-radius:14px;overflow:hidden;background:var(--soft)}
+.wimg img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
+.wc:active .wimg img{transform:scale(.96)}
+.rank{position:absolute;left:10px;bottom:2px;font:italic 900 46px/1 "Inter Tight",sans-serif;color:#fff;text-shadow:0 2px 12px #0009}
+.badge{align-self:flex-start;border:1.5px solid var(--ink);border-radius:7px;padding:1px 8px;font-size:13px;font-weight:600;margin-top:4px}
+.wc b{font-size:17px;font-weight:600;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.wc small{color:var(--mute);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wst{font-size:16px;font-weight:700}
+.wst em{font-style:normal;margin-right:5px}
+
+.fresh{position:relative;display:block;width:100%;aspect-ratio:1.75;border-radius:18px;overflow:hidden;background:linear-gradient(135deg,light-dark(#effdd6,#1d2614),light-dark(#fde5ee,#2a1720))}
+.fresh img{position:absolute;top:13%;left:50%;width:42%;aspect-ratio:1;object-fit:cover;border-radius:12px;box-shadow:0 14px 30px #00000038;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.fresh img:nth-child(1){transform:translateX(-112%) rotate(-9deg) scale(.84)}
+.fresh img:nth-child(2){transform:translateX(12%) rotate(9deg) scale(.84)}
+.fresh img:nth-child(3){transform:translateX(-50%);z-index:1}
+.fresh:hover img:nth-child(1){transform:translateX(-122%) rotate(-12deg) scale(.84)}
+.fresh:hover img:nth-child(2){transform:translateX(22%) rotate(12deg) scale(.84)}
+.meta{color:var(--mute);font-size:15px;margin:14px 0 2px}
+.fh{font-size:19px;font-weight:600;margin:0 0 12px;line-height:1.35}
+.ai{border:1.5px solid light-dark(#f7a8c1,#7a3550);background:var(--side);border-radius:14px;padding:14px 16px}
+.ai b{color:var(--pink);font-size:15px;display:flex;align-items:center;gap:4px}
+.ai b svg{width:18px;height:18px}
+.ai p{margin:6px 0 0;font-size:16px;line-height:1.6}
+.obtn{width:100%;min-height:52px;margin-top:12px;border:1px solid var(--line);border-radius:12px;font-size:16px;color:var(--sub);display:flex;align-items:center;justify-content:center;gap:4px;transition:transform .15s}
+.obtn svg{width:18px;height:18px}
+
+.totop{position:fixed;right:max(20px,calc(50% - 260px));bottom:calc(86px + env(safe-area-inset-bottom));width:54px;height:54px;border-radius:50%;background:var(--bg);box-shadow:0 4px 18px #0000002e;display:grid;place-items:center;z-index:7;opacity:0;pointer-events:none;transition:opacity .25s,translate .25s;translate:0 10px}
+.totop.on{opacity:1;pointer-events:auto;translate:0 0}
+.totop svg{width:26px;height:26px}
+
+/* tab bar */
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:8;background:var(--bg);border-top:1px solid var(--line);padding:4px 0 max(4px,env(safe-area-inset-bottom))}
+.tabs[hidden]{display:none}
+.tabs div{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.tabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:58px;color:var(--mute);font-size:12px;text-align:center}
+.tabs button.on{color:var(--ink);font-weight:700}
+.tabs svg{width:28px;height:28px;stroke-width:1.7}
+.tabs .on svg{stroke-width:2.1}
+.tabs .on .f{fill:currentColor}.tabs .on .l{stroke:var(--bg)}
+
+/* decks */
+#decks{margin:0 -20px}
+.split{display:grid;grid-template-columns:41% minmax(0,1fr);min-height:calc(100dvh - 140px)}
+.side{background:var(--side);display:flex;flex-direction:column}
+.sl{flex:1}
+.sd{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:56px;padding:0 14px 0 20px;font-size:17px;text-align:left;color:var(--sub);gap:6px;transition:background .2s,color .2s}
+.sd small{font-size:13px;color:var(--mute)}
+.sd.on{background:var(--pink);color:#fff;font-weight:700}.sd.on small{color:#fff}
+.slinks{padding:22px 20px 14px;display:grid;gap:2px;position:sticky;bottom:calc(68px + env(safe-area-inset-bottom));background:var(--side)}
+.slinks button{color:var(--pink);font-weight:700;font-size:17px;min-height:44px;text-align:left}
+.slinks small{font-weight:500;font-size:14px;margin-left:4px;opacity:.85}
+.pane{padding:2px 0}
+.prow{display:flex;align-items:center;gap:8px;width:100%;min-height:52px;padding:10px 18px;font-size:17px;text-align:left;flex-wrap:wrap;animation:rise .3s ease both;animation-delay:calc(var(--i,0) * 18ms)}
+.prow small{color:var(--mute);font-size:14px}
+.prow.strong{font-weight:700;flex-direction:column;align-items:flex-start;gap:0}
+.prow .dot{margin-left:auto;width:8px;height:8px;border-radius:50%}
+
+/* search */
+.sbar{position:sticky;top:0;z-index:8;background:var(--bg);display:flex;align-items:center;gap:6px;padding:max(10px,env(safe-area-inset-top)) 0 10px;margin:0 -4px 0 -12px}
+.back{width:44px;height:44px;display:grid;place-items:center;flex:none;border-radius:50%}
+.back svg{width:28px;height:28px}
+.sin{flex:1;display:flex;align-items:center;gap:8px;background:light-dark(#f4f4fa,#1f1f26);border-radius:12px;padding:0 14px;min-height:50px}
+.sin svg{width:22px;height:22px;flex:none;color:var(--mute)}
+.sin input{flex:1;border:0;background:none;font:inherit;font-size:16px;color:var(--ink);outline:0;min-height:44px;width:100%}
+.sin input::placeholder{color:var(--mute)}
+.sh.small{margin:24px 0 10px}.sh.small h2{font-size:19px}.sh.small>small{color:var(--mute);font-size:14px}
+.rank10{list-style:none;margin:0;padding:0;display:grid;grid-template-rows:repeat(5,auto);grid-auto-flow:column;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
+.rank10 button{display:flex;align-items:center;gap:12px;min-height:46px;width:100%;font-size:17px;text-align:left}
+.rank10 b{width:24px;font-weight:700;color:var(--mute);flex:none}
+.rank10 b.hot{color:var(--pink)}
+.rank10 span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.skel{display:flex;gap:12px}.skel i{flex:1;aspect-ratio:1.8;border-radius:14px;background:var(--soft)}
+.rows{display:grid;gap:2px}
+.row{display:flex;gap:14px;align-items:center;width:100%;padding:8px 0;text-align:left;animation:rise .3s ease both;animation-delay:calc(var(--i,0) * 22ms)}
+.row img{width:62px;height:62px;border-radius:12px;object-fit:cover;flex:none;background:var(--soft)}
+.row div{flex:1}
+.row strong{display:block;font-size:17px;font-weight:700;line-height:1.25}
+.row small{display:block;color:var(--mute);font-size:14px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row small.pk{color:var(--pink)}
+.row .dot{width:9px;height:9px;border-radius:50%;flex:none}
+
+/* mine */
+.utabs{display:grid;grid-template-columns:1fr 1fr;margin:0 -20px 8px;border-bottom:1px solid var(--line)}
+.utabs button{min-height:52px;text-align:center;font-size:17px;color:var(--mute);position:relative}
+.utabs button.on{color:var(--ink);font-weight:700}
+.utabs button.on::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;background:var(--ink)}
+.utabs small{font-size:14px;margin-left:5px}
+.emptyst{text-align:center;padding:64px 0;color:var(--sub)}
+.emptyst svg{width:120px;height:110px;margin:0 auto 18px}
+.emptyst p{font-size:17px;margin:0 0 14px}
+.tintbtn{background:var(--tint);color:var(--pink);border-radius:10px;padding:0 22px;min-height:48px;font-size:16px;font-weight:600}
+
+/* me */
+.prof{display:flex;align-items:center;gap:16px;margin:16px 0 22px}
+.ava{width:74px;height:74px;border-radius:50%;background:var(--soft);display:grid;place-items:center;flex:none;color:var(--mute)}
+.ava svg{width:40px;height:40px}
+.prof b{display:block;font-size:22px;font-weight:700}
+.prof small{color:var(--mute);font-size:14px}
+.pbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pbtns button{background:var(--soft);border-radius:10px;min-height:52px;text-align:center;font-size:16px;color:var(--sub)}
+.stats{margin:26px 0 6px}
+.bar{display:flex;height:10px;border-radius:99px;overflow:hidden;background:var(--soft)}
+.bar i{display:block;height:100%;transition:width .7s cubic-bezier(.2,.8,.2,1)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--mute);margin-top:10px}
+.legend b{color:var(--ink);font-size:17px;margin-right:3px}
+.ld{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
+.menu{margin:12px -20px 0}
+.mi{display:flex;align-items:center;gap:12px;width:100%;min-height:62px;padding:0 20px;font-size:17px;text-align:left}
+.mi>span{flex:1}
+.mi svg{width:22px;height:22px;flex:none}
+.mi small{color:var(--mute);font-size:15px}
+.sw{position:relative;width:52px;height:32px;border-radius:99px;background:var(--line);flex:none;transition:background .2s}
+.sw::after{content:"";position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0004;transition:left .2s}
+.sw[aria-checked=true]{background:var(--pink)}.sw[aria-checked=true]::after{left:24px}
+
+/* study */
+.top{position:sticky;top:0;z-index:8;background:var(--bg);display:flex;align-items:center;gap:10px;padding:max(8px,env(safe-area-inset-top)) 0 8px;margin:0 -8px}
+.count{flex:1;text-align:center;font-weight:700;font-size:18px}
+.prog{height:4px;background:var(--soft);border-radius:4px;overflow:hidden;margin-bottom:14px}
+.prog i{display:block;height:100%;background:var(--pink);transition:width .45s cubic-bezier(.2,.8,.2,1)}
+.card{background:var(--bg);border-radius:24px;overflow:hidden;box-shadow:var(--sh);border:1px solid var(--line);animation:pop .4s cubic-bezier(.2,.9,.3,1.15) both}
+.card.out-g{animation:outg .23s ease-in forwards}.card.out-r{animation:outr .23s ease-in forwards}.card.out-t{animation:outt .23s ease-in forwards}
+.pic{position:relative}
+.pic img{width:100%;aspect-ratio:1.45;object-fit:cover;background:var(--soft)}
+.tag{position:absolute;top:12px;left:12px;background:#fff;color:#111;font-size:13px;font-weight:600;padding:2px 9px;border-radius:7px;border:1.5px solid #111}
+.pill{position:absolute;top:12px;right:12px;background:var(--pink);color:#fff;font-size:13px;padding:4px 12px;border-radius:99px;font-weight:600}
+.pill.old{background:#fffffff2;color:#111;font-weight:500}
+.body{padding:16px 18px 20px}
+.wrow{display:flex;align-items:flex-start;gap:10px}
+.word{font-size:clamp(30px,9vw,40px);font-weight:800;letter-spacing:-.8px;line-height:1.08;flex:1;overflow-wrap:anywhere}
+.say{flex:none;width:44px;height:44px;border-radius:50%;background:var(--soft);display:grid;place-items:center}
+.say svg{width:20px;height:20px;fill:currentColor}
+.mean{margin-top:8px;font-size:18px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
+.pos{font-size:12px;font-weight:600;border:1.5px solid var(--ink);border-radius:6px;padding:0 6px}
+.ru{color:var(--mute);font-size:16px;margin-top:2px}
+.hl{height:1px;background:var(--line);margin:14px 0}
+.exrow{display:flex;gap:10px;align-items:flex-start}
+.ex{flex:1;font-size:18px;line-height:1.45}
+.ex b{font-weight:800;color:var(--pink)}
+.exk{color:var(--mute);font-size:15px;margin-top:6px}
+.reveal{transition:filter .4s,opacity .4s}
+.hide .reveal{filter:blur(9px);opacity:.7;user-select:none;pointer-events:none}
+.show{display:none;width:100%;min-height:52px;margin-top:14px;border-radius:12px;background:var(--pink);color:#fff;font-weight:700;font-size:16px;text-align:center}
+.hide .show{display:block}
+.rate{display:flex;justify-content:space-between;align-items:flex-start;margin-top:18px;padding:0 6px}
+.rate button{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13px;color:var(--mute);font-weight:600;min-width:84px}
+.rate .c{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;transition:transform .12s}
+.rate button:hover .c{transform:translateY(-3px)}.rate button:active .c{transform:scale(.9)}
+.rate .r .c{background:var(--red)}.rate .t .c{background:var(--ink)}.rate .g .c{background:var(--green)}
+.rate .r i{width:26px;height:26px;background:#fff;border-radius:4px}
+.rate .t i{width:0;height:0;border-left:16px solid transparent;border-right:16px solid transparent;border-bottom:27px solid var(--bg);margin-top:-4px}
+.rate .g i{width:30px;height:30px;border:7px solid #fff;border-radius:50%}
+.done{text-align:center;padding:36px 4px}
+.done h2{font-size:34px;font-weight:800;margin:8px 0 14px;color:var(--pink);animation:pop .5s cubic-bezier(.2,.9,.3,1.3) both}
+.done p{color:var(--sub)}
+.dchips{display:flex;justify-content:center;flex-wrap:wrap;gap:6px}
+.dchips span{font-size:14px;padding:4px 10px;border-radius:7px;font-weight:600}
+.dchips .g{background:light-dark(#e6f8ee,#12291c);color:var(--green)}.dchips .t{background:var(--soft);color:var(--sub)}.dchips .r{background:light-dark(#fdecec,#2c1414);color:var(--red)}
+.dact{display:grid;gap:0;margin-top:22px}
+.dact .pbtn{min-height:54px;font-size:17px}
+
+/* quiz */
+.q{background:var(--bg);border-radius:24px;padding:24px 18px 20px;text-align:center;border:1px solid var(--line);box-shadow:var(--sh)}
+.q.enter{animation:pop .4s cubic-bezier(.2,.9,.3,1.15) both}
+.q .hint{color:var(--mute);font-size:14px}
+.q h2{font-size:30px;font-weight:800;margin:10px 0 2px;letter-spacing:-.5px}
+.q .qru{color:var(--mute);margin-bottom:12px;min-height:4px}
+.q p{font-size:17px;line-height:1.45;margin:0 0 18px}
+.q .ch{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;margin-top:10px;padding:0 14px;border:1.5px solid var(--line);border-radius:14px;font-weight:700;font-size:18px;text-align:left;transition:border-color .2s,transform .15s}
+.q .ch:not(:disabled):active{transform:scale(.98)}
+.q .ch span{flex:none;width:26px;height:26px;border:1.5px solid currentColor;border-radius:8px;display:grid;place-items:center;font-size:13px}
+.q .ch em{flex:1;text-align:center;font-style:normal}
+.q .ch.ok{background:var(--green);border-color:var(--green);color:#fff;animation:pulse .45s ease}
+.q .ch.no{background:var(--red);border-color:var(--red);color:#fff;animation:shake .4s ease}
+.q .ch:disabled{cursor:default}
+.q .next{margin-top:16px;width:100%;min-height:54px;border-radius:14px;background:var(--pink);color:#fff;font-weight:700;font-size:17px;display:none;text-align:center}
+.q .next.on{display:block}
+
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:20;overflow:hidden}
+.confetti i{position:absolute;top:-14px;width:9px;height:14px;border-radius:2px;animation:fall 1.8s cubic-bezier(.3,.6,.5,1) forwards}
+@keyframes fade{from{opacity:0;translate:0 8px}}
+@keyframes rise{from{opacity:0;translate:0 12px}}
+@keyframes pop{from{opacity:0;scale:.94;translate:0 16px}}
+@keyframes outg{to{opacity:0;translate:120% -10px;rotate:12deg}}
+@keyframes outr{to{opacity:0;translate:-120% -10px;rotate:-12deg}}
+@keyframes outt{to{opacity:0;translate:0 60px;scale:.92}}
+@keyframes pulse{40%{scale:1.04}}
+@keyframes shake{20%,60%{translate:-7px 0}40%,80%{translate:7px 0}}
+@keyframes fall{to{transform:translate(var(--x),105vh) rotate(var(--r))}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header id="hdr"><div class="hin">
+ <div class="logo">Word Sprint</div>
+ <div class="htitle" id="htitle"></div>
+ <div class="hic">
+  <button data-act="search" aria-label="Поиск"><svg class="ic" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></button>
+  <button data-act="quiz" aria-label="Тест"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3.5c4.7 0 8.5 3.3 8.5 7.5s-3.8 7.5-8.5 7.5c-1 0-2-.1-2.9-.4L5 20l.9-3.6C4.4 15 3.5 13.1 3.5 11c0-4.2 3.8-7.5 8.5-7.5z"/><circle cx="8.3" cy="11" r=".6" fill="currentColor"/><circle cx="12" cy="11" r=".6" fill="currentColor"/><circle cx="15.7" cy="11" r=".6" fill="currentColor"/></svg></button>
+ </div>
+</div></header>
+<main>
+ <section id="home" class="view">
+  <div class="hero" id="hero" tabindex="0" aria-label="Слова последнего урока"></div>
+  <div class="dots" id="dots"></div>
+  <div class="grid">
+   <button class="gi" data-act="study"><svg viewBox="0 0 40 40"><rect class="b" x="6" y="7" width="20" height="26" rx="4" transform="rotate(-10 16 20)"/><rect class="a" x="13" y="8" width="21" height="27" rx="4"/><path d="M21 16.5v10l7.5-5z" fill="#fff"/></svg><span>Учить</span></button>
+   <button class="gi" data-act="due"><svg viewBox="0 0 40 40"><circle class="b" cx="20" cy="21" r="15"/><circle class="a" cx="20" cy="21" r="10.5"/><path d="M20 15.5v6l4 2.5" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg><i class="cnt" id="cDue" hidden></i><span>Повтор</span></button>
+   <button class="gi" data-act="quiz"><svg viewBox="0 0 40 40"><rect class="b" x="8" y="8" width="24" height="28" rx="5"/><rect class="a" x="14" y="4.5" width="12" height="7" rx="2.5"/><path d="m14 22 4.5 4.5 8-8.5" stroke="var(--pink)" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Тест</span></button>
+   <button class="gi" data-act="hard"><svg viewBox="0 0 40 40"><path class="b" d="M20 3.5c2.5 6.5 11 9.5 11 19a11 11 0 0 1-22 0c0-5.5 3-8.8 5.5-11 0 4.4 2.2 6.6 4.4 6.6C17.8 12.6 18.9 7.6 20 3.5z"/><path class="a" d="M20 18.5c1.3 3.4 5.6 4.6 5.6 9a5.6 5.6 0 0 1-11.2 0c0-3.4 3.3-5.6 5.6-9z"/></svg><i class="cnt" id="cHard" hidden></i><span>Сложные</span></button>
+   <button class="gi" data-act="new"><svg viewBox="0 0 40 40"><rect class="a" x="4" y="8" width="32" height="19" rx="4"/><text x="20" y="21.8" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff" font-family="Inter Tight,system-ui,sans-serif">NEW</text><rect class="b" x="11" y="29.5" width="18" height="4.5" rx="2.2"/></svg><span>Новые</span></button>
+   <button class="gi" data-act="decks"><svg viewBox="0 0 40 40"><path class="b" d="M4 12a3 3 0 0 1 3-3h9l3.5 3.5H33a3 3 0 0 1 3 3V31a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3z"/><path class="a" d="M4 17h32v14a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3z"/></svg><span>Колоды</span></button>
+   <button class="gi" data-act="words"><svg viewBox="0 0 40 40"><rect class="a" x="5" y="6" width="20" height="27" rx="3.5"/><rect class="b" x="15" y="12" width="20" height="23" rx="3.5"/><text x="25" y="28.5" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--pink)" font-family="Inter Tight,system-ui,sans-serif">Aa</text></svg><span>Словарь</span></button>
+   <button class="gi" data-act="latest"><svg viewBox="0 0 40 40"><path class="a" d="M17 5.5l3.2 9.3 9.3 3.2-9.3 3.2L17 30.5l-3.2-9.3L4.5 18l9.3-3.2z"/><path class="b" d="M31 4l1.6 4.4L37 10l-4.4 1.6L31 16l-1.6-4.4L25 10l4.4-1.6zM30 24l1.2 3.3 3.3 1.2-3.3 1.2L30 33l-1.2-3.3-3.3-1.2 3.3-1.2z"/></svg><span>Урок</span></button>
+   <button class="gi" data-act="rand"><svg viewBox="0 0 40 40"><rect class="b" x="5" y="5" width="30" height="30" rx="8"/><circle class="a" cx="13.5" cy="13.5" r="3.2"/><circle class="a" cx="26.5" cy="13.5" r="3.2"/><circle class="a" cx="20" cy="20" r="3.2"/><circle class="a" cx="13.5" cy="26.5" r="3.2"/><circle class="a" cx="26.5" cy="26.5" r="3.2"/></svg><span>Микс</span></button>
+   <button class="gi" data-act="stats"><svg viewBox="0 0 40 40"><rect class="b" x="5" y="5" width="30" height="30" rx="6"/><rect class="a" x="10.5" y="21" width="5" height="9" rx="1.5"/><rect class="a" x="17.5" y="15" width="5" height="15" rx="1.5"/><rect class="a" x="24.5" y="10" width="5" height="20" rx="1.5"/></svg><span>Прогресс</span></button>
+  </div>
+  <div class="hr"></div>
+  <div class="sh"><h2>Каждый день — понемногу!</h2></div>
+  <div class="stat"><p>Всего вы ответили на</p><strong id="nRev">0</strong><p>карточек в Word Sprint</p></div>
+  <div class="goal" id="goal"></div>
+  <div class="sh"><h2>Топ-10 слов</h2><button class="all" data-act="words">Все слова <svg class="ic" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button></div>
+  <div class="pills" id="pills"><button data-top="hard">Сложные</button><button data-top="new">Новые</button><button data-top="known">Выученные</button></div>
+  <div class="hs" id="top"></div>
+  <div class="sh"><h2>Свежий урок</h2></div>
+  <div id="fresh"></div>
+  <div id="lessons"></div>
+ </section>
+
+ <section id="decks" class="view"><div class="split"><div class="side" id="side"></div><div class="pane" id="pane"></div></div></section>
+
+ <section id="search" class="view">
+  <div class="sbar"><button class="back" data-act="home" aria-label="Назад"><svg class="ic" viewBox="0 0 24 24"><path d="m15 4-8 8 8 8"/></svg></button>
+   <label class="sin"><svg class="ic" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><input id="q" type="search" placeholder="Слово, 한국어 или по-русски" autocomplete="off" enterkeyhint="search" aria-label="Поиск слов"></label></div>
+  <div id="sres"></div>
+ </section>
+
+ <section id="mine" class="view"><div class="utabs" id="utabs"></div><div id="mlist"></div></section>
+
+ <section id="me" class="view">
+  <div class="prof"><span class="ava"><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="6" width="11" height="14" rx="2.5" transform="rotate(-8 9.5 13)"/><rect x="9" y="4" width="11" height="14" rx="2.5"/></svg></span><div><b>Мой прогресс</b><small id="syncTxt"></small></div></div>
+  <div class="pbtns"><button data-act="study">Учить</button><button data-act="quiz">Пройти тест</button></div>
+  <div class="stats"><div class="bar" id="bar"></div><div class="legend" id="legend"></div></div>
+  <div class="menu">
+   <div class="mi"><span>Скрывать значение до нажатия</span><button class="sw" id="optHide" role="switch" aria-checked="true" aria-label="Скрывать значение до нажатия"></button></div>
+   <div class="mi"><span>Озвучивать слово при показе</span><button class="sw" id="optSay" role="switch" aria-checked="true" aria-label="Озвучивать слово при показе"></button></div>
+   <button class="mi" data-act="hard"><span>Сложные слова</span><small id="mHard"></small><svg class="ic" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+   <button class="mi" data-act="known"><span>Выученные слова</span><small id="mKnown"></small><svg class="ic" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+   <button class="mi" data-act="decks"><span>Колоды по урокам</span><small id="mDecks"></small><svg class="ic" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+   <button class="mi" data-act="quiz"><span>Тест на 10 вопросов</span><svg class="ic" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+  </div>
+ </section>
+
+ <section id="study" class="view">
+  <div class="top"><button class="back" data-act="back" aria-label="Назад"><svg class="ic" viewBox="0 0 24 24"><path d="m15 4-8 8 8 8"/></svg></button><div class="count" id="sCount"></div><div style="width:44px"></div></div>
+  <div class="prog"><i id="sProg"></i></div>
+  <div id="sBox"></div>
+ </section>
+
+ <section id="quiz" class="view">
+  <div class="top"><button class="back" data-act="qback" aria-label="Назад"><svg class="ic" viewBox="0 0 24 24"><path d="m15 4-8 8 8 8"/></svg></button><div class="count" id="qCount"></div><div style="width:44px"></div></div>
+  <div class="prog"><i id="qProg"></i></div>
+  <div id="qBox"></div>
+ </section>
+</main>
+<button class="totop" id="totop" data-act="totop" aria-label="Наверх"><svg class="ic" viewBox="0 0 24 24"><path d="M12 20V5M5 11l7-7 7 7"/></svg></button>
+<nav class="tabs" id="tabs"><div>
+ <button data-tab="home"><svg class="ic" viewBox="0 0 24 24"><path class="f" d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"/></svg><span>Главная</span></button>
+ <button data-tab="decks"><svg class="ic" viewBox="0 0 24 24"><rect class="f" x="3.5" y="4" width="7" height="7" rx="1.5"/><rect class="f" x="3.5" y="13" width="7" height="7" rx="1.5"/><path d="M14 5.5h6.5M14 9.5h6.5M14 14.5h6.5M14 18.5h6.5"/></svg><span>Колоды</span></button>
+ <button data-tab="search"><svg class="ic" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><span>Поиск</span></button>
+ <button data-tab="mine"><svg class="ic" viewBox="0 0 24 24"><path class="f" d="M6 3h9.5L19 6.5V21H6z"/><path class="l" d="M9 9h7M9 12.5h7M9 16h5"/></svg><span>Мои слова</span></button>
+ <button data-tab="me"><svg class="ic" viewBox="0 0 24 24"><circle class="f" cx="12" cy="8" r="4"/><path class="f" d="M4.5 20.5c1.4-3.9 4.2-6 7.5-6s6.1 2.1 7.5 6z"/></svg><span>Профиль</span></button>
+</div></nav>
+
+<script>
+const DATA = [{"id":"lenses","t":"lenses","p":"n.","ko":"렌즈","ru":"линзы, объективы","ex":"The camera lenses were packed in foam to avoid scratches.","exk":"카메라 렌즈는 긁힘을 막기 위해 폼으로 포장되었다.","d":"2026-12-15","m":[11,17]},{"id":"eyesight","t":"eyesight","p":"n.","ko":"시력","ru":"зрение","ex":"My eyesight gets worse when I work late on the laptop.","exk":"밤늦게 노트북으로 일하면 시력이 나빠진다.","d":"2026-12-15","m":[3,11]},{"id":"ferry","t":"ferry","p":"n.","ko":"페리, 연락선","ru":"паром","ex":"We took the ferry from Busan to Fukuoka.","exk":"우리는 부산에서 후쿠오카까지 페리를 탔다.","d":"2026-12-15","m":[12,17]},{"id":"cuisine","t":"cuisine","p":"n.","ko":"요리, 요리법","ru":"кухня (национальная)","ex":"Kazakh cuisine is famous for its meat dishes.","exk":"카자흐 요리는 고기 요리로 유명하다.","d":"2026-12-15","m":[7,14]},{"id":"hijacking","t":"hijacking","p":"n.","ko":"납치, 장악","ru":"захват, угон","ex":"The manager accused him of hijacking the meeting with his own topic.","exk":"매니저는 그가 자기 주제로 회의를 장악했다고 비난했다.","d":"2026-12-15","m":[27,36]},{"id":"authorization","t":"authorization","p":"n.","ko":"승인, 허가","ru":"разрешение, авторизация","ex":"We need authorization from headquarters before giving a discount.","exk":"할인을 주기 전에 본사의 승인이 필요하다.","d":"2026-12-15","m":[8,21]},{"id":"propaganda","t":"propaganda","p":"n.","ko":"선전, 프로파간다","ru":"пропаганда","ex":"The old posters were pure propaganda.","exk":"그 오래된 포스터들은 순전히 선전물이었다.","d":"2026-12-15","m":[26,36]},{"id":"cloudy","t":"cloudy","p":"adj.","ko":"흐린, 구름 낀","ru":"облачный, пасмурный","ex":"It was cloudy all day in Almaty.","exk":"알마티는 하루 종일 흐렸다.","d":"2026-12-15","m":[7,13]},{"id":"carton","t":"carton","p":"n.","ko":"종이 상자, 카톤","ru":"картонная коробка","ex":"Each detector is shipped in a separate carton.","exk":"각 디텍터는 별도의 종이 상자에 담겨 배송된다.","d":"2026-12-11","m":[39,45]},{"id":"offload","t":"offload","p":"v.","ko":"(짐을) 내리다","ru":"разгружать","ex":"The containers were offloaded at the port this morning.","exk":"컨테이너들은 오늘 아침 항구에서 하역되었다.","d":"2026-12-11","m":[20,29]},{"id":"exotic","t":"exotic","p":"adj.","ko":"이국적인","ru":"экзотический","ex":"We tried some exotic fruits at the market.","exk":"우리는 시장에서 이국적인 과일을 먹어 봤다.","d":"2026-12-11","m":[14,20]},{"id":"bottle-of-alcohol","t":"bottle of alcohol","p":"phr.","ko":"술 한 병","ru":"бутылка алкоголя","ex":"You can bring only one bottle of alcohol duty-free.","exk":"면세로 술은 한 병만 가져올 수 있다.","d":"2026-12-11","m":[23,40]},{"id":"ordinary","t":"ordinary","p":"adj.","ko":"평범한, 일반적인","ru":"обычный","ex":"It was just an ordinary working day.","exk":"그냥 평범한 근무일이었다.","d":"2026-12-11","m":[15,23]},{"id":"field","t":"field","p":"n.","ko":"분야","ru":"сфера, область","ex":"He has 15 years of experience in the medical field.","exk":"그는 의료 분야에서 15년 경력이 있다.","d":"2026-12-11","m":[45,50]},{"id":"refund","t":"refund","p":"n.","ko":"환불","ru":"возврат денег","ex":"The airline promised a full refund.","exk":"항공사는 전액 환불을 약속했다.","d":"2026-12-11","m":[28,34]},{"id":"firearms","t":"firearms","p":"n.","ko":"화기, 총기","ru":"огнестрельное оружие","ex":"Firearms are not allowed in checked baggage.","exk":"위탁 수하물에 총기는 허용되지 않는다.","d":"2026-12-11","m":[0,8]},{"id":"archery","t":"archery","p":"n.","ko":"양궁","ru":"стрельба из лука","ex":"Korea is famous for winning gold medals in archery.","exk":"한국은 양궁에서 금메달을 따는 것으로 유명하다.","d":"2026-12-11","m":[43,50]},{"id":"exotic-species","t":"exotic species","p":"n.","ko":"외래종","ru":"экзотический (чужеродный) вид","ex":"Importing exotic species is strictly controlled.","exk":"외래종 수입은 엄격히 통제된다.","d":"2026-12-11","m":[10,24]},{"id":"delayed","t":"delayed","p":"adj./v.","ko":"지연된, 지연시키다","ru":"задержанный; задерживать","ex":"The shipment was delayed by two weeks.","exk":"배송이 2주 지연되었다.","d":"2026-12-11","m":[17,24]},{"id":"limitation","t":"limitation","p":"n.","ko":"제한, 한계","ru":"ограничение","ex":"The main limitation of this model is the small bore size.","exk":"이 모델의 주된 한계는 작은 보어 크기다.","d":"2026-12-11","m":[9,19]},{"id":"minor","t":"minor","p":"adj.","ko":"사소한, 작은","ru":"незначительный, мелкий","ex":"It was only a minor problem with the software.","exk":"소프트웨어의 사소한 문제일 뿐이었다.","d":"2026-12-06","m":[14,19]},{"id":"compensation","t":"compensation","p":"n.","ko":"보상, 보상금","ru":"компенсация","ex":"Passengers received compensation for the cancelled flight.","exk":"승객들은 결항된 항공편에 대한 보상을 받았다.","d":"2026-12-06","m":[20,32]},{"id":"layover","t":"layover","p":"n.","ko":"경유, 환승 대기","ru":"пересадка (ожидание между рейсами)","ex":"I had a six-hour layover in Istanbul.","exk":"이스탄불에서 6시간 경유 대기가 있었다.","d":"2026-12-06","m":[17,24]},{"id":"unreasonable","t":"unreasonable","p":"adj.","ko":"불합리한, 지나친","ru":"необоснованный, неразумный","ex":"The client made an unreasonable demand for a 40% discount.","exk":"고객은 40% 할인이라는 지나친 요구를 했다.","d":"2026-12-06","m":[19,31]},{"id":"severe-turbulence","t":"severe turbulence","p":"phr.","ko":"심한 난기류","ru":"сильная турбулентность","ex":"The plane hit severe turbulence over the mountains.","exk":"비행기가 산 위에서 심한 난기류를 만났다.","d":"2026-12-06","m":[14,31]},{"id":"flight-disruption","t":"flight disruption","p":"n.","ko":"항공편 차질","ru":"нарушение авиасообщения","ex":"Snowstorms caused flight disruptions across Europe.","exk":"눈보라로 유럽 전역에 항공편 차질이 생겼다.","d":"2026-12-06","m":[18,36]},{"id":"motion-sickness","t":"motion sickness","p":"n.","ko":"멀미","ru":"укачивание","ex":"Take a pill if you suffer from motion sickness.","exk":"멀미를 하면 약을 먹어라.","d":"2026-12-06","m":[31,46]},{"id":"awarding-ceremony","t":"award ceremony","p":"n.","ko":"시상식","ru":"церемония награждения","ex":"The award ceremony starts at 7 p.m.","exk":"시상식은 저녁 7시에 시작한다.","d":"2026-12-06","m":[4,18]},{"id":"overhead-compartment","t":"overhead compartment","p":"n.","ko":"머리 위 짐칸","ru":"багажная полка над сиденьем","ex":"Please put your bag in the overhead compartment.","exk":"가방을 머리 위 짐칸에 넣어 주세요.","d":"2026-12-06","m":[27,47]},{"id":"commissioning","t":"commissioning","p":"n.","ko":"시운전, 가동 개시","ru":"ввод в эксплуатацию","ex":"Commissioning of the MRI will take three days.","exk":"MRI 시운전에는 3일이 걸린다.","d":"2026-11-18","m":[0,13]},{"id":"approximately","t":"approximately","p":"adv.","ko":"대략, 약","ru":"приблизительно","ex":"Delivery takes approximately six weeks.","exk":"배송은 대략 6주 걸린다.","d":"2026-11-18","m":[15,28]},{"id":"handover","t":"handover","p":"n.","ko":"인계","ru":"передача (дел, объекта)","ex":"The handover to the hospital is scheduled for Friday.","exk":"병원 인계는 금요일로 예정되어 있다.","d":"2026-11-18","m":[4,12]},{"id":"malfunction","t":"malfunction","p":"n.","ko":"오작동","ru":"неисправность, сбой","ex":"A detector malfunction stopped the X-ray room.","exk":"디텍터 오작동으로 엑스레이실이 멈췄다.","d":"2026-11-18","m":[11,22]},{"id":"sociology","t":"sociology","p":"n.","ko":"사회학","ru":"социология","ex":"She studied sociology at university.","exk":"그녀는 대학에서 사회학을 전공했다.","d":"2026-11-18","m":[12,21]},{"id":"adjust","t":"adjust","p":"v.","ko":"적응하다, 조정하다","ru":"приспосабливаться; настраивать","ex":"It took me a month to adjust to the new time zone.","exk":"새로운 시간대에 적응하는 데 한 달이 걸렸다.","d":"2026-11-18","m":[22,28]},{"id":"public-servant","t":"public servant","p":"n.","ko":"공무원","ru":"госслужащий","ex":"Public servants approve the import license.","exk":"공무원들이 수입 허가를 승인한다.","d":"2026-11-18","m":[0,15]},{"id":"mental-block","t":"mental block","p":"n.","ko":"생각이 막힘, 심리적 장벽","ru":"ступор, психологический барьер","ex":"I had a mental block and forgot the word.","exk":"머리가 하얘져서 단어를 잊어버렸다.","d":"2026-11-18","m":[8,20]},{"id":"purchase-order","t":"purchase order","p":"n.","ko":"구매 주문서(PO)","ru":"заказ на покупку","ex":"We received the purchase order from the distributor.","exk":"대리점으로부터 구매 주문서를 받았다.","d":"2026-11-18","m":[16,30]},{"id":"occupied","t":"occupied","p":"adj.","ko":"바쁜, 사용 중인","ru":"занятый","ex":"He kept the kids occupied with games.","exk":"그는 아이들을 게임으로 바쁘게 했다.","d":"2026-10-31","m":[17,25]},{"id":"costume","t":"costume","p":"n.","ko":"의상, 복장","ru":"костюм (карнавальный)","ex":"Everyone wore a costume to the Halloween party.","exk":"모두 핼러윈 파티에 의상을 입고 왔다.","d":"2026-10-31","m":[16,23]},{"id":"reliable","t":"reliable","p":"adj.","ko":"믿을 수 있는","ru":"надёжный","ex":"We need a reliable partner in Kazakhstan.","exk":"우리는 카자흐스탄에서 믿을 수 있는 파트너가 필요하다.","d":"2026-10-31","m":[10,18]},{"id":"evaluate","t":"evaluate","p":"v.","ko":"평가하다","ru":"оценивать","ex":"The hospital will evaluate three suppliers.","exk":"병원은 세 공급업체를 평가할 것이다.","d":"2026-10-31","m":[18,26]},{"id":"assessment","t":"assessment","p":"n.","ko":"평가","ru":"оценка","ex":"Our risk assessment showed several problems.","exk":"리스크 평가에서 여러 문제가 드러났다.","d":"2026-10-31","m":[9,19]},{"id":"on-time","t":"on time","p":"phr.","ko":"정시에, 제때에","ru":"вовремя (точно по графику)","ex":"The train arrived exactly on time.","exk":"기차는 정확히 정시에 도착했다.","d":"2026-10-31","m":[26,33]},{"id":"considerable","t":"considerable","p":"adj.","ko":"상당한","ru":"значительный","ex":"It was a considerable amount of money.","exk":"그것은 상당한 금액이었다.","d":"2026-10-31","m":[9,21]},{"id":"on-the-other-hand","t":"on the other hand","p":"idiom","ko":"반면에, 한편으로는","ru":"с другой стороны","ex":"The price is high. On the other hand, the quality is excellent.","exk":"가격은 높다. 반면에 품질은 훌륭하다.","d":"2026-10-31","m":[19,36]},{"id":"bankrupt","t":"bankrupt","p":"adj.","ko":"파산한","ru":"обанкротившийся","ex":"The distributor went bankrupt last year.","exk":"그 대리점은 작년에 파산했다.","d":"2026-10-31","m":[21,29]},{"id":"volume","t":"volume","p":"n.","ko":"양, 물량; 음량","ru":"объём; громкость","ex":"Order volume doubled this quarter.","exk":"이번 분기 주문 물량이 두 배가 되었다.","d":"2026-10-31","m":[6,12]},{"id":"in-time","t":"in time","p":"phr.","ko":"늦지 않게, 시간 맞춰","ru":"вовремя (успеть, не опоздать)","ex":"We arrived just in time for the meeting.","exk":"우리는 회의에 겨우 늦지 않게 도착했다.","d":"2026-10-31","m":[16,23]},{"id":"credit-bureau","t":"credit bureau","p":"n.","ko":"신용평가기관","ru":"кредитное бюро","ex":"The bank checked our history with the credit bureau.","exk":"은행은 신용평가기관에서 우리 이력을 조회했다.","d":"2026-10-31","m":[38,51]},{"id":"follow-up-request","t":"follow-up request","p":"n.","ko":"후속 요청","ru":"повторный (дополнительный) запрос","ex":"I sent a follow-up request because they didn't reply.","exk":"답장이 없어서 후속 요청을 보냈다.","d":"2026-10-31","m":[9,26]},{"id":"credit-extension","t":"payment term extension","p":"n.","ko":"결제 기한 연장","ru":"продление срока оплаты (отсрочки)","ex":"The distributor asked for a 60-day payment term extension.","exk":"대리점은 60일 결제 기한 연장을 요청했다.","d":"2026-10-31","m":[35,57]},{"id":"credit-application","t":"credit application","p":"n.","ko":"신용 신청서","ru":"кредитная заявка","ex":"Please fill in the credit application form.","exk":"신용 신청서를 작성해 주세요.","d":"2026-10-31","m":[19,37]},{"id":"domino-effect","t":"domino effect","p":"n.","ko":"도미노 효과","ru":"эффект домино","ex":"One late payment created a domino effect.","exk":"한 번의 지급 지연이 도미노 효과를 일으켰다.","d":"2026-10-31","m":[27,40]},{"id":"suitable","t":"suitable","p":"adj.","ko":"적합한","ru":"подходящий","ex":"This detector is suitable for small clinics.","exk":"이 디텍터는 소규모 클리닉에 적합하다.","d":"2026-10-22","m":[17,25]},{"id":"compromise","t":"compromise","p":"n.","ko":"타협, 절충","ru":"компромисс","ex":"We reached a compromise on the price.","exk":"우리는 가격에 대해 절충안에 도달했다.","d":"2026-10-22","m":[13,23]},{"id":"feedback","t":"feedback","p":"n.","ko":"피드백, 의견","ru":"обратная связь","ex":"The doctors gave us positive feedback on image quality.","exk":"의사들은 영상 품질에 대해 긍정적인 피드백을 주었다.","d":"2026-10-22","m":[29,37]},{"id":"quite-often","t":"quite often","p":"adv.","ko":"꽤 자주","ru":"довольно часто","ex":"I travel to Almaty quite often.","exk":"나는 꽤 자주 알마티에 간다.","d":"2026-10-22","m":[19,30]},{"id":"diagnostic","t":"diagnostic","p":"adj.","ko":"진단의","ru":"диагностический","ex":"The hospital is buying new diagnostic equipment.","exk":"병원은 새로운 진단 장비를 구입한다.","d":"2026-10-22","m":[27,37]},{"id":"operational-efficiency","t":"operational efficiency","p":"n.","ko":"운영 효율성","ru":"операционная эффективность","ex":"Automation improved our operational efficiency.","exk":"자동화로 운영 효율성이 높아졌다.","d":"2026-10-22","m":[24,46]},{"id":"inconsistency","t":"inconsistency","p":"n.","ko":"불일치, 모순","ru":"несоответствие, непоследовательность","ex":"There is an inconsistency between the invoice and the packing list.","exk":"인보이스와 패킹리스트 사이에 불일치가 있다.","d":"2026-10-22","m":[12,25]},{"id":"credit-ceiling","t":"credit limit","p":"n.","ko":"신용 한도","ru":"кредитный лимит","ex":"The distributor reached its credit limit.","exk":"대리점이 신용 한도에 도달했다.","d":"2026-10-22","m":[28,40]},{"id":"comfort-food","t":"comfort food","p":"n.","ko":"컴포트 푸드(위안이 되는 음식)","ru":"еда для души, «уютная» еда","ex":"Hot soup is my comfort food in winter.","exk":"뜨거운 수프는 겨울에 내 마음을 달래 주는 음식이다.","d":"2026-10-22","m":[15,27]},{"id":"pricing-inconsistency","t":"pricing inconsistency","p":"n.","ko":"가격 불일치","ru":"несоответствие цен","ex":"Distributors complained about pricing inconsistency between countries.","exk":"대리점들은 국가 간 가격 불일치에 대해 불평했다.","d":"2026-10-22","m":[30,51]},{"id":"after-sales-service","t":"after-sales service","p":"n.","ko":"애프터서비스(A/S)","ru":"послепродажное обслуживание","ex":"Good after-sales service wins repeat orders.","exk":"좋은 애프터서비스가 재주문을 만든다.","d":"2026-10-22","m":[5,24]},{"id":"defect","t":"defect","p":"n.","ko":"결함","ru":"дефект","ex":"We found a defect in the detector panel.","exk":"디텍터 패널에서 결함을 발견했다.","d":"2026-10-21","m":[11,17]},{"id":"overpriced","t":"overpriced","p":"adj.","ko":"너무 비싼, 바가지인","ru":"завышенный в цене","ex":"The client said our offer was overpriced.","exk":"고객은 우리 견적이 너무 비싸다고 말했다.","d":"2026-10-21","m":[30,40]},{"id":"recommendation","t":"recommendation","p":"n.","ko":"추천, 권고","ru":"рекомендация","ex":"Based on your recommendation, we chose this hotel.","exk":"당신의 추천에 따라 이 호텔을 골랐다.","d":"2026-10-21","m":[14,28]},{"id":"consequences","t":"consequences","p":"n.","ko":"결과(주로 나쁜)","ru":"последствия","ex":"Late payment will have serious consequences.","exk":"지급 지연은 심각한 결과를 초래할 것이다.","d":"2026-10-21","m":[31,43]},{"id":"quality","t":"quality","p":"n.","ko":"품질","ru":"качество","ex":"Product quality is our top priority.","exk":"제품 품질이 우리의 최우선 과제다.","d":"2026-10-21","m":[8,15]},{"id":"exhibition","t":"exhibition","p":"n.","ko":"전시회","ru":"выставка","ex":"We will show the new CT at the exhibition in Dubai.","exk":"우리는 두바이 전시회에서 새 CT를 선보일 것이다.","d":"2026-10-21","m":[31,41]},{"id":"specification","t":"specification","p":"n.","ko":"사양, 명세서","ru":"спецификация, техническое описание","ex":"The tender specification requires a 43x43 cm detector.","exk":"입찰 사양서는 43x43cm 디텍터를 요구한다.","d":"2026-10-21","m":[11,24]},{"id":"winter-camp","t":"winter camp","p":"n.","ko":"겨울 캠프","ru":"зимний лагерь","ex":"My son is going to a winter camp in the mountains.","exk":"아들은 산에서 열리는 겨울 캠프에 간다.","d":"2026-10-21","m":[21,32]},{"id":"discrepancy","t":"discrepancy","p":"n.","ko":"불일치, 차이","ru":"расхождение","ex":"There is a discrepancy in the serial numbers.","exk":"일련번호에 불일치가 있다.","d":"2026-10-21","m":[11,22]},{"id":"nonconformity","t":"nonconformity","p":"n.","ko":"부적합(사항)","ru":"несоответствие (требованиям)","ex":"The auditor found one nonconformity.","exk":"심사관이 부적합 사항 하나를 발견했다.","d":"2026-10-21","m":[22,35]},{"id":"grievance","t":"grievance","p":"n.","ko":"고충, (공식) 불만 제기","ru":"официальная жалоба (обычно сотрудника)","ex":"The staff filed a grievance about unpaid overtime.","exk":"직원들은 미지급 초과근무 수당에 대해 고충을 제기했다.","d":"2026-10-21","m":[18,27]},{"id":"creditworthiness","t":"creditworthiness","p":"n.","ko":"신용도","ru":"кредитоспособность","ex":"We checked the distributor's creditworthiness.","exk":"우리는 대리점의 신용도를 확인했다.","d":"2026-10-21","m":[29,45]},{"id":"discount","t":"discount","p":"n.","ko":"할인","ru":"скидка","ex":"Can you give us a 5% discount?","exk":"5% 할인해 줄 수 있나요?","d":"2026-10-10","m":[21,29]},{"id":"agenda","t":"agenda","p":"n.","ko":"의제, 안건","ru":"повестка дня","ex":"The first item on the agenda is pricing.","exk":"첫 번째 안건은 가격이다.","d":"2026-10-10","m":[22,28]},{"id":"flexible","t":"flexible","p":"adj.","ko":"유연한","ru":"гибкий","ex":"We can be flexible on payment terms.","exk":"결제 조건은 유연하게 조정할 수 있다.","d":"2026-10-10","m":[10,18]},{"id":"schedule","t":"schedule","p":"n.","ko":"일정, 일정표","ru":"расписание, график","ex":"The installation schedule is very tight.","exk":"설치 일정이 매우 빠듯하다.","d":"2026-10-10","m":[17,25]},{"id":"alternative-proposal","t":"alternative proposal","p":"n.","ko":"대안 제안","ru":"альтернативное предложение","ex":"If the price is too high, we can make an alternative proposal.","exk":"가격이 너무 높다면 대안을 제안할 수 있다.","d":"2026-10-10","m":[41,61]},{"id":"proposal","t":"proposal","p":"n.","ko":"제안(서)","ru":"предложение","ex":"We sent the proposal to the Ministry of Health.","exk":"우리는 보건부에 제안서를 보냈다.","d":"2026-10-10","m":[12,20]},{"id":"alternative","t":"alternative","p":"n./adj.","ko":"대안; 대안의","ru":"альтернатива; альтернативный","ex":"Is there an alternative to air freight?","exk":"항공 운송 말고 대안이 있나요?","d":"2026-10-10","m":[12,23]},{"id":"counter-offer","t":"counteroffer","p":"n.","ko":"역제안","ru":"встречное предложение","ex":"The client made a counteroffer of $80,000.","exk":"고객은 8만 달러로 역제안을 했다.","d":"2026-10-10","m":[18,30]},{"id":"untrustworthy","t":"untrustworthy","p":"adj.","ko":"믿을 수 없는","ru":"ненадёжный, не заслуживающий доверия","ex":"He seemed untrustworthy, so we didn't sign.","exk":"그는 믿을 수 없어 보여서 서명하지 않았다.","d":"2026-09-30","m":[10,23]},{"id":"negotiate","t":"negotiate","p":"v.","ko":"협상하다","ru":"вести переговоры","ex":"We negotiated the price for two hours.","exk":"우리는 두 시간 동안 가격을 협상했다.","d":"2026-09-30","m":[3,13]},{"id":"cemetery","t":"cemetery","p":"n.","ko":"묘지","ru":"кладбище","ex":"The old cemetery is next to the church.","exk":"오래된 묘지는 교회 옆에 있다.","d":"2026-09-30","m":[8,16]},{"id":"price-objection","t":"price objection","p":"n.","ko":"가격 반론(이의)","ru":"возражение по цене","ex":"The most common price objection is 'too expensive'.","exk":"가장 흔한 가격 반론은 '너무 비싸다'이다.","d":"2026-09-30","m":[16,31]},{"id":"sure","t":"sure","p":"adj.","ko":"확실한, 확신하는","ru":"уверенный","ex":"Are you sure the shipment left Korea?","exk":"화물이 한국에서 출발한 게 확실해요?","d":"2026-09-30","m":[8,12]},{"id":"unreliable","t":"unreliable","p":"adj.","ko":"믿을 수 없는, 신뢰성 낮은","ru":"ненадёжный","ex":"The old generator is unreliable.","exk":"오래된 발전기는 신뢰성이 낮다.","d":"2026-09-30","m":[21,31]},{"id":"availability","t":"availability","p":"n.","ko":"가용성, 재고 여부","ru":"наличие, доступность","ex":"Please check the availability of spare parts.","exk":"예비 부품의 재고 여부를 확인해 주세요.","d":"2026-09-30","m":[17,29]},{"id":"installation","t":"installation","p":"n.","ko":"설치","ru":"установка, монтаж","ex":"Installation will be done by our engineers.","exk":"설치는 우리 엔지니어들이 할 것이다.","d":"2026-09-30","m":[0,12]},{"id":"regulatory","t":"regulatory","p":"adj.","ko":"규제의, 인허가의","ru":"регуляторный, нормативный","ex":"Regulatory approval takes about a year.","exk":"인허가 승인에는 약 1년이 걸린다.","d":"2026-09-30","m":[0,10]},{"id":"competitor","t":"competitor","p":"n.","ko":"경쟁사, 경쟁자","ru":"конкурент","ex":"Our main competitor lowered its price.","exk":"주요 경쟁사가 가격을 낮췄다.","d":"2026-09-30","m":[9,19]},{"id":"certification","t":"certification","p":"n.","ko":"인증","ru":"сертификация","ex":"The device has CE and FDA certification.","exk":"이 장비는 CE와 FDA 인증을 받았다.","d":"2026-09-30","m":[26,39]},{"id":"step-in","t":"step in","p":"phr.v.","ko":"개입하다, 나서다","ru":"вмешаться, вступиться","ex":"The director had to step in to solve the conflict.","exk":"이사가 갈등을 해결하려고 나서야 했다.","d":"2026-09-16","m":[20,27]},{"id":"claustrophobia","t":"claustrophobia","p":"n.","ko":"폐소공포증","ru":"клаустрофобия","ex":"Patients with claustrophobia prefer an open MRI.","exk":"폐소공포증이 있는 환자는 개방형 MRI를 선호한다.","d":"2026-09-16","m":[14,28]},{"id":"bore-size","t":"bore size","p":"n.","ko":"보어 크기(구경)","ru":"диаметр туннеля (апертура)","ex":"A 70 cm bore size makes patients more comfortable.","exk":"70cm 보어 크기는 환자를 더 편하게 해 준다.","d":"2026-09-16","m":[8,17]},{"id":"escalate","t":"escalate","p":"v.","ko":"확대되다, 상부에 보고하다","ru":"обостряться; передавать наверх","ex":"If the problem escalates, call me immediately.","exk":"문제가 커지면 즉시 전화해 주세요.","d":"2026-09-16","m":[15,24]},{"id":"prioritize","t":"prioritize","p":"v.","ko":"우선순위를 정하다","ru":"расставлять приоритеты","ex":"We need to prioritize the Kazakhstan tender.","exk":"카자흐스탄 입찰을 우선시해야 한다.","d":"2026-09-16","m":[11,21]},{"id":"delegate","t":"delegate","p":"v.","ko":"위임하다","ru":"делегировать","ex":"A good manager knows how to delegate.","exk":"좋은 관리자는 위임할 줄 안다.","d":"2026-09-16","m":[28,36]},{"id":"quarter-pounder","t":"quarter pounder","p":"n.","ko":"쿼터파운더(버거)","ru":"четвертьфунтовый бургер","ex":"He ordered a quarter pounder with cheese.","exk":"그는 치즈 쿼터파운더를 주문했다.","d":"2026-08-25","m":[13,28]},{"id":"low-intent-customer","t":"low-intent customer","p":"n.","ko":"구매 의향이 낮은 고객","ru":"клиент с низким намерением купить","ex":"Don't spend too much time on low-intent customers.","exk":"구매 의향이 낮은 고객에게 시간을 너무 쓰지 마라.","d":"2026-08-25","m":[29,49]},{"id":"crowded","t":"crowded","p":"adj.","ko":"붐비는","ru":"переполненный, людный","ex":"The metro is crowded in the morning.","exk":"아침에는 지하철이 붐빈다.","d":"2026-08-25","m":[13,20]},{"id":"window-shopper","t":"window shopper","p":"n.","ko":"아이쇼핑하는 사람","ru":"тот, кто ходит по магазинам «просто посмотреть»","ex":"Most visitors at the booth were window shoppers.","exk":"부스 방문객 대부분은 구경만 하는 사람들이었다.","d":"2026-08-25","m":[32,47]},{"id":"background","t":"background","p":"n.","ko":"배경, 경력","ru":"образование и опыт (бэкграунд)","ex":"He has a background in engineering.","exk":"그는 엔지니어링 경력을 가지고 있다.","d":"2026-08-25","m":[9,19]},{"id":"accommodation","t":"accommodation","p":"n.","ko":"숙소","ru":"жильё, размещение","ex":"The company pays for accommodation.","exk":"회사가 숙소 비용을 지불한다.","d":"2026-08-25","m":[21,34]},{"id":"socialize","t":"socialize","p":"v.","ko":"어울리다, 사교 활동을 하다","ru":"общаться, проводить время в компании","ex":"After the exhibition we socialized with the distributors.","exk":"전시회 후에 대리점들과 어울렸다.","d":"2026-08-25","m":[24,34]},{"id":"generation","t":"generation","p":"n.","ko":"세대","ru":"поколение","ex":"The new generation of detectors is lighter.","exk":"새로운 세대의 디텍터는 더 가볍다.","d":"2026-08-25","m":[8,18]},{"id":"annually","t":"annually","p":"adv.","ko":"매년, 연간","ru":"ежегодно","ex":"The exhibition is held annually in Dubai.","exk":"그 전시회는 매년 두바이에서 열린다.","d":"2026-08-25","m":[23,31]},{"id":"intent","t":"intent","p":"n.","ko":"의도, 의향","ru":"намерение","ex":"The client has a strong intent to buy.","exk":"고객은 구매 의향이 강하다.","d":"2026-08-25","m":[24,30]},{"id":"ethics","t":"ethics","p":"n.","ko":"윤리","ru":"этика","ex":"Business ethics matter in public tenders.","exk":"공공 입찰에서는 비즈니스 윤리가 중요하다.","d":"2026-08-25","m":[9,15]},{"id":"booth","t":"booth","p":"n.","ko":"부스","ru":"стенд (на выставке)","ex":"Visit our booth in Hall 3.","exk":"3홀에 있는 우리 부스를 방문하세요.","d":"2026-08-25","m":[10,15]},{"id":"shackburger","t":"ShackBurger","p":"n.","ko":"쉐이크쉑 버거","ru":"бургер ShackBurger","ex":"We grabbed a ShackBurger after the meeting.","exk":"회의 후에 쉑버거를 먹었다.","d":"2026-08-25","m":[13,24]},{"id":"set-up","t":"set up","p":"phr.v.","ko":"설치하다, 준비하다","ru":"устанавливать, организовывать","ex":"We set up the booth the day before the exhibition.","exk":"전시회 전날 부스를 설치했다.","d":"2026-08-25","m":[3,9]},{"id":"clean-up","t":"clean up","p":"phr.v.","ko":"치우다, 청소하다","ru":"убирать, наводить порядок","ex":"Let's clean up the meeting room.","exk":"회의실을 치우자.","d":"2026-08-20","m":[6,14]},{"id":"come-from","t":"come from","p":"phr.v.","ko":"~출신이다","ru":"быть родом из","ex":"I come from Korea, but I live in Kazakhstan.","exk":"나는 한국 출신이지만 카자흐스탄에 산다.","d":"2026-08-20","m":[2,11]},{"id":"quota","t":"quota","p":"n.","ko":"할당량","ru":"квота, план","ex":"I need to meet my sales quota this month.","exk":"이번 달 판매 할당량을 채워야 한다.","d":"2026-08-20","m":[24,29]},{"id":"persuade","t":"persuade","p":"v.","ko":"설득하다","ru":"убеждать","ex":"I persuaded the chief doctor to see a demo.","exk":"나는 원장을 설득해 시연을 보게 했다.","d":"2026-08-20","m":[2,11]},{"id":"wake-up","t":"wake up","p":"phr.v.","ko":"깨다, 일어나다","ru":"просыпаться","ex":"I wake up at 6 every day.","exk":"나는 매일 6시에 깬다.","d":"2026-08-20","m":[2,9]},{"id":"features","t":"features","p":"n.","ko":"특징, 기능","ru":"особенности, функции","ex":"The main features are speed and low dose.","exk":"주요 기능은 속도와 저선량이다.","d":"2026-08-20","m":[9,17]},{"id":"competitive-price","t":"competitive price","p":"n.","ko":"경쟁력 있는 가격","ru":"конкурентоспособная цена","ex":"We offer a competitive price with a long warranty.","exk":"우리는 긴 보증과 함께 경쟁력 있는 가격을 제공한다.","d":"2026-08-20","m":[11,28]},{"id":"prospect","t":"prospect","p":"n.","ko":"잠재 고객","ru":"потенциальный клиент","ex":"We met five new prospects at the exhibition.","exk":"전시회에서 새 잠재 고객 다섯 명을 만났다.","d":"2026-08-20","m":[16,25]},{"id":"lead","t":"lead","p":"n.","ko":"리드(잠재 고객 정보)","ru":"лид, потенциальный клиент","ex":"The website generated ten new leads.","exk":"웹사이트로 새 리드 10건이 생겼다.","d":"2026-08-20","m":[30,35]},{"id":"quotation","t":"quotation","p":"n.","ko":"견적(서)","ru":"коммерческое предложение, расценка","ex":"Please send us a quotation for two units.","exk":"2대에 대한 견적서를 보내 주세요.","d":"2026-08-20","m":[17,26]},{"id":"inquiry","t":"inquiry","p":"n.","ko":"문의","ru":"запрос","ex":"We received an inquiry from Uzbekistan.","exk":"우즈베키스탄에서 문의를 받았다.","d":"2026-08-20","m":[15,22]},{"id":"wash-up","t":"wash up","p":"phr.v.","ko":"설거지하다","ru":"мыть посуду","ex":"I'll wash up after dinner.","exk":"저녁 먹고 설거지할게.","d":"2026-08-20","m":[5,12]},{"id":"get-up","t":"get up","p":"phr.v.","ko":"일어나다","ru":"вставать","ex":"I get up at 5 a.m. on travel days.","exk":"출장 가는 날엔 새벽 5시에 일어난다.","d":"2026-08-20","m":[2,8]},{"id":"put-on","t":"put on","p":"phr.v.","ko":"입다, 착용하다","ru":"надевать","ex":"Put on your coat, it's cold.","exk":"추우니 코트를 입어.","d":"2026-08-20","m":[0,6]},{"id":"sit-down","t":"sit down","p":"phr.v.","ko":"앉다","ru":"садиться","ex":"Please sit down and have some tea.","exk":"앉아서 차 좀 드세요.","d":"2026-08-20","m":[7,15]},{"id":"close-a-deal","t":"close a deal","p":"phr.","ko":"거래를 성사시키다","ru":"закрыть сделку","ex":"We hope to close a deal before the end of the year.","exk":"연말 전에 거래를 성사시키길 바란다.","d":"2026-08-20","m":[11,23]},{"id":"demonstration","t":"demonstration","p":"n.","ko":"시연","ru":"демонстрация","ex":"The demonstration impressed the radiologists.","exk":"시연은 영상의학과 의사들에게 깊은 인상을 남겼다.","d":"2026-08-20","m":[4,17]},{"id":"approach","t":"approach","p":"n.","ko":"접근법","ru":"подход","ex":"We need a different approach for government hospitals.","exk":"공공병원에는 다른 접근법이 필요하다.","d":"2026-08-20","m":[20,28]},{"id":"warranty","t":"warranty","p":"n.","ko":"보증(기간)","ru":"гарантия","ex":"The system comes with a two-year warranty.","exk":"시스템은 2년 보증이 제공된다.","d":"2026-08-20","m":[33,41]},{"id":"generate-new-leads","t":"generate new leads","p":"phr.","ko":"새로운 잠재 고객을 발굴하다","ru":"привлекать новых клиентов","ex":"Exhibitions help us generate new leads.","exk":"전시회는 새로운 잠재 고객 발굴에 도움이 된다.","d":"2026-08-20","m":[20,38]},{"id":"generate","t":"generate","p":"v.","ko":"만들어 내다, 창출하다","ru":"генерировать, создавать","ex":"The new model will generate more revenue.","exk":"새 모델은 더 많은 매출을 창출할 것이다.","d":"2026-08-20","m":[19,27]},{"id":"diagnostic-tool","t":"diagnostic tool","p":"n.","ko":"진단 도구","ru":"диагностический инструмент","ex":"The engineer used a diagnostic tool to find the error.","exk":"엔지니어는 진단 도구로 오류를 찾았다.","d":"2026-08-20","m":[20,35]},{"id":"recommend","t":"recommend","p":"v.","ko":"추천하다","ru":"рекомендовать","ex":"I recommend this hotel near the hospital.","exk":"병원 근처의 이 호텔을 추천합니다.","d":"2026-08-20","m":[2,11]},{"id":"resolve","t":"resolve","p":"v.","ko":"해결하다","ru":"решать, урегулировать","ex":"We resolved the issue within 24 hours.","exk":"우리는 24시간 안에 문제를 해결했다.","d":"2026-08-20","m":[3,11]},{"id":"competitive","t":"competitive","p":"adj.","ko":"경쟁력 있는","ru":"конкурентоспособный","ex":"Our price is competitive in the CIS market.","exk":"우리 가격은 CIS 시장에서 경쟁력이 있다.","d":"2026-08-20","m":[13,24]},{"id":"go-out","t":"go out","p":"phr.v.","ko":"외출하다, 나가다","ru":"выходить (из дома)","ex":"Let's go out for dinner tonight.","exk":"오늘 저녁에 외식하러 나가자.","d":"2026-08-20","m":[6,12]},{"id":"commute","t":"commute","p":"n.","ko":"통근","ru":"дорога на работу","ex":"My commute takes 40 minutes.","exk":"출근하는 데 40분 걸린다.","d":"2026-08-13","m":[3,10]},{"id":"improve","t":"improve","p":"v.","ko":"개선하다, 향상시키다","ru":"улучшать","ex":"I want to improve my English for negotiations.","exk":"협상을 위해 영어 실력을 향상시키고 싶다.","d":"2026-08-13","m":[10,17]},{"id":"language","t":"language","p":"n.","ko":"언어","ru":"язык","ex":"English is the language of business.","exk":"영어는 비즈니스의 언어다.","d":"2025-10-05","m":[15,23]}];
+</script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const DAY = 864e5, IV = [0, 0, 1, 3, 7, 16, 35], KEY = 'word-sprint-v1';
+const byId = Object.fromEntries(DATA.map(w => [w.id, w]));
+let P = {};
+try { P = JSON.parse(localStorage.getItem(KEY) || '{}') || {} } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(P)) } catch (e) {} push() };
+
+/* ---------- cloud sync: one private doc per person, merged per word by last review time ---------- */
+let ref = null, ready = false, tmr = 0, busy = Promise.resolve();
+function merge(r) {
+  r = r || {};
+  for (const [id, s] of Object.entries(r)) { const l = P[id]; if (s && (!l || (s.last || 0) > (l.last || 0))) P[id] = s }
+  return Object.keys(P).some(id => !r[id] || (P[id].last || 0) > (r[id].last || 0));
+}
+function push() {
+  if (!ref || !ready) return;
+  clearTimeout(tmr);
+  tmr = setTimeout(() => { const data = {p: JSON.parse(JSON.stringify(P)), at: Date.now()}; busy = busy.then(() => ref.set(data)).catch(() => {}) }, 700);
+}
+(async () => {
+  try {
+    const db = await window.claude?.use?.('db'), user = await window.claude?.use?.('user');
+    if (!db || !user) return;
+    const uid = await user.id(); if (!uid) return;
+    ref = db.doc('data/users/' + uid + '/progress');
+    ref.onSnapshot(snap => {
+      if (snap.metadata?.fromCache) { if (snap.exists) merge(snap.data().p); return }
+      const newer = merge(snap.exists ? snap.data().p : {});
+      try { localStorage.setItem(KEY, JSON.stringify(P)) } catch (e) {}
+      ready = true;
+      if (newer) push();
+      if (view !== 'study' && view !== 'quiz') render();
+    }, () => {});
+  } catch (e) {}
+})();
+
+/* ---------- helpers ---------- */
+const st = w => P[w.id] || {box: 0, due: 0, last: 0, wrong: 0};
+const status = w => { const b = st(w).box; return b === 0 ? 'new' : b >= 4 ? 'known' : 'learn' };
+const LBL = {new: 'Новое', learn: 'Учу', known: 'Выучено'};
+const COL = {new: 'var(--mute)', learn: 'var(--pink)', known: 'var(--green)'};
+const months = ['янв', 'фев', 'мар', 'апр', 'мая', 'июн', 'июл', 'авг', 'сен', 'окт', 'ноя', 'дек'];
+const fmt = d => { const [y, m, dd] = d.split('-').map(Number); return dd + ' ' + months[m - 1] + (y < 2026 ? ' ' + y : '') };
+const dates = [...new Set(DATA.map(w => w.d))].sort().reverse();
+const num = n => n.toLocaleString('ru-RU');
+const pl = (n, f) => { const a = n % 10, b = n % 100; return f[a === 1 && b !== 11 ? 0 : a >= 2 && a <= 4 && (b < 10 || b >= 20) ? 1 : 2] };
+const ago = t => { const m = Math.floor((Date.now() - t) / 6e4); return m < 1 ? 'только что' : m < 60 ? m + ' мин назад' : m < 1440 ? Math.floor(m / 60) + ' ч назад' : Math.floor(m / 1440) + ' дн. назад' };
+const counts = ws => { const c = {new: 0, learn: 0, known: 0}; ws.forEach(w => c[status(w)]++); return c };
+const reviews = () => DATA.reduce((a, w) => { const s = st(w); return a + (s.n || (s.last ? 1 : 0)) }, 0);
+const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]] } return a };
+const CHEV = '<svg class="ic" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>';
+const SPARK = '<svg viewBox="0 0 24 24"><path d="M12 2.5l2.2 6.3 6.3 2.2-6.3 2.2L12 19.5l-2.2-6.3L3.5 11l6.3-2.2z" fill="currentColor"/><path d="M19 15.5l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9z" fill="currentColor"/></svg>';
+const ALARM = '<svg viewBox="0 0 48 48"><path d="M7 14a8 8 0 0 1 10-6M41 14a8 8 0 0 0-10-6" stroke="#ff3d71" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="24" cy="27" r="16" fill="#ff3d71"/><circle cx="24" cy="27" r="12" fill="#fff"/><path d="M24 19.5v8l5 3" stroke="#ff3d71" stroke-width="3" fill="none" stroke-linecap="round"/></svg>';
+const SPEAK = '<svg viewBox="0 0 24 24"><rect x="3" y="9" width="2.2" height="6" rx="1.1"/><rect x="7.2" y="6" width="2.2" height="12" rx="1.1"/><rect x="11.4" y="3" width="2.2" height="18" rx="1.1"/><rect x="15.6" y="7" width="2.2" height="10" rx="1.1"/><rect x="19.8" y="10" width="2.2" height="4" rx="1.1"/></svg>';
+const EMPTY = '<svg viewBox="0 0 120 110"><rect x="20" y="20" width="62" height="80" rx="12" transform="rotate(-10 51 60)" fill="var(--line)"/><rect x="38" y="14" width="62" height="80" rx="12" fill="var(--soft)" stroke="var(--line)" stroke-width="2"/><text x="69" y="68" text-anchor="middle" font-size="40" font-weight="800" fill="var(--mute)" font-family="system-ui,sans-serif">?</text></svg>';
+
+let view = 'home', sideDeck = 'all', mineTab = 'learn', topTab = 'hard', S = null, Q = null, lock = false;
+let hideMeaning = true, autoSay = true;
+try { hideMeaning = localStorage.getItem(KEY + '-hide') !== '0'; autoSay = localStorage.getItem(KEY + '-say') !== '0' } catch (e) {}
+
+function say(text) {
+  try {
+    const s = window.speechSynthesis; if (!s) return;
+    s.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'en-US'; u.rate = .9;
+    const v = s.getVoices().find(v => /en[-_]US/i.test(v.lang) && /Samantha|Google|Natural|Aria|Jenny/i.test(v.name)) || s.getVoices().find(v => /^en/i.test(v.lang));
+    if (v) u.voice = v;
+    s.speak(u);
+  } catch (e) {}
+}
+const exHtml = (w, blank) => esc(w.ex.slice(0, w.m[0])) + (blank ? '<b>_____</b>' : '<b>' + esc(w.ex.slice(w.m[0], w.m[1])) + '</b>') + esc(w.ex.slice(w.m[1]));
+function confetti() {
+  if (still()) return;
+  const c = document.createElement('div'); c.className = 'confetti';
+  c.innerHTML = Array.from({length: 30}, (_, i) => `<i style="left:${Math.random() * 100}%;background:${['#ff3d71', '#20b765', '#3a78f2', '#ffc3d3'][i % 4]};animation-delay:${(Math.random() * .35).toFixed(2)}s;--x:${Math.round((Math.random() - .5) * 180)}px;--r:${Math.round(Math.random() * 720)}deg"></i>`).join('');
+  document.body.appendChild(c); setTimeout(() => c.remove(), 2400);
+}
+function countUp(el, n) {
+  const from = +el.dataset.v || 0; el.dataset.v = n;
+  if (still() || from === n) { el.textContent = num(n); return }
+  const t0 = performance.now();
+  const step = t => { const k = Math.min(1, (t - t0) / 800), e = 1 - (1 - k) ** 3; el.textContent = num(Math.round(from + (n - from) * e)); if (k < 1) requestAnimationFrame(step) };
+  requestAnimationFrame(step);
+}
+const card = (w, rank) => { const s = st(w), k = status(w);
+  return `<button class="wc" data-open="${esc(w.id)}"><span class="wimg"><img loading="lazy" src="img/${esc(w.id)}.webp" alt="">${rank ? `<i class="rank">${rank}</i>` : ''}</span><span class="badge">${esc(w.p)}</span><b>${esc(w.t)}</b><small class="ko">${esc(w.ko)}</small><span class="wst"><em style="color:${COL[k]}">${Math.round(s.box / 6 * 100)}%</em>${LBL[k]}</span></button>` };
+const rowHtml = (w, i, extra) => `<button class="row" style="--i:${Math.min(i, 14)}" data-open="${esc(w.id)}"><img loading="lazy" src="img/${esc(w.id)}.webp" alt=""><div><strong>${esc(w.t)}</strong><small class="ko">${esc(w.ko)}</small><small>${esc(w.ru)}</small>${extra ? `<small class="pk">${esc(extra)}</small>` : ''}</div><span class="dot" style="background:${COL[status(w)]}" title="${LBL[status(w)]}"></span></button>`;
+
+/* ---------- navigation ---------- */
+const TITLES = {decks: 'Колоды', mine: 'Мои слова', me: 'Профиль'};
+function go(v, focus) {
+  view = v;
+  for (const s of document.querySelectorAll('.view')) s.classList.toggle('on', s.id === v);
+  const full = v === 'study' || v === 'quiz';
+  $('hdr').classList.toggle('off', full || v === 'search');
+  $('hdr').classList.toggle('t', !!TITLES[v]);
+  $('htitle').textContent = TITLES[v] || '';
+  $('tabs').hidden = full;
+  for (const b of document.querySelectorAll('#tabs [data-tab]')) b.classList.toggle('on', b.dataset.tab === v);
+  $('totop').classList.remove('on');
+  render();
+  scrollTo(0, 0);
+  if (focus) setTimeout(() => $('q').focus(), 60);
+  snap();
+}
+function render() {
+  if (view === 'home') renderHome();
+  else if (view === 'decks') renderDecks();
+  else if (view === 'search') renderSearch();
+  else if (view === 'mine') renderMine();
+  else if (view === 'me') renderMe();
+  else if (view === 'study') renderCard();
+  else if (view === 'quiz') renderQ();
+}
+
+/* ---------- home ---------- */
+const hero = $('hero');
+function renderHome() {
+  const latest = dates[0], lw = DATA.filter(w => w.d === latest), now = Date.now();
+  if (!hero.children.length) {
+    hero.innerHTML = lw.map(w => `<button class="slide" data-open="${esc(w.id)}" aria-label="${esc(w.t)}"><img src="img/${esc(w.id)}.webp" alt=""><span class="spark">${SPARK}</span><span class="cap"><b>${esc(w.t)}</b><span class="ko">${esc(w.ko)}</span><small>${esc(w.ru)} · урок ${esc(fmt(w.d))}</small></span></button>`).join('');
+    $('dots').innerHTML = lw.map((w, i) => `<button data-dot="${i}" aria-label="Слово ${i + 1}"></button>`).join('');
+    setDot();
+  }
+  const due = DATA.filter(w => st(w).box > 0 && st(w).due <= now).length, hard = DATA.filter(w => st(w).wrong > 0 && st(w).box < 4).length;
+  const badge = (id, n) => { const e = $(id); e.textContent = n > 99 ? '99+' : n; e.hidden = !n };
+  badge('cDue', due); badge('cHard', hard);
+  const c = counts(DATA), n = reviews(), fresh = c.new;
+  const pct = Math.round(DATA.reduce((a, w) => a + st(w).box, 0) / (6 * DATA.length) * 100);
+  countUp($('nRev'), n);
+  const recent = DATA.filter(w => st(w).last).sort((a, b) => st(b).last - st(a).last).slice(0, 3);
+  $('goal').innerHTML = `<div class="gtop"><div class="gimg"><img src="img/negotiate.webp" alt=""><i>GOAL</i><span>${DATA.length} слов<br>с уроков</span></div>
+    <div class="ginfo"><p>Выучить все слова с ваших уроков</p><div class="gbig"><strong>${c.known}</strong><span>${pl(c.known, ['слово', 'слова', 'слов'])} выучено</span></div>
+    <div class="chips2"><span class="cb">Повторов ${num(n)}</span><span class="cp">Прогресс ${pct}%</span></div></div></div>
+    <div class="alarm">${ALARM}<div><b>${due ? 'К повтору: ' + due + ' ' + pl(due, ['карточка', 'карточки', 'карточек']) : 'Повторов на сегодня нет'}</b><small>Новых слов ждут: ${fresh}</small></div><button class="pbtn" data-act="study">Учить</button></div>
+    <div class="feed">${recent.length ? recent.map(feedRow).join('') : '<p class="empty">Здесь появятся ваши последние ответы</p>'}</div>`;
+  topRender();
+  const tri = [lw[1] || lw[0], lw[2] || lw[0], lw[0]];
+  $('fresh').innerHTML = `<button class="fresh" data-act="latest" aria-label="Учить урок ${esc(fmt(latest))}">${tri.map(w => `<img src="img/${esc(w.id)}.webp" alt="">`).join('')}</button>
+    <p class="meta">Урок ${esc(fmt(latest))} · ${lw.length} ${pl(lw.length, ['слово', 'слова', 'слов'])}</p>
+    <p class="fh">${esc(lw.slice(0, 3).map(w => w.t).join(', '))}${lw.length > 3 ? ' и ещё ' + (lw.length - 3) : ''}</p>
+    <div class="ai"><b>Кратко ${SPARK}</b><p>${lw.map(w => `${esc(w.t)} <span class="ko mute">${esc(w.ko)}</span>`).join(' · ')}</p></div>
+    <button class="obtn" data-act="latest">Учить этот урок ${CHEV}</button>`;
+  const box = $('lessons'), pos = [...box.querySelectorAll('.hs')].map(e => e.scrollLeft);
+  box.innerHTML = dates.map(d => { const ws = DATA.filter(w => w.d === d);
+    return `<section><div class="sh"><h2>Урок ${esc(fmt(d))}<small>${ws.length}</small></h2><button class="all" data-side="${esc(d)}">Все ${CHEV}</button></div><div class="hs">${ws.map(w => card(w)).join('')}</div></section>` }).join('');
+  box.querySelectorAll('.hs').forEach((e, i) => e.scrollLeft = pos[i] || 0);
+}
+const RES = {g: 'знаю', t: 'сомневаюсь', r: 'не знаю', qg: 'верно в тесте', qr: 'ошибка в тесте'};
+function feedRow(w) {
+  const s = st(w), cls = {g: 'g', t: 't', r: 'r', qg: 'g', qr: 'r'}[s.r] || (s.box >= 2 ? 'g' : 't');
+  return `<button class="frow" data-open="${esc(w.id)}"><span class="fic ${cls}"><i></i></span><span class="ft"><b>${esc(w.t)} — ${RES[s.r] || 'повторено'}</b><small><span class="ko">${esc(w.ko)}</span> · ${esc(ago(s.last))}</small></span><em>ур. ${s.box}</em></button>`;
+}
+function topRender() {
+  for (const b of document.querySelectorAll('#pills button')) b.classList.toggle('on', b.dataset.top === topTab);
+  const L = topTab === 'hard' ? DATA.filter(w => st(w).wrong > 0).sort((a, b) => st(b).wrong - st(a).wrong)
+    : topTab === 'new' ? DATA.filter(w => st(w).box === 0)
+    : DATA.filter(w => st(w).box >= 4).sort((a, b) => st(b).last - st(a).last);
+  const E = {hard: 'Ошибок пока нет. Слова, на которые вы ответите «Не знаю», появятся здесь.', new: 'Новых слов не осталось.', known: 'Выученных слов пока нет. Отмечайте «Знаю» — и они появятся здесь.'};
+  $('top').innerHTML = L.length ? L.slice(0, 10).map((w, i) => card(w, i + 1)).join('') : `<p class="empty">${E[topTab]}</p>`;
+}
+/* hero carousel */
+let heroHold = 0;
+const slideW = () => (hero.firstElementChild?.offsetWidth || 1) + 12;
+const curSlide = () => Math.round(hero.scrollLeft / slideW());
+function toSlide(i) { const n = hero.children.length; if (!n) return; i = (i + n) % n; hero.scrollTo({left: i * slideW(), behavior: still() ? 'auto' : 'smooth'}) }
+function setDot() { const i = curSlide(); $('dots').querySelectorAll('button').forEach((b, k) => b.classList.toggle('on', k === i)) }
+hero.addEventListener('scroll', () => requestAnimationFrame(setDot), {passive: true});
+hero.addEventListener('pointerdown', () => heroHold = Date.now());
+hero.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); heroHold = Date.now(); toSlide(curSlide() + 1) } if (e.key === 'ArrowLeft') { e.preventDefault(); heroHold = Date.now(); toSlide(curSlide() - 1) } });
+setInterval(() => { if (view === 'home' && !still() && Date.now() - heroHold > 8000 && document.visibilityState === 'visible' && !hero.matches(':hover') && scrollY < 400) toSlide(curSlide() + 1) }, 4500);
+addEventListener('scroll', () => $('totop').classList.toggle('on', view === 'home' && scrollY > 700), {passive: true});
+
+/* ---------- decks ---------- */
+function renderDecks() {
+  const list = [['all', 'Все слова', DATA.length], ...dates.map(d => [d, fmt(d), DATA.filter(w => w.d === d).length])];
+  $('side').innerHTML = `<div class="sl">${list.map(([k, l, n]) => `<button class="sd ${k === sideDeck ? 'on' : ''}" data-sd="${esc(k)}">${esc(l)}<small>${n}</small></button>`).join('')}</div>
+    <div class="slinks"><button data-act="deckStudy">Учить колоду</button><button data-act="deckQuiz">Тест <small>по колоде</small></button></div>`;
+  const ws = sideDeck === 'all' ? DATA : DATA.filter(w => w.d === sideDeck), c = counts(ws);
+  $('pane').innerHTML = `<button class="prow strong" data-act="deckStudy">Учить: ${sideDeck === 'all' ? 'все слова' : 'урок ' + esc(fmt(sideDeck))}<small>${c.known} из ${ws.length} выучено</small></button>`
+    + ws.map((w, i) => `<button class="prow" style="--i:${Math.min(i, 14)}" data-open="${esc(w.id)}">${esc(w.t)} <small class="ko">${esc(w.ko)}</small><i class="dot" style="background:${COL[status(w)]}"></i></button>`).join('');
+}
+
+/* ---------- search ---------- */
+function renderSearch() {
+  const t = $('q').value.trim().toLowerCase();
+  if (t) {
+    const ws = DATA.filter(w => [w.t, w.ko, w.ru].some(x => x.toLowerCase().includes(t)));
+    $('sres').innerHTML = ws.length ? `<div class="sh small"><h2>Найдено: ${ws.length}</h2></div><div class="rows">${ws.map((w, i) => rowHtml(w, i)).join('')}</div>` : '<p class="empty">Ничего не найдено</p>';
+    return;
+  }
+  const hard = DATA.filter(w => st(w).wrong > 0).sort((a, b) => st(b).wrong - st(a).wrong), useHard = hard.length >= 3;
+  const top = (useHard ? [...hard, ...DATA.filter(w => !hard.includes(w))] : DATA).slice(0, 10);
+  const recent = DATA.filter(w => st(w).last).sort((a, b) => st(b).last - st(a).last).slice(0, 10);
+  $('sres').innerHTML = `<div class="sh small"><h2>${useHard ? 'Частые ошибки' : 'Слова последних уроков'}</h2><small>${useHard ? 'по вашим ответам' : 'по дате урока'}</small></div>
+    <ol class="rank10">${top.map((w, i) => `<li><button data-open="${esc(w.id)}"><b class="${i < 3 ? 'hot' : ''}">${i + 1}</b><span>${esc(w.t)}</span></button></li>`).join('')}</ol>
+    <div class="sh small"><h2>Недавно повторённые</h2></div>
+    ${recent.length ? `<div class="hs">${recent.map(w => card(w)).join('')}</div>` : '<div class="skel"><i></i><i></i></div><p class="empty">Здесь появятся слова, которые вы повторяли</p>'}`;
+}
+$('q').addEventListener('input', () => { renderSearch(); snap() });
+$('q').addEventListener('keydown', e => { if (e.key === 'Enter') e.target.blur() });
+
+/* ---------- my words ---------- */
+function renderMine() {
+  const now = Date.now();
+  const learn = DATA.filter(w => status(w) === 'learn').sort((a, b) => st(a).due - st(b).due);
+  const known = DATA.filter(w => status(w) === 'known').sort((a, b) => st(b).last - st(a).last);
+  $('utabs').innerHTML = `<button data-mt="learn" class="${mineTab === 'learn' ? 'on' : ''}">Учу<small>${learn.length}</small></button><button data-mt="known" class="${mineTab === 'known' ? 'on' : ''}">Выучено<small>${known.length}</small></button>`;
+  const L = mineTab === 'learn' ? learn : known;
+  const next = w => { const d = Math.ceil((st(w).due - now) / DAY); return d <= 0 ? 'Повторить сегодня' : 'Повтор через ' + d + ' ' + pl(d, ['день', 'дня', 'дней']) };
+  $('mlist').innerHTML = L.length ? `<div class="rows">${L.map((w, i) => rowHtml(w, i, next(w))).join('')}</div>`
+    : `<div class="emptyst">${EMPTY}<p>${mineTab === 'learn' ? 'Слов в изучении пока нет.' : 'Выученных слов пока нет.'}</p><button class="tintbtn" data-act="study">Начать учить</button></div>`;
+}
+
+/* ---------- profile ---------- */
+function renderMe() {
+  const c = counts(DATA), hard = DATA.filter(w => st(w).wrong > 0 && st(w).box < 4).length;
+  $('syncTxt').textContent = ready ? 'Прогресс в облаке — общий для телефона и ПК' : 'Прогресс хранится на этом устройстве';
+  const C = {known: 'var(--green)', learn: 'var(--pink)', new: 'var(--line)'}, L = {known: 'выучено', learn: 'учу', new: 'новые'};
+  $('bar').innerHTML = ['known', 'learn', 'new'].map(k => `<i style="width:${c[k] / DATA.length * 100}%;background:${C[k]}"></i>`).join('');
+  $('legend').innerHTML = ['known', 'learn', 'new'].map(k => `<span><span class="ld" style="background:${C[k]}"></span><b>${c[k]}</b>${L[k]}</span>`).join('');
+  $('optHide').setAttribute('aria-checked', hideMeaning);
+  $('optSay').setAttribute('aria-checked', autoSay);
+  $('mHard').textContent = hard; $('mKnown').textContent = c.known; $('mDecks').textContent = dates.length;
+}
+$('optHide').addEventListener('click', () => { hideMeaning = !hideMeaning; try { localStorage.setItem(KEY + '-hide', hideMeaning ? '1' : '0') } catch (e) {} renderMe() });
+$('optSay').addEventListener('click', () => { autoSay = !autoSay; try { localStorage.setItem(KEY + '-say', autoSay ? '1' : '0') } catch (e) {} renderMe() });
+
+/* ---------- study ---------- */
+function buildQueue(mode, d) {
+  const now = Date.now(), ws = d && d !== 'all' ? DATA.filter(w => w.d === d) : DATA;
+  if (mode === 'hard') return ws.filter(w => st(w).wrong > 0 && st(w).box < 4).sort((a, b) => st(a).due - st(b).due).slice(0, 20);
+  if (mode === 'rand') return shuffle(ws).slice(0, 20);
+  const due = ws.filter(w => st(w).box > 0 && st(w).due <= now).sort((a, b) => st(a).due - st(b).due);
+  const fresh = ws.filter(w => st(w).box === 0);
+  if (mode === 'due') return due.slice(0, 20);
+  if (mode === 'new') return fresh.slice(0, 20);
+  const q = [...due, ...fresh];
+  if (mode === 'deck' && !q.length) return ws.slice().sort((a, b) => st(a).box - st(b).box).slice(0, 20);
+  return q.slice(0, 20);
+}
+const backTo = () => view === 'study' || view === 'quiz' ? (view === 'study' ? S?.from : Q?.from) || 'home' : view;
+function startStudy(mode = 'learn', d = 'all', ids) {
+  const from = backTo(), q = ids ? ids.map(id => byId[id]).filter(Boolean) : buildQueue(mode, d);
+  S = {q: q.map(w => w.id), i: 0, total: q.length, res: {r: 0, t: 0, g: 0}, open: ids ? true : !hideMeaning, mode, d, from, single: !!ids};
+  go('study');
+}
+const openWord = id => startStudy('one', 'all', [id]);
+function renderCard() {
+  const box = $('sBox');
+  if (!S) { S = {q: [], i: 0, total: 0, res: {r: 0, t: 0, g: 0}, from: 'home'} }
+  if (!S.q.length || S.i >= S.q.length) {
+    $('sCount').textContent = 'Готово'; $('sProg').style.width = '100%';
+    box.innerHTML = S.total ? `<div class="done"><h2>${S.single ? 'Готово' : 'Отлично!'}</h2><div class="dchips"><span class="g">Знаю ${S.res.g}</span><span class="t">Сомневаюсь ${S.res.t}</span><span class="r">Не знаю ${S.res.r}</span></div>
+      <div class="dact">${S.single ? '' : '<button class="pbtn" data-act="again">Ещё 20 карт</button>'}<button class="obtn" data-act="quiz">Пройти тест</button><button class="obtn" data-act="back">Назад</button></div></div>`
+      : `<div class="done"><h2>На сегодня всё</h2><p>Здесь нет карточек к повтору. Выберите другой урок или пройдите тест.</p><div class="dact"><button class="pbtn" data-act="quiz">Пройти тест</button><button class="obtn" data-act="back">Назад</button></div></div>`;
+    if (S.total > 1) confetti();
+    snap(); return;
+  }
+  const w = byId[S.q[S.i]], s = st(w), a = s.last ? ago(s.last) : null;
+  $('sCount').textContent = `${Math.min(S.i + 1, S.total)} / ${S.total}`;
+  $('sProg').style.width = Math.min(S.i, S.total) / S.total * 100 + '%';
+  box.innerHTML = `<div class="card ${S.open ? '' : 'hide'}">
+   <div class="pic"><img src="img/${esc(w.id)}.webp" alt=""><span class="tag">Урок ${esc(fmt(w.d))}</span><span class="pill ${a ? 'old' : ''}">${a ? 'Повторяли ' + esc(a) : 'Новое слово'}</span></div>
+   <div class="body">
+    <div class="wrow"><div class="word">${esc(w.t)}</div><button class="say" data-say="${esc(w.t)}" aria-label="Произношение">${SPEAK}</button></div>
+    <div class="reveal">
+     <div class="mean"><span class="pos">${esc(w.p)}</span><span class="ko">${esc(w.ko)}</span></div>
+     <div class="ru">${esc(w.ru)}</div>
+     <div class="hl"></div>
+     <div class="exrow"><div class="ex">${exHtml(w)}</div><button class="say" data-say="${esc(w.ex)}" aria-label="Прослушать пример">${SPEAK}</button></div>
+     <div class="exk ko">${esc(w.exk)}</div>
+    </div>
+    <button class="show" id="reveal">Показать значение · 뜻 보기</button>
+   </div></div>
+  <div class="rate">
+   <button class="r" data-r="r"><span class="c"><i></i></span>Не знаю</button>
+   <button class="t" data-r="t"><span class="c"><i></i></span>Сомневаюсь</button>
+   <button class="g" data-r="g"><span class="c"><i></i></span>Знаю</button>
+  </div>`;
+  snap();
+}
+$('sBox').addEventListener('click', e => {
+  const sp = e.target.closest('[data-say]'); if (sp) return say(sp.dataset.say);
+  if (e.target.closest('#reveal')) { S.open = true; $('sBox').querySelector('.card').classList.remove('hide'); if (autoSay) say(byId[S.q[S.i]].t); snap(); return }
+  const r = e.target.closest('[data-r]'); if (r) rate(r.dataset.r);
+});
+function rate(r) {
+  if (lock || !S || S.i >= S.q.length) return;
+  const id = S.q[S.i], s = {...st({id})}, now = Date.now();
+  if (r === 'r') { s.box = 1; s.due = now; s.wrong = (s.wrong || 0) + 1; if (!S.single) S.q.splice(Math.min(S.i + 4, S.q.length), 0, id) }
+  else if (r === 't') { s.box = Math.max(1, Math.min(s.box, 2)); s.due = now + DAY; if (!S.single && !S.q.slice(S.i + 1).includes(id)) S.q.splice(Math.min(S.i + 7, S.q.length), 0, id) }
+  else { s.box = Math.min(6, s.box + (s.box === 0 ? 3 : 1)); s.due = now + IV[s.box] * DAY }
+  s.last = now; s.n = (s.n || 0) + 1; s.r = r; P[id] = s; save();
+  S.res[r]++; S.i++; S.open = !hideMeaning;
+  S.total = Math.max(S.total, S.q.length);
+  const c = $('sBox').querySelector('.card');
+  if (c && !still()) { lock = true; c.classList.add('out-' + r); setTimeout(() => { lock = false; renderCard() }, 230) } else renderCard();
+}
+
+/* ---------- quiz ---------- */
+const RU_LEAK = new Set(['propaganda','sociology','claustrophobia','certification','specification','compensation','delegate','shackburger','quarter-pounder','domino-effect','authorization','carton','operational-efficiency','recommendation','recommend','diagnostic','diagnostic-tool','demonstration','alternative','alternative-proposal','competitive','competitive-price','competitor','regulatory','quota','lead','costume','compromise','defect','generate','ethics','credit-bureau','credit-application','credit-ceiling','prioritize','exotic','exotic-species','lenses','background','awarding-ceremony']);
+const KO_LEAK = new Set(['lenses','ferry','propaganda','carton','booth','feedback','domino-effect','comfort-food','quarter-pounder','shackburger','lead','after-sales-service','purchase-order']);
+const toks = s => s.toLowerCase().split(/[,;()\/]/).map(x => x.trim()).filter(x => x.length > 1);
+const clash = (a, b) => { const A = a.t.toLowerCase(), B = b.t.toLowerCase(); if (A.includes(B) || B.includes(A)) return true; const k = new Set([...toks(a.ko), ...toks(a.ru)]); return [...toks(b.ko), ...toks(b.ru)].some(x => k.has(x)) };
+function hintHtml(w) {
+  const k = !KO_LEAK.has(w.id), r = !RU_LEAK.has(w.id);
+  if (k) return `<h2 class="ko">${esc(w.ko)}</h2><div class="qru">${r ? esc(w.ru) : ''}</div>`;
+  if (r) return `<h2>${esc(w.ru)}</h2><div class="qru"></div>`;
+  return '<h2>Какое слово пропущено?</h2><div class="qru"></div>';
+}
+function startQuiz(d = 'all') {
+  const from = backTo(), pool0 = d !== 'all' ? DATA.filter(w => w.d === d) : DATA, pool = pool0.length >= 4 ? pool0 : DATA;
+  const items = shuffle(pool.slice().sort((a, b) => (st(a).box - st(b).box) || (Math.random() - .5)).slice(0, Math.min(14, pool.length))).slice(0, 10);
+  Q = {items: items.map(w => {
+    const ok = DATA.filter(x => x.id !== w.id && !clash(w, x));
+    const others = shuffle(ok.filter(x => x.p.split('/')[0] === w.p.split('/')[0]));
+    const opts = shuffle([w.id, ...(others.length >= 2 ? others : shuffle(ok)).slice(0, 2).map(x => x.id)]);
+    return {id: w.id, opts, pick: null};
+  }), i: 0, ok: 0, d, from};
+  go('quiz');
+}
+function renderQ() {
+  const box = $('qBox');
+  if (!Q) return startQuiz();
+  if (Q.i >= Q.items.length) {
+    $('qCount').textContent = 'Итог'; $('qProg').style.width = '100%';
+    if (Q.ok >= 7) confetti();
+    box.innerHTML = `<div class="q enter"><div class="hint">Результат теста</div><h2>${Q.ok} из ${Q.items.length}</h2><p class="hint">Ошибки попали в «Сложные» и вернутся на повтор.</p>
+     <button class="next on" data-act="quizAgain">Ещё тест</button><button class="obtn" data-act="qback">Назад</button></div>`;
+    snap(); return;
+  }
+  const it = Q.items[Q.i], w = byId[it.id];
+  $('qCount').textContent = `${Q.i + 1} / ${Q.items.length}`;
+  $('qProg').style.width = Q.i / Q.items.length * 100 + '%';
+  box.innerHTML = `<div class="q${it.pick == null ? ' enter' : ''}"><div class="hint">Выберите слово по значению · 뜻에 맞는 영단어를 선택하세요</div>
+   ${hintHtml(w)}<p>${exHtml(w, true)}</p>
+   ${it.opts.map((id, k) => { const o = byId[id]; const cls = it.pick == null ? '' : id === it.id ? 'ok' : id === it.pick ? 'no' : '';
+     return `<button class="ch ${cls}" data-o="${esc(id)}" ${it.pick != null ? 'disabled' : ''}><span>${'ABC'[k]}</span><em>${esc(o.t)}</em></button>` }).join('')}
+   <button class="next ${it.pick != null ? 'on' : ''}" id="qNext">Дальше</button></div>`;
+  snap();
+}
+$('qBox').addEventListener('click', e => {
+  if (e.target.closest('#qNext')) { Q.i++; renderQ(); return }
+  const b = e.target.closest('[data-o]'); if (!b || b.disabled) return;
+  const it = Q.items[Q.i]; it.pick = b.dataset.o;
+  const s = {...st({id: it.id})}, now = Date.now(), right = it.pick === it.id;
+  if (right) { Q.ok++; if (s.box === 0) { s.box = 2; s.due = now + DAY } else if (s.due <= now) { s.box = Math.min(6, s.box + 1); s.due = now + IV[s.box] * DAY } }
+  else { s.box = 1; s.due = now; s.wrong = (s.wrong || 0) + 1 }
+  s.last = now; s.n = (s.n || 0) + 1; s.r = right ? 'qg' : 'qr'; P[it.id] = s; save();
+  if (autoSay) say(byId[it.id].t);
+  renderQ();
+});
+
+/* ---------- one click handler for the rest ---------- */
+const ACT = {
+  study: () => startStudy('learn'), due: () => startStudy('due'), hard: () => startStudy('hard'), new: () => startStudy('new'), rand: () => startStudy('rand'),
+  latest: () => startStudy('deck', dates[0]), deckStudy: () => startStudy('deck', sideDeck), again: () => startStudy(S.mode === 'one' ? 'learn' : S.mode, S.d),
+  quiz: () => startQuiz('all'), deckQuiz: () => startQuiz(sideDeck), quizAgain: () => startQuiz(Q?.d || 'all'),
+  back: () => go(S?.from || 'home'), qback: () => go(Q?.from || 'home'),
+  decks: () => go('decks'), words: () => go('search', true), search: () => go('search', true), stats: () => go('me'), home: () => go('home'),
+  known: () => { mineTab = 'known'; go('mine') },
+  totop: () => scrollTo({top: 0, behavior: still() ? 'auto' : 'smooth'})
+};
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-open],[data-act],[data-side],[data-sd],[data-mt],[data-top],[data-tab],[data-dot]');
+  if (!el) return;
+  const d = el.dataset;
+  if (d.open) return openWord(d.open);
+  if (d.tab) return go(d.tab, d.tab === 'search');
+  if (d.side) { sideDeck = d.side; return go('decks') }
+  if (d.sd) { sideDeck = d.sd; renderDecks(); snap(); return }
+  if (d.mt) { mineTab = d.mt; renderMine(); snap(); return }
+  if (d.top) { topTab = d.top; topRender(); $('top').scrollLeft = 0; snap(); return }
+  if (d.dot) { heroHold = Date.now(); return toSlide(+d.dot) }
+  if (d.act && ACT[d.act]) ACT[d.act]();
+});
+
+/* ---------- keep place across page reloads ---------- */
+function snap() { window.claude?.hot?.snapshot?.(() => ({v: view, sideDeck, mineTab, topTab, S, Q, q: $('q').value})) }
+function start(d) {
+  d = d || {};
+  if (typeof d.sideDeck === 'string') sideDeck = d.sideDeck;
+  if (d.mineTab === 'learn' || d.mineTab === 'known') mineTab = d.mineTab;
+  if (['hard', 'new', 'known'].includes(d.topTab)) topTab = d.topTab;
+  if (typeof d.q === 'string') $('q').value = d.q;
+  if (d.v === 'study' && d.S) { S = d.S; return go('study') }
+  if (d.v === 'quiz' && d.Q) { Q = d.Q; return go('quiz') }
+  go(['home', 'decks', 'search', 'mine', 'me'].includes(d.v) ? d.v : 'home');
+}
+window.speechSynthesis?.getVoices();
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+}
+</script>
+</body>
+</html>
