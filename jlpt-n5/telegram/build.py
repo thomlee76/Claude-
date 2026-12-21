@@ -14,7 +14,11 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 ROOT = Path(__file__).resolve().parent
-PER_DAY, DAYS = 8, 63   # DAYS는 load_words()에서 단어 수로 다시 계산
+import os
+PER_DAY = int(os.environ.get("JLPT_PER_DAY", "8"))   # 8: 기존(2장/일), 4: 하루 4단어(1장/일)
+DAYS = 63   # load_words()에서 단어 수로 다시 계산
+SUF = "" if PER_DAY == 8 else str(PER_DAY)          # 4단어 모드 결과: collages4/, messages4/
+NW = 2 if PER_DAY == 8 else 3                       # 파일 번호 자리수 (day09 / day009)
 START = "2026-11-23"  # DAY 1
 STYLE = ("Cinematic Japanese anime illustration, film still quality. {scene}. "
          "Highly detailed hand-painted background, dramatic lighting, rich saturated colors. "
@@ -258,7 +262,7 @@ def collage(words, n, part, parts, title):
     H = head_h + GAP + sum(h + GAP for h in row_h) - GAP + 44
     canvas = Image.new("RGB", (W, H), hexc(C["bg"]))
     d = ImageDraw.Draw(canvas)
-    tag = f"JLPT N5  ·  DAY {n}  ·  {part}/{parts}"
+    tag = f"JLPT N5  ·  DAY {n}  ·  {part}/{parts}" if parts > 1 else f"JLPT N5  ·  DAY {n} / {DAYS}"
     d.text(((W - tw(d, tag, ftag)) / 2, 40), tag, font=ftag, fill=C["tag"])
     d.text(((W - tw(d, title, ftitle)) / 2, 40 + 32), title, font=ftitle, fill=C["title"])
     y = head_h + GAP
@@ -292,7 +296,7 @@ def message(rows, n):
     out = [f"📚 <b>JLPT N5 오늘의 단어</b>", f"DAY {n} / {DAYS} · {day_title(ws)} · {len(ws)}단어", ""]
     for k, w in enumerate(ws, (n - 1) * PER_DAY + 1):
         head = f"<b>{k}. {w['word']}</b>"
-        if w["reading"]:
+        if w["reading"] and w["reading"] != w["word"]:
             head += f" ({w['reading']})"
         out.append(f"{head} — {w['ko']}")
         jp, ko = w["ex"][0]          # 텍스트에는 예문 1개만 (그림에는 2개)
@@ -308,7 +312,7 @@ def message(rows, n):
     caps = []
     for part in range(1, parts + 1):
         part_ws = ws[(part - 1) * 4: part * 4]
-        caps.append(f"🇯🇵 <b>JLPT N5 · DAY {n}</b> ({part}/{parts})\n" + " · ".join(w["word"] for w in part_ws))
+        caps.append(f"🇯🇵 <b>JLPT N5 · DAY {n}</b>" + (f" ({part}/{parts})" if parts > 1 else "") + "\n" + " · ".join(w["word"] for w in part_ws))
     return {"day": n, "caption1": caps[0], "caption2": caps[1] if parts > 1 else "", "text": "\n".join(out)}
 
 def main():
@@ -319,8 +323,8 @@ def main():
             print(f"{r['id']}\t{'OK' if pic_path(r['id']) else 'MISSING'}\t{STYLE.format(scene=r['scene'])}")
         return
     days = [int(a) for a in sys.argv[2:]] or range(1, DAYS + 1)
-    (ROOT / "collages").mkdir(exist_ok=True)
-    (ROOT / "messages").mkdir(exist_ok=True)
+    (ROOT / f"collages{SUF}").mkdir(exist_ok=True)
+    (ROOT / f"messages{SUF}").mkdir(exist_ok=True)
     for n in days:
         ws = day_words(rows, n)
         missing = [w["id"] for w in ws if not pic_path(w["id"])]
@@ -331,9 +335,9 @@ def main():
         parts = -(-len(ws) // 4)
         for part in range(1, parts + 1):
             img = collage(ws[(part - 1) * 4: part * 4], n, part, parts, title)
-            img.save(ROOT / "collages" / f"day{n:02d}-{part}.png", optimize=True)
+            img.save(ROOT / f"collages{SUF}" / (f"day{n:0{NW}d}-{part}.png" if parts > 1 else f"day{n:0{NW}d}.png"), optimize=True)
         msg = message(rows, n)
-        (ROOT / "messages" / f"day{n:02d}.json").write_text(json.dumps(msg, ensure_ascii=False, indent=1), encoding="utf-8")
+        (ROOT / f"messages{SUF}" / f"day{n:0{NW}d}.json").write_text(json.dumps(msg, ensure_ascii=False, indent=1), encoding="utf-8")
         print(f"DAY {n}: ok ({title}), text {len(msg['text'])} chars")
 
 if __name__ == "__main__":
