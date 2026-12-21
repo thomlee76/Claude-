@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F7F4EA">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="다루마 N5">
+<title>다루마 N5 단어</title>
+<meta name="description" content="JLPT N5 단어 500개를 그림 카드로 외우는 앱. 카드 읽기 → 떠올리기 → 복습 주기.">
+<style>
+:root{
+ --bg:#F7F4EA; --bg2:#F1EEE2; --card:#FFFEF8; --line:#D6DAD3; --ink:#1F2A22; --muted:#6E7A70; --soft:#ECEADF;
+ --g:#1B8250; --gd:#136339; --gl:#DCEFE3; --red:#DB6B58; --redd:#A8402F; --gold:#C9A545;
+ --st:env(safe-area-inset-top,0px); --sb:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{background:var(--bg)}
+body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic",sans-serif;
+ color:var(--ink);background:linear-gradient(180deg,var(--bg),var(--bg2));background-attachment:fixed;line-height:1.45;-webkit-text-size-adjust:100%;min-height:100dvh}
+[lang=ja]{font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic","Meiryo",sans-serif}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+button:focus-visible{outline:3px solid var(--g);outline-offset:3px}
+#app{max-width:520px;margin:0 auto;padding:calc(var(--st) + 14px) 16px calc(var(--sb) + 96px);min-height:100dvh}
+#app.flow{padding-bottom:calc(var(--sb) + 18px);display:flex;flex-direction:column;height:100dvh;min-height:0}
+h1{font-size:25px;font-weight:800;letter-spacing:-.03em}
+h2{font-size:18px;font-weight:800;letter-spacing:-.02em;margin:26px 0 10px}
+h2 small{font-size:13px;font-weight:600;color:var(--muted);margin-left:6px}
+.sp{flex:1}
+
+/* 공통 부품: 눌리는 느낌의 카드와 버튼 */
+.pbtn{display:block;width:100%;background:var(--g);color:#fff;font-weight:800;font-size:18px;letter-spacing:-.01em;border-radius:22px;padding:17px 16px;box-shadow:0 6px 0 var(--gd);transition:transform .06s,box-shadow .06s}
+.pbtn:active{transform:translateY(4px);box-shadow:0 2px 0 var(--gd)}
+.pbtn:disabled{opacity:.4}
+.pbtn.ghost{background:var(--card);color:var(--ink);box-shadow:0 6px 0 var(--line);border:2px solid var(--line)}
+.foot{margin-top:auto;padding-top:14px;padding-bottom:6px;flex:none}
+.top{display:flex;align-items:center;gap:12px;height:44px;margin-bottom:10px}
+.back{width:36px;height:40px;display:grid;place-items:center;color:var(--g);flex:none}
+.back[hidden]{visibility:hidden;display:grid}
+.track{position:relative;flex:1;height:12px;background:var(--line);border-radius:99px}
+.track i{position:absolute;left:0;top:0;bottom:0;background:var(--g);border-radius:99px;transition:width .3s;min-width:12px}
+.track b{position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:var(--line);border:3px solid var(--bg);display:grid;place-items:center;color:#fff}
+.track b.on{background:var(--g)}
+.goal{width:34px;height:34px;flex:none;color:var(--gold)}
+.say{display:flex;align-items:center;gap:8px;margin-bottom:14px}
+.say img{width:96px;height:96px;object-fit:contain;flex:none}
+.bub{position:relative;flex:1;background:var(--card);border:2px solid var(--line);border-radius:26px;padding:18px 20px;font-size:18.5px;font-weight:650;letter-spacing:-.02em;min-height:84px;display:flex;align-items:center;word-break:keep-all}
+.bub::before{content:"";position:absolute;left:-9px;top:50%;width:14px;height:14px;margin-top:-7px;background:var(--card);border-left:2px solid var(--line);border-bottom:2px solid var(--line);transform:rotate(45deg)}
+
+/* 온보딩 */
+.opts{display:grid;gap:10px;grid-template-columns:minmax(0,1fr);align-content:start;flex:1;min-height:0;overflow:auto;padding:0 2px 8px;margin:0 -2px}
+.opt{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:22px;padding:13px 18px;font-size:16.5px;font-weight:650;box-shadow:0 5px 0 var(--line);word-break:keep-all}
+.opt svg{flex:none;color:var(--g)}
+.opt.on{border-color:var(--g);box-shadow:0 5px 0 var(--g);background:var(--gl)}
+.bars{display:flex;align-items:flex-end;gap:3px;height:26px;flex:none}
+.bars i{width:7px;border-radius:3px;background:var(--gl)}
+.bars i.f{background:var(--g)}
+.mins{text-align:center;margin-top:46px}
+.mins .big{font-size:60px;font-weight:800;letter-spacing:-.04em}
+.mins input{width:100%;margin:30px 0 6px;accent-color:var(--g);height:28px}
+.mins .tk{display:flex;justify-content:space-between;font-weight:700;font-size:17px;padding:0 4px}
+.mins p{font-size:19px;font-weight:750;margin-top:36px;letter-spacing:-.02em}
+.mins p b{color:var(--g)}
+.center{flex:1;min-height:0;overflow:auto;display:grid;place-items:center;align-content:center;text-align:center;gap:20px}
+.center img{width:200px;height:200px;object-fit:contain}
+.center .t{font-size:23px;font-weight:750;letter-spacing:-.03em;line-height:1.35}
+.center .s{font-size:17px;color:var(--muted);margin-top:-8px}
+
+/* 카드 */
+.wcard{flex:1;background:var(--card);border:2px solid var(--line);border-radius:28px;box-shadow:0 6px 0 var(--line);padding:14px 18px 18px;display:flex;flex-direction:column;align-items:center;text-align:center;min-height:0;overflow:auto}
+.wcard .lab{font-size:13.5px;font-weight:700;color:var(--muted)}
+.wcard .pic{height:min(29dvh,250px);max-width:100%;aspect-ratio:8/7;border-radius:20px;overflow:hidden;margin:10px 0 12px;background:var(--soft);flex:none}
+.wcard .pic img{width:100%;height:100%;object-fit:cover;display:block}
+.jw{font-size:42px;font-weight:800;line-height:1.2;word-break:keep-all}
+.jw.m{font-size:36px}.jw.l{font-size:26px}
+.rd{display:flex;align-items:center;justify-content:center;gap:10px;font-size:20px;color:var(--muted);font-weight:600;margin-top:2px}
+.spk{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:var(--g);flex:none}
+.mn{font-size:21px;font-weight:800;margin-top:4px;letter-spacing:-.02em}
+.ex{margin-top:12px;padding-top:12px;border-top:2px dashed var(--line);width:100%}
+.ex .j{font-size:18px;font-weight:600;line-height:2}
+.ex .k{font-size:14.5px;color:var(--muted)}
+ruby rt{font-size:10px;color:var(--muted);font-weight:500}
+.tip{margin-top:auto;padding-top:12px;width:100%}
+.tip div{background:var(--soft);border-radius:16px;padding:10px 14px;font-size:14.5px;line-height:1.9;color:#3F4B42}
+.tip b{display:inline-block;background:var(--g);color:#fff;font-size:10.5px;font-weight:800;border-radius:6px;padding:0 6px;line-height:1.7;margin-right:6px;vertical-align:1px}
+.wcard.front{justify-content:center;cursor:pointer;min-height:300px}
+.wcard.front .jw{font-size:58px}.wcard.front .jw.m{font-size:44px}.wcard.front .jw.l{font-size:30px}
+.wcard.front .spk{margin-top:14px;width:52px;height:52px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:14px 0 6px;flex:none}
+.tb{border-radius:22px;padding:11px 4px 12px;font-weight:800;font-size:15.5px;display:grid;justify-items:center;gap:2px;transition:transform .06s,box-shadow .06s}
+.tb:active{transform:translateY(4px)}
+.tb.no{background:var(--red);color:#fff;box-shadow:0 6px 0 var(--redd)}
+.tb.fl{background:var(--card);border:2px solid var(--line);box-shadow:0 6px 0 var(--line)}
+.tb.fl svg{color:var(--gold)}
+.tb.ok{background:var(--g);color:#fff;box-shadow:0 6px 0 var(--gd)}
+
+/* 완료 */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:100%;margin-top:10px}
+.st{position:relative;background:var(--card);border:2px solid var(--line);border-radius:24px;box-shadow:0 5px 0 var(--line);padding:30px 8px 16px}
+.st i{position:absolute;top:-20px;left:50%;margin-left:-20px;width:40px;height:40px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;border:3px solid var(--bg)}
+.st b{display:block;font-size:38px;font-weight:800;letter-spacing:-.03em;line-height:1.1}
+.st span{font-size:14.5px;color:var(--muted);font-weight:650}
+.stamp{display:flex;align-items:center;gap:14px;background:var(--card);border:2px solid var(--g);border-radius:24px;box-shadow:0 6px 0 var(--g);padding:14px 18px;width:100%;text-align:left}
+.stamp img{width:62px;height:62px;object-fit:contain}
+.stamp small{display:block;color:var(--g);font-weight:800;font-size:14px}
+.stamp b{font-size:26px;font-weight:800;letter-spacing:-.02em}
+.chk{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:320px}
+.chk i{width:38px;height:48px;border-radius:10px;background:var(--g);box-shadow:0 4px 0 var(--gd);display:grid;place-items:center;color:#fff}
+.chk i:nth-child(odd){transform:rotate(-3deg)}.chk i:nth-child(even){transform:rotate(2deg)}
+
+/* 홈 */
+.chips{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:4px 0 14px}
+.chip{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:9px 6px;text-align:center}
+.chip b{display:block;font-size:21px;font-weight:800;letter-spacing:-.02em}
+.chip span{font-size:12px;color:var(--muted);font-weight:650}
+.cta .n{display:block;font-size:13px;font-weight:650;opacity:.85}
+.gap{height:12px}
+.prog{margin-top:16px;font-size:13.5px;font-weight:700;color:var(--muted);display:flex;justify-content:space-between}
+.pbar{height:10px;background:var(--line);border-radius:99px;margin-top:6px;overflow:hidden}
+.pbar i{display:block;height:100%;background:var(--g);border-radius:99px}
+.days{display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
+.day{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:20px;box-shadow:0 4px 0 var(--line);padding:9px 12px 9px 9px}
+.day .th{width:54px;height:54px;border-radius:13px;overflow:hidden;flex:none;background:var(--soft)}
+.day .th img{width:100%;height:100%;object-fit:cover;display:block}
+.day .mid{min-width:0;flex:1}
+.day .dn{font-size:11px;font-weight:800;letter-spacing:.05em;color:var(--g)}
+.day .tt{font-weight:750;font-size:15.5px;letter-spacing:-.02em}
+.day .pv{font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.day .bd{font-size:12px;font-weight:800;border-radius:99px;padding:4px 10px;flex:none;background:var(--soft);color:var(--muted)}
+.day.done .bd{background:var(--g);color:#fff}
+.day.cur{border-color:var(--g);box-shadow:0 4px 0 var(--g)}
+.day.cur .bd{background:var(--gl);color:var(--gd)}
+
+/* 단어장·설정 */
+.search{width:100%;padding:13px 16px;border-radius:18px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:16px;margin:12px 0 0}
+.wl{display:grid;gap:7px;grid-template-columns:minmax(0,1fr)}
+.wi{display:flex;align-items:center;gap:12px;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:8px 12px;width:100%;text-align:left}
+.wi .th{width:42px;height:42px;border-radius:10px;overflow:hidden;flex:none;background:var(--soft)}
+.wi .th img{width:100%;height:100%;object-fit:cover}
+.wi .a{font-size:17px;font-weight:700}
+.wi .a small{font-size:12.5px;color:var(--muted);font-weight:500;margin-left:6px}
+.wi .b{font-size:13.5px;color:var(--muted)}
+.wi .mid{min-width:0;flex:1}
+.pill{font-size:11px;font-weight:800;padding:3px 9px;border-radius:99px;background:var(--soft);color:var(--muted);flex:none}
+.pill.m{background:var(--g);color:#fff}.pill.p{background:var(--gl);color:var(--gd)}
+.set{background:var(--card);border:2px solid var(--line);border-radius:20px;overflow:hidden}
+.set .li{display:flex;align-items:center;gap:12px;padding:14px 16px;border-top:2px solid var(--soft);font-size:15.5px;font-weight:600}
+.set>:first-child{border-top:0}
+.set small{display:block;color:var(--muted);font-size:12.5px;font-weight:500}
+.seg{display:flex;background:var(--soft);border-radius:12px;padding:3px;flex:none}
+.seg button{padding:6px 11px;border-radius:9px;font-size:13.5px;font-weight:700;color:var(--muted)}
+.seg button.on{background:var(--g);color:#fff}
+.sw{appearance:none;-webkit-appearance:none;width:48px;height:28px;border-radius:99px;background:var(--line);position:relative;flex:none;transition:.2s}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:.2s}
+.sw:checked{background:var(--g)}.sw:checked::after{left:23px}
+.danger{color:var(--redd);font-weight:700;width:100%;text-align:left}
+.note{font-size:12.5px;color:var(--muted);margin-top:12px;line-height:1.6}
+
+.tabs{position:fixed;left:0;right:0;bottom:0;background:rgba(247,244,234,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:2px solid var(--line);padding-bottom:var(--sb);z-index:5}
+.tabs div{max-width:520px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr)}
+.tabs button{padding:9px 0 7px;font-size:11.5px;color:var(--muted);display:grid;justify-items:center;gap:2px;font-weight:700}
+.tabs button.on{color:var(--g)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<nav class="tabs" id="tabs" hidden><div>
+ <button data-tab="home"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>학습</button>
+ <button data-tab="lib"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="13" height="17" rx="2"/><path d="M8 8h5M8 12h5M20 7v14H8"/></svg>단어장</button>
+ <button data-tab="set"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>설정</button>
+</div></nav>
+<script src="words.js"></script>
+<script src="tips.js"></script>
+<script>
+"use strict";
+const app=document.getElementById("app"),tabs=document.getElementById("tabs");
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const IMGBASE="../jlpt-n5/img/";               // 기존 N5 앱의 그림 500장을 그대로 사용
+const W={},ALL=[];
+DAYS.forEach((d,di)=>d.w.forEach(a=>{const o={id:a[0],w:a[1],r:a[2],m:a[3],ex:a[4],exr:a[5],exm:a[6],d:di};W[o.id]=o;ALL.push(o)}));
+const TIPS=window.TIPS||{};
+const INT=[0,1,3,7,14,30];                     // 복습 간격(일)
+const PER={5:5,10:10,15:15,30:20};             // 하루 공부 시간 → 새 카드 수
+const XP_CARD=2,XP_LEVEL=50;
+
+/* ---------- 저장 ---------- */
+const KEY="daruma-n5-v1";
+let S={ob:null,words:{},xp:0,streak:{last:0,n:0},set:{min:10,furi:true,auto:true,rate:.85}};
+try{const j=JSON.parse(localStorage.getItem(KEY)||"null");if(j){S=Object.assign(S,j);S.set=Object.assign({min:10,furi:true,auto:true,rate:.85},j.set||{})}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const today=()=>{const d=new Date();return Math.floor((d.getTime()-d.getTimezoneOffset()*6e4)/864e5)};
+const st=id=>S.words[id]||{b:0,due:0};
+const learned=o=>st(o.id).b>=1;
+const dueList=()=>{const t=today();return ALL.filter(o=>{const s=st(o.id);return s.b>=1&&s.b<=5&&s.due<=t})};
+const per=()=>PER[S.set.min]||10;
+const level=()=>Math.floor(S.xp/XP_LEVEL)+1;
+function bumpStreak(){const t=today(),k=S.streak;if(k.last===t)return;k.n=k.last===t-1?k.n+1:1;k.last=t}
+const streakNow=()=>{const t=today(),k=S.streak;return k.last>=t-1?k.n:0};
+
+/* ---------- 발음 ---------- */
+let voice=null;const canSpeak="speechSynthesis" in window;
+function pickVoice(){const v=speechSynthesis.getVoices().filter(x=>/^ja/i.test(x.lang));voice=v.find(x=>/Kyoko|O-ren|Google|Nanami|Haruka/i.test(x.name))||v[0]||null}
+if(canSpeak){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
+function speak(t){if(!canSpeak)return;try{const ss=speechSynthesis;if(!voice)pickVoice();
+  const u=new SpeechSynthesisUtterance(t);u.lang="ja-JP";if(voice)u.voice=voice;u.rate=S.set.rate;
+  if(ss.speaking||ss.pending){ss.cancel();setTimeout(()=>{try{ss.resume();ss.speak(u)}catch(e){}},90)}else{ss.resume();ss.speak(u)}}catch(e){}}
+const hush=()=>{if(canSpeak)try{speechSynthesis.cancel()}catch(e){}};
+app.addEventListener("click",e=>{const b=e.target.closest("[data-say]");if(b){e.stopPropagation();speak(b.dataset.say)}});
+
+/* ---------- 조각 ---------- */
+const isK=c=>/[一-鿿々〆ヶ]/.test(c);
+const reEsc=c=>c.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+function ruby(ex,exr){                           // 예문 한자 위에 읽기 붙이기
+  if(!S.set.furi)return esc(ex);
+  const parts=[];let cur="",k=null;
+  for(const c of ex){const kk=isK(c);if(k===null||kk===k)cur+=c;else{parts.push([k,cur]);cur=c}k=kk}
+  if(cur)parts.push([k,cur]);
+  const mk=g=>new RegExp("^"+parts.map(p=>p[0]?g:[...p[1]].map(reEsc).join("\\s*")).join("\\s*")+"$");
+  const m=exr.match(mk("(\\S+?)"))||exr.match(mk("(.+?)"));
+  if(!m)return esc(ex);
+  let i=1;return parts.map(p=>p[0]?`<ruby>${esc(p[1])}<rt>${esc(m[i++].replace(/\s+/g,""))}</rt></ruby>`:esc(p[1])).join("");
+}
+const tipHTML=t=>esc(t).replace(/\{([^|}]+)\|([^}]+)\}/g,(m,a,b)=>S.set.furi?`<ruby>${a}<rt>${b}</rt></ruby>`:a);
+const jw=w=>w.length>=8?"jw l":w.length>=5?"jw m":"jw";
+const img=o=>`<img src="${IMGBASE}${o.id}.webp" alt="" decoding="async">`;
+const I={
+ back:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 5l-7 7 7 7"/></svg>',
+ chk:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.500l4.500 4.500L19 7"/></svg>',
+ spk:'<svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9.500a3.500 3.500 0 010 5M18.500 7a7 7 0 010 10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+ star:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.500l2.900 6.200 6.600.800-4.900 4.600 1.300 6.700L12 17.500l-5.900 3.300 1.300-6.700L2.500 9.500l6.600-.800z"/></svg>',
+ again:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5v5h5"/><path d="M4.500 10a8 8 0 111.800 7.500"/></svg>',
+ flip:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9a8 8 0 0114-3l2 2M20 4v4h-4M20 15a8 8 0 01-14 3l-2-2M4 20v-4h4"/></svg>',
+ ok:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.500l4.500 4.500L19 7"/></svg>',
+ cards:'<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="7" width="14" height="14" rx="3"/><path d="M8 3h10a3 3 0 013 3v10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>'
+};
+const topBar=(pct,half,canBack)=>`<div class="top"><button class="back" id="bk" aria-label="뒤로" ${canBack?"":"hidden"}>${I.back}</button>
+ <div class="track"><i style="width:${Math.max(0,Math.min(100,pct))}%"></i><b class="${half?"on":""}">${half?I.chk:""}</b></div><span class="goal">${I.star}</span></div>`;
+const sayRow=(pose,text)=>`<div class="say"><img src="mascot/${pose}.webp" alt=""><div class="bub">${text}</div></div>`;
+
+let view="home";
+function chrome(flow){app.className=flow?"flow":"";tabs.hidden=flow;tabs.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.tab===view));window.scrollTo(0,0)}
+function go(v){hush();view=v;({home,lib:library,set:settings})[v]()}
+tabs.addEventListener("click",e=>{const b=e.target.closest("button");if(b)go(b.dataset.tab)});
+
+/* ---------- 처음 질문 ---------- */
+const WHY=[["일본어로 만화 읽기",'<path d="M4 5a2 2 0 012-2h5v16H6a2 2 0 00-2 2zM20 5a2 2 0 00-2-2h-5v16h5a2 2 0 012 2z"/>'],
+ ["자막 없이 애니메이션 보기",'<path d="M3 9h18v10a2 2 0 01-2 2H5a2 2 0 01-2-2zM3 9l1-4 16-2 1 3z"/>'],
+ ["자신 있게 일본 여행하기",'<path d="M21 3l-6.500 18-3.500-8-8-3.500z"/>'],
+ ["일상 대화 나누기",'<path d="M4 5h11a2 2 0 012 2v6a2 2 0 01-2 2H9l-4 3v-3H4a2 2 0 01-2-2V7a2 2 0 012-2z"/>'],
+ ["일본 문화와 가까워지기",'<path d="M3 5h18v2H3zM5 9h14v2H5zM7 7h2v14H7zM15 7h2v14h-2z"/>'],
+ ["JLPT 합격하기",'<path d="M4 4h16v11H4zM9 15l-1 6 4-2 4 2-1-6"/>']];
+const LV=["일본어를 처음 배워요","자주 쓰는 단어를 조금 알아요","간단한 대화를 할 수 있어요","여러 주제로 이야기할 수 있어요","대부분의 주제를 자세히 이야기할 수 있어요"];
+function onboard(step,ob){
+  view="ob";chrome(true);ob=ob||{why:null,lv:null,min:10};
+  const pct=[4,10,16,16][step];
+  if(step===0||step===1){
+    const isWhy=step===0,cur=isWhy?ob.why:ob.lv;
+    app.innerHTML=topBar(pct,false,step>0)+sayRow("think",isWhy?"일본어를 배우고 싶은 이유가 뭔가요?":"일본어를 얼마나 알고 있나요?")+
+     `<div class="opts">${(isWhy?WHY:LV).map((x,i)=>`<button class="opt ${cur===i?"on":""}" data-i="${i}">${isWhy?`<svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor">${x[1]}</svg>${x[0]}`
+       :`<span class="bars">${[8,13,19,26].map((h,k)=>`<i class="${k<i?"f":""}" style="height:${h}px"></i>`).join("")}</span>${x}`}</button>`).join("")}</div>
+     <div class="foot"><button class="pbtn" id="nx" ${cur===null?"disabled":""}>계속</button></div>`;
+    app.querySelector(".opts").onclick=e=>{const b=e.target.closest(".opt");if(!b)return;if(isWhy)ob.why=+b.dataset.i;else ob.lv=+b.dataset.i;onboard(step,ob)};
+    $("nx").onclick=()=>onboard(step+1,ob);
+  }else if(step===2){
+    const steps=[5,10,15,30];
+    app.innerHTML=topBar(pct,false,true)+sayRow("think","하루에 얼마나 공부할 수 있나요?")+
+     `<div class="mins"><div class="big" id="mv"></div><input type="range" id="mr" min="0" max="3" step="1" value="${steps.indexOf(ob.min)}" aria-label="하루 공부 시간">
+      <div class="tk"><span>5</span><span>10</span><span>15</span><span>30</span></div><p id="mp"></p></div>
+     <div class="foot"><button class="pbtn" id="nx">계속</button></div>`;
+    const draw=()=>{ob.min=steps[+$("mr").value];$("mv").textContent=ob.min+"분";const n=PER[ob.min];$("mp").innerHTML=`하루 <b>${n}단어</b>씩, 약 <b>${Math.ceil(ALL.length/n)}일</b>이면 N5 ${ALL.length}단어`};
+    $("mr").oninput=draw;draw();$("nx").onclick=()=>onboard(3,ob);
+  }else{
+    app.innerHTML=topBar(pct,false,true)+`<div class="center"><img src="mascot/walk.webp" alt=""><div class="t">짧은 수업으로 어떻게<br>공부하는지 보여드릴게요</div></div>
+     <div class="foot"><button class="pbtn" id="nx">레슨 시작</button></div>`;
+    $("nx").onclick=()=>{S.ob={why:ob.why,lv:ob.lv};S.set.min=ob.min;save();lesson(nextNew(5),"첫 레슨",16)};
+  }
+  if($("bk"))$("bk").onclick=()=>onboard(step-1,ob);
+}
+
+/* ---------- 레슨: 카드 읽기 → 떠올리기 ---------- */
+const nextNew=n=>ALL.filter(o=>!learned(o)).slice(0,n).map(o=>o.id);
+function cardBody(o){const tip=TIPS[o.id];
+  return `<div class="lab">Day ${o.d+1} · ${esc(DAYS[o.d].t)}</div><div class="pic">${img(o)}</div>
+  <div class="${jw(o.w)}" lang="ja">${esc(o.w)}</div>
+  <div class="rd"><span lang="ja">${o.r!==o.w?esc(o.r):""}</span><button class="spk" data-say="${esc(o.r)}" aria-label="발음 듣기">${I.spk}</button></div>
+  <div class="mn">${esc(o.m)}</div>
+  <div class="ex"><div class="j" lang="ja">${ruby(o.ex,o.exr)} <button class="spk" style="display:inline-grid;vertical-align:middle;width:30px;height:30px" data-say="${esc(o.exr.replace(/\s+/g,""))}" aria-label="예문 듣기">${I.spk.replace(/width="26" height="26"/,'width="20" height="20"')}</button></div><div class="k">${esc(o.exm)}</div></div>
+  ${tip?`<div class="tip"><div lang="ja"><b>TIP</b>${tipHTML(tip)}</div></div>`:""}`}
+function lesson(ids,title,base){
+  if(!ids.length){go("home");return}
+  view="lesson";chrome(true);
+  const ws=ids.map(id=>W[id]);let i=0;base=base||0;
+  const quit=()=>{if(confirm("레슨을 그만둘까요? 지금까지 본 카드는 저장되지 않습니다."))start()};
+  function draw(){const o=ws[i];
+    app.innerHTML=topBar(base+(50-base)*(i/ws.length),false,true)+sayRow("read","카드 내용을 읽고 들어 본 다음 계속해 주세요.")+
+     `<div class="wcard">${cardBody(o)}</div><div class="foot"><button class="pbtn" id="nx">기억나요</button></div>`;
+    $("bk").onclick=()=>{if(i){i--;draw()}else quit()};
+    $("nx").onclick=()=>{if(i<ws.length-1){i++;draw()}else recall(ids,{kind:"lesson",from:50})};
+    if(S.set.auto)speak(o.r)}
+  draw();
+}
+function recall(ids,opt){
+  view="recall";chrome(true);
+  let queue=ids.slice(),done=0;const total=ids.length,missed=new Set(),from=opt.from||0;
+  const quit=()=>{if(confirm("그만둘까요? 여기까지 한 카드는 저장됩니다."))start()};
+  function front(){const o=W[queue[0]];
+    app.innerHTML=topBar(from+(100-from)*(done/total),from>0,true)+sayRow("recall","답을 떠올린 뒤 카드를 뒤집어 보세요.")+
+     `<button class="wcard front" id="fc"><div class="${jw(o.w)}" lang="ja">${esc(o.w)}</div><span class="spk" data-say="${esc(o.r)}" role="button" aria-label="발음 듣기">${I.spk}</span></button>`+btns();
+    bind(o);$("fc").onclick=e=>{if(!e.target.closest("[data-say]"))back(o)};if(S.set.auto)speak(o.r)}
+  function back(o){
+    app.innerHTML=topBar(from+(100-from)*(done/total),from>0,true)+sayRow("read","맞았나요? 솔직하게 골라 주세요.")+`<div class="wcard">${cardBody(o)}</div>`+btns(true);
+    bind(o)}
+  const btns=flipped=>`<div class="three"><button class="tb no" id="no">${I.again}다시</button><button class="tb fl" id="fl" ${flipped?"disabled style='opacity:.45'":""}>${I.flip}뒤집기</button><button class="tb ok" id="ok">${I.ok}기억나요</button></div>`;
+  function bind(o){$("bk").onclick=quit;
+    $("fl").onclick=()=>back(o);
+    $("no").onclick=()=>{missed.add(o.id);grade(o,false);queue.push(queue.shift());front()};
+    $("ok").onclick=()=>{grade(o,!missed.has(o.id));queue.shift();done++;if(queue.length)front();else finish()}}
+  function grade(o,good){const s=st(o.id),t=today();
+    if(opt.kind==="lesson"||s.b<1)S.words[o.id]={b:1,due:t+1};
+    else if(good){const b=Math.min(6,s.b+1);S.words[o.id]={b,due:t+(INT[b]||9999)}}
+    else S.words[o.id]={b:1,due:t+1};
+    save()}
+  function finish(){const before=level(),gain=total*XP_CARD;S.xp+=gain;bumpStreak();save();
+    view="done";chrome(true);
+    app.innerHTML=topBar(100,true,false)+`<div class="center"><img src="mascot/cheer.webp" alt=""><div class="t">해냈어요!</div>
+      <div class="two"><div class="st"><i>${I.cards}</i><b>${total}</b><span>${opt.kind==="lesson"?"학습한 카드":"복습한 카드"}</span></div>
+      <div class="st"><i><span style="width:20px;height:20px;display:block">${I.star}</span></i><b>+${gain}</b><span>획득한 XP</span></div></div></div>
+     <div class="foot"><button class="pbtn" id="nx">내 카드 저장하기</button></div>`;
+    $("nx").onclick=()=>saved(total,level()>before)}
+  front();
+}
+function saved(n,up){
+  view="saved";chrome(true);
+  app.innerHTML=(up?`<div class="stamp"><img src="mascot/star.webp" alt=""><span><small>새 스탬프</small><b>레벨 ${level()}</b></span></div>`:`<div style="height:8px"></div>`)+
+   `<div class="center"><img src="mascot/star.webp" alt="" style="width:150px;height:150px"><div class="chk">${Array.from({length:Math.min(n,20)},()=>`<i>${I.chk}</i>`).join("")}</div>
+    <div class="t" style="font-size:40px;font-weight:800">${n} / ${n}</div><div class="s">단어장에 저장했어요</div></div>
+   <div class="foot"><button class="pbtn" id="nx">계속</button></div>`;
+  $("nx").onclick=()=>go("home");
+}
+
+/* ---------- 홈 ---------- */
+function home(){
+  view="home";chrome(false);
+  const n=ALL.filter(learned).length,due=dueList(),nx=nextNew(per()),curDay=nx.length?W[nx[0]].d:-1;
+  const lv=level(),into=S.xp%XP_LEVEL;
+  const msg=due.length?`복습할 카드가 ${due.length}장 있어요. 먼저 복습할까요?`:nx.length?(n?"오늘도 새 단어를 만나 볼까요?":"첫 단어부터 시작해 볼까요?"):"500단어를 모두 배웠어요! 복습만 남았어요.";
+  app.innerHTML=sayRow("think",msg)+
+  `<div class="chips"><div class="chip"><b>${streakNow()}일</b><span>연속 학습</span></div><div class="chip"><b>Lv.${lv}</b><span>다음까지 ${XP_LEVEL-into} XP</span></div><div class="chip"><b>${S.xp}</b><span>누적 XP</span></div></div>
+  ${due.length?`<button class="pbtn cta" id="rv"><span class="n">복습 주기가 돌아왔어요</span>복습 ${due.length}장</button><div class="gap"></div>`:""}
+  ${nx.length?`<button class="pbtn cta ${due.length?"ghost":""}" id="nw"><span class="n">Day ${curDay+1} · ${esc(DAYS[curDay].t)}</span>새 단어 ${nx.length}개 배우기</button>`:""}
+  <div class="prog"><span>배운 단어</span><span>${n} / ${ALL.length}</span></div><div class="pbar"><i style="width:${n/ALL.length*100}%"></i></div>
+  <h2>전체 과정<small>${DAYS.length}일</small></h2>
+  <div class="days">${DAYS.map((d,i)=>{const k=d.w.filter(a=>st(a[0]).b>=1).length,dn=k===d.w.length;
+    return `<button class="day ${dn?"done":""} ${i===curDay?"cur":""}" data-d="${i}"><span class="th"><img src="${IMGBASE}${d.w[0][0]}.webp" alt="" loading="lazy"></span>
+    <span class="mid"><div class="dn">DAY ${i+1}</div><div class="tt">${esc(d.t)}</div><div class="pv" lang="ja">${d.w.slice(0,5).map(a=>esc(a[1])).join("・")}…</div></span>
+    <span class="bd">${dn?"완료":k?k+" / "+d.w.length:i===curDay?"오늘":"시작"}</span></button>`}).join("")}</div>`;
+  if($("rv"))$("rv").onclick=()=>recall(due.slice(0,30).map(o=>o.id),{kind:"review"});
+  if($("nw"))$("nw").onclick=()=>lesson(nx);
+  app.querySelector(".days").onclick=e=>{const b=e.target.closest(".day");if(!b)return;const ws=DAYS[+b.dataset.d].w.map(a=>W[a[0]]),fresh=ws.filter(o=>!learned(o));
+    if(fresh.length)lesson(fresh.map(o=>o.id));else recall(ws.map(o=>o.id),{kind:"review"})};
+}
+
+/* ---------- 단어장 ---------- */
+const lvl=o=>{const b=st(o.id).b;return b>=6?'<span class="pill m">암기</span>':b>=1?`<span class="pill p">${b}단계</span>`:'<span class="pill">미학습</span>'};
+function library(){
+  view="lib";chrome(false);
+  app.innerHTML=`<h1>단어장</h1><input class="search" id="sq" type="search" placeholder="단어·읽기·뜻 검색" autocomplete="off"><div id="ls"></div>`;
+  const draw=()=>{const q=$("sq").value.trim().toLowerCase();
+    $("ls").innerHTML=DAYS.map((d,i)=>{const ws=d.w.map(a=>W[a[0]]).filter(o=>!q||o.w.includes(q)||o.r.includes(q)||o.m.toLowerCase().includes(q)||o.id.includes(q));
+      return ws.length?`<h2>Day ${i+1}<small>${esc(d.t)}</small></h2><div class="wl">${ws.map(o=>`<button class="wi" data-say="${esc(o.r)}"><span class="th"><img src="${IMGBASE}${o.id}.webp" alt="" loading="lazy"></span>
+       <span class="mid"><div class="a" lang="ja">${esc(o.w)}<small>${o.r!==o.w?esc(o.r):""}</small></div><div class="b">${esc(o.m)}</div></span>${lvl(o)}</button>`).join("")}</div>`:""}).join("")||'<p class="note">검색 결과가 없습니다.</p>'};
+  $("sq").oninput=draw;draw();
+}
+
+/* ---------- 설정 ---------- */
+function settings(){
+  view="set";chrome(false);const s=S.set;
+  const tg=(k,t,d)=>`<label class="li"><span class="sp">${t}<small>${d}</small></span><input type="checkbox" class="sw" data-k="${k}" ${s[k]?"checked":""}></label>`;
+  app.innerHTML=`<h1>설정</h1><h2>학습</h2><div class="set">
+   <div class="li"><span class="sp">하루 공부 시간<small>새 단어 ${per()}개씩</small></span><div class="seg" id="mn">${[5,10,15,30].map(m=>`<button data-m="${m}" class="${s.min===m?"on":""}">${m}분</button>`).join("")}</div></div>
+   ${tg("furi","읽기(후리가나) 표시","예문과 팁의 한자 위에 읽는 법을 보여줍니다")}
+   ${tg("auto","발음 자동 재생","카드가 열리면 단어를 읽어줍니다")}
+   <div class="li"><span class="sp">발음 속도</span><div class="seg" id="rt">${[[.65,"느리게"],[.85,"보통"],[1,"빠르게"]].map(a=>`<button data-r="${a[0]}" class="${s.rate===a[0]?"on":""}">${a[1]}</button>`).join("")}</div></div>
+  </div>
+  <p class="note">소리가 안 나면 아이폰 옆면의 무음 스위치를 끄고 음량을 올려 주세요. 발음은 기기에 설치된 일본어 음성으로 재생됩니다.</p>
+  <h2>기록</h2><div class="set"><div class="li"><button class="danger" id="rs">학습 기록 초기화</button></div></div>
+  <p class="note">복습 주기: 1일 → 3일 → 7일 → 14일 → 30일. "다시"를 누른 카드는 1단계로 돌아갑니다.<br>기록은 이 기기에만 저장됩니다. 그림과 단어는 「N5 단어 500」 앱과 같은 것을 씁니다.</p>`;
+  app.querySelectorAll(".sw").forEach(c=>c.onchange=()=>{s[c.dataset.k]=c.checked;save()});
+  $("mn").onclick=e=>{const b=e.target.closest("button");if(b){s.min=+b.dataset.m;save();settings()}};
+  $("rt").onclick=e=>{const b=e.target.closest("button");if(b){s.rate=+b.dataset.r;save();settings();speak("こんにちは")}};
+  $("rs").onclick=()=>{if(confirm("학습 기록을 모두 지울까요? 되돌릴 수 없습니다.")){S.words={};S.xp=0;S.streak={last:0,n:0};S.ob=null;save();start()}};
+}
+
+function start(){if(S.ob)go("home");else onboard(0)}
+start();
+if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").then(()=>navigator.serviceWorker.ready)
+ .then(r=>r.active&&r.active.postMessage({ensure:ALL.map(o=>new URL(IMGBASE+o.id+".webp",location.href).href)})).catch(()=>{});
+</script>
+</body>
+</html>
