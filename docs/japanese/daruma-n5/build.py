@@ -5,7 +5,7 @@ import hashlib, json
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 core = ["./", "index.html", "words.js", "tips.js", "manifest.webmanifest", "icon-192.png", "icon-512.png",
-        "apple-touch-icon.png"] + sorted("mascot/" + p.name for p in (ROOT / "mascot").glob("*.webp"))
+        "apple-touch-icon.png"] + sorted("m2/" + p.name for p in (ROOT / "m2").glob("*.webp")) + sorted("fonts/" + p.name for p in (ROOT / "fonts").glob("*.woff2") if p.name != "sm-800.woff2")
 h = hashlib.sha1()
 for f in core[1:]:
     h.update(f.encode()); h.update((ROOT / f).read_bytes())
