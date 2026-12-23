@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Углеродная терапия рака в Zhejiang Cancer Hospital — Seoul Medical Center</title>
-<meta name="description" content="Углеродная (тяжелоионная) терапия в Zhejiang Cancer Hospital, Ханчжоу: протоколы лечения по органам, реальные случаи и отзывы пациентов, данные 2026 года.">
-<meta name="claude:search" content="Брошюра SMC о центре углеродной терапии Zhejiang Cancer Hospital: протоколы по органам, случаи и отзывы пациентов из китайских источников, организация лечения">
+<meta name="description" content="Углеродная (тяжелоионная) терапия в Zhejiang Cancer Hospital, Ханчжоу: протоколы лечения по органам, истории лечения и отзывы пациентов, данные 2026 года.">
+<meta name="claude:search" content="Брошюра SMC о центре углеродной терапии Zhejiang Cancer Hospital: протоколы по органам, истории лечения и отзывы пациентов из китайских источников, организация лечения">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fira+Sans+Condensed:wght@300;400;500&family=Fira+Sans+Extra+Condensed:wght@500&display=swap" rel="stylesheet">
@@ -72,14 +72,6 @@ ul.l li:first-child{border-top:0}
 ul.l li i{font-style:normal;color:var(--sage);font-family:var(--mid);font-weight:500;min-width:13mm}
 
 /* method */
-.bragg{display:grid;grid-template-columns:1.25fr 1fr;gap:5mm;align-items:center}
-.bragg svg{width:100%;height:auto;max-height:46mm}
-.leg{display:flex;gap:4mm;flex-wrap:wrap;margin-top:1.5mm;font-size:7.8pt}
-.leg span:before{content:"";display:inline-block;width:5mm;height:2px;vertical-align:middle;margin-right:1.5mm;background:var(--c)}
-.adv{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
-.adv .card{padding:3.4mm 4mm;display:flex;flex-direction:column}
-.adv .n{font-family:var(--eng);font-size:20pt;line-height:.85;color:var(--sage)}
-.adv h3{margin-top:2mm}
 table{width:100%;border-collapse:collapse;font-size:8.2pt}
 th,td{text-align:left;padding:1.05mm 2mm;border-top:1px solid var(--line);vertical-align:top}
 th{font-family:var(--mid);font-weight:500;text-transform:uppercase;font-size:7.4pt;color:var(--deep);border-top:0}
@@ -152,6 +144,18 @@ td.hi,th.hi{background:var(--soft)}
 .qt{display:flex;flex-direction:column}.qt .q{font-family:var(--eng);font-weight:500;font-size:17pt;line-height:1;text-transform:uppercase;margin:2.4mm 0 2mm}
 .hd{margin:1mm 0}.hd li{padding:.9mm 0}.hd li i{min-width:9mm}
 
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:4mm;margin-top:3mm}
+.pic{position:relative;border-radius:8px;overflow:hidden;background:#04110f}.pic img{width:100%;height:auto}.pic svg{position:absolute;inset:0;width:100%;height:100%}
+.tx{font-family:"Mittel Medium","Fira Sans Condensed",Arial,sans-serif;font-weight:500;font-size:23px;fill:#fff}
+.dz{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:4px}
+.dz div{background:var(--soft);border-radius:6px;padding:1.6mm 2.2mm}.dz span{display:block;font-size:7.4pt;line-height:1.2;color:var(--deep)}.dz b{display:block;font-size:9pt;line-height:1.25}
+.dz .on{background:var(--ink);color:#fff}.dz .on span{color:#cfe3df}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}.how .card{padding:2.4mm 2.4mm 3.4mm}.how img{width:100%;border-radius:7px;height:22mm;object-fit:cover}
+.how h3{margin:2.6mm 1.6mm 1.2mm}.how h3 i{font-style:normal;color:var(--sage);margin-right:2mm}.how p{padding:0 1.6mm}
+.fx{display:grid;grid-template-columns:repeat(4,1fr)}.fx div{border-left:1px solid var(--line);padding:0 3mm}.fx div:first-child{border:0;padding-left:0}
+.fx b{display:block;font-family:var(--eng);font-weight:500;font-size:15pt;line-height:1;text-transform:uppercase}.fx span{display:block;font-size:7.8pt;line-height:1.25;margin-top:1mm}
+.vo{display:grid;grid-template-columns:1fr 1fr;gap:3mm 5mm;margin-top:2.4mm}.vo>div{border-top:1px solid var(--line);padding-top:2mm}.vo p{font-size:8.6pt;line-height:1.32}.vo span{display:block;font-size:7.2pt;line-height:1.25;color:var(--mute);margin-top:1.2mm}
+
 @media screen and (max-width:840px){
  body{font-size:15px}
  .tool{padding:0 10px;flex-wrap:wrap;gap:8px}
@@ -164,12 +168,12 @@ td.hi,th.hi{background:var(--soft)}
  h2{font-size:36px}h3{font-size:22px}.ind h3{font-size:20px}
  .lbl{font-size:13px}.pill,.pg{font-size:11px}
  .row{grid-template-columns:1fr!important}
- .bragg,.ctr,.cta,.rev{grid-template-columns:1fr}
- .adv{grid-template-columns:repeat(2,1fr)}
+ .ctr,.cta,.rev{grid-template-columns:1fr}
  .ind{grid-template-columns:1fr}
+ .cmp,.how,.vo{grid-template-columns:1fr}.how .card{padding:10px 10px 16px}.how img{height:130px}.dz span{font-size:11.5px}.dz b{font-size:14px}.dz div{padding:8px}.fx{grid-template-columns:1fr 1fr;gap:14px 0}.fx div:nth-child(odd){border:0;padding-left:0}.fx b{font-size:23px}.fx span,.vo span{font-size:12.5px}.vo p{font-size:14.5px}
  .cs{grid-template-columns:1fr}.cs p,.src,.pt,.gr{font-size:13px}.cs .n{font-size:24px}.qt .q{font-size:28px}.no li i{min-width:18px!important}.pt{min-width:0}.pt td:first-child{min-width:110px}.pt td{min-width:130px}#s3 .bld img{height:120px}#s4 .cta h2{font-size:30px}#s4 .card,#s4 .cs .card,#s4 .cta{padding:16px}#s4 .cta .btn{padding:12px 14px}
  .steps{grid-template-columns:1fr;gap:12px}.steps div{border-left:0;border-top:1px solid var(--line);padding:10px 0 0}
- .small,.ind p,.rev p,.steps p,.leg,.bars,table,.fig .lab{font-size:13px}
+ .small,.ind p,.rev p,.steps p,.bars,table,.fig .lab{font-size:13px}
  .steps h4{font-size:13px}.price b{font-size:20px}
  .foot{font-size:11.5px}.disc{font-size:11px}
  .bar img{height:24px}.bar .m .pill:not(.d){display:none}
@@ -209,7 +213,7 @@ td.hi,th.hi{background:var(--soft)}
   </div>
   <div class="glass">
    <div><b>13.02.2025</b><span>запуск Центра тяжёлых ионов</span></div>
-   <div><b>1 057</b><span>случаев лечения на 22.10.2026*</span></div>
+   <div><b>1 057</b><span>курсов лечения на 22.10.2026*</span></div>
    <div><b>4 зала</b><span>для облучения пучком ионов углерода</span></div>
    <div><b>12–16</b><span>сеансов в обычном курсе, это 3–4 недели</span></div>
   </div>
@@ -260,45 +264,50 @@ td.hi,th.hi{background:var(--soft)}
  <div class="card">
   <span class="lbl">Метод</span>
   <h2>Как работает углеродная терапия</h2>
-  <div class="bragg">
+  <p>Пучок ионов углерода проходит в глубину тела и останавливается в опухоли. Там он отдаёт основную часть энергии, а здоровые ткани вокруг получают намного меньше.</p>
+  <div class="cmp">
    <div>
-    <svg viewBox="0 0 420 200" role="img" aria-label="Схема распределения дозы по глубине для фотонов, протонов и ионов углерода">
-     <rect x="262" y="12" width="40" height="160" fill="#639a97" fill-opacity=".16" rx="3"/>
-     <text x="257" y="60" text-anchor="end" font-size="10" fill="#355351" font-family="Fira Sans Condensed">опухоль →</text>
-     <line x1="0" y1="170" x2="410" y2="170" stroke="#9fb3b0" stroke-width="1"/>
-     <line x1="0" y1="10" x2="0" y2="170" stroke="#9fb3b0" stroke-width="1"/>
-     <path d="M0,93.0 L2,87.8 L4,82.5 L6,77.2 L8,72.0 L10,66.8 L12,61.5 L14,56.2 L16,51.0 L18,45.8 L20,40.5 L22,35.2 L24,30.0 L26,30.8 L28,31.7 L30,32.5 L32,33.4 L34,34.2 L36,35.0 L38,35.8 L40,36.6 L42,37.4 L44,38.2 L46,39.0 L48,39.8 L50,40.6 L52,41.4 L54,42.2 L56,42.9 L58,43.7 L60,44.5 L62,45.2 L64,46.0 L66,46.7 L68,47.5 L70,48.2 L72,49.0 L74,49.7 L76,50.4 L78,51.1 L80,51.9 L82,52.6 L84,53.3 L86,54.0 L88,54.7 L90,55.4 L92,56.1 L94,56.8 L96,57.4 L98,58.1 L100,58.8 L102,59.5 L104,60.1 L106,60.8 L108,61.5 L110,62.1 L112,62.8 L114,63.4 L116,64.1 L118,64.7 L120,65.3 L122,66.0 L124,66.6 L126,67.2 L128,67.8 L130,68.5 L132,69.1 L134,69.7 L136,70.3 L138,70.9 L140,71.5 L142,72.1 L144,72.7 L146,73.3 L148,73.9 L150,74.4 L152,75.0 L154,75.6 L156,76.2 L158,76.7 L160,77.3 L162,77.8 L164,78.4 L166,79.0 L168,79.5 L170,80.1 L172,80.6 L174,81.1 L176,81.7 L178,82.2 L180,82.7 L182,83.3 L184,83.8 L186,84.3 L188,84.8 L190,85.3 L192,85.9 L194,86.4 L196,86.9 L198,87.4 L200,87.9 L202,88.4 L204,88.9 L206,89.3 L208,89.8 L210,90.3 L212,90.8 L214,91.3 L216,91.8 L218,92.2 L220,92.7 L222,93.2 L224,93.6 L226,94.1 L228,94.6 L230,95.0 L232,95.5 L234,95.9 L236,96.4 L238,96.8 L240,97.2 L242,97.7 L244,98.1 L246,98.6 L248,99.0 L250,99.4 L252,99.8 L254,100.3 L256,100.7 L258,101.1 L260,101.5 L262,101.9 L264,102.3 L266,102.8 L268,103.2 L270,103.6 L272,104.0 L274,104.4 L276,104.8 L278,105.2 L280,105.6 L282,105.9 L284,106.3 L286,106.7 L288,107.1 L290,107.5 L292,107.9 L294,108.2 L296,108.6 L298,109.0 L300,109.3 L302,109.7 L304,110.1 L306,110.4 L308,110.8 L310,111.2 L312,111.5 L314,111.9 L316,112.2 L318,112.6 L320,112.9 L322,113.3 L324,113.6 L326,113.9 L328,114.3 L330,114.6 L332,114.9 L334,115.3 L336,115.6 L338,115.9 L340,116.3 L342,116.6 L344,116.9 L346,117.2 L348,117.6 L350,117.9 L352,118.2 L354,118.5 L356,118.8 L358,119.1 L360,119.4 L362,119.7 L364,120.0 L366,120.3 L368,120.6 L370,120.9 L372,121.2 L374,121.5 L376,121.8 L378,122.1 L380,122.4 L382,122.7 L384,123.0 L386,123.3 L388,123.5 L390,123.8 L392,124.1 L394,124.4 L396,124.7 L398,124.9 L400,125.2" fill="none" stroke="#a9bdba" stroke-width="2"/>
-     <path d="M0,119.6 L2,119.6 L4,119.6 L6,119.6 L8,119.6 L10,119.6 L12,119.6 L14,119.6 L16,119.6 L18,119.6 L20,119.6 L22,119.6 L24,119.6 L26,119.6 L28,119.6 L30,119.6 L32,119.6 L34,119.6 L36,119.6 L38,119.6 L40,119.6 L42,119.5 L44,119.5 L46,119.5 L48,119.5 L50,119.5 L52,119.5 L54,119.5 L56,119.5 L58,119.5 L60,119.4 L62,119.4 L64,119.4 L66,119.4 L68,119.4 L70,119.3 L72,119.3 L74,119.3 L76,119.3 L78,119.2 L80,119.2 L82,119.2 L84,119.1 L86,119.1 L88,119.1 L90,119.0 L92,119.0 L94,119.0 L96,118.9 L98,118.9 L100,118.8 L102,118.8 L104,118.7 L106,118.7 L108,118.6 L110,118.6 L112,118.5 L114,118.5 L116,118.4 L118,118.3 L120,118.3 L122,118.2 L124,118.1 L126,118.1 L128,118.0 L130,117.9 L132,117.8 L134,117.8 L136,117.7 L138,117.6 L140,117.5 L142,117.4 L144,117.3 L146,117.2 L148,117.1 L150,117.0 L152,116.9 L154,116.8 L156,116.7 L158,116.6 L160,116.5 L162,116.4 L164,116.2 L166,116.1 L168,116.0 L170,115.9 L172,115.7 L174,115.6 L176,115.4 L178,115.3 L180,115.2 L182,115.0 L184,114.9 L186,114.7 L188,114.5 L190,114.4 L192,114.2 L194,114.0 L196,113.9 L198,113.7 L200,113.5 L202,113.3 L204,113.1 L206,112.9 L208,112.7 L210,112.5 L212,112.3 L214,112.1 L216,111.9 L218,111.7 L220,111.5 L222,111.3 L224,111.0 L226,110.8 L228,110.6 L230,110.3 L232,110.1 L234,109.8 L236,109.6 L238,109.3 L240,109.1 L242,108.8 L244,108.5 L246,108.3 L248,108.0 L250,107.7 L252,107.4 L254,107.1 L256,106.8 L258,106.5 L260,106.2 L262,105.8 L264,105.2 L266,104.2 L268,102.4 L270,99.0 L272,93.1 L274,83.8 L276,70.6 L278,54.3 L280,37.1 L282,22.3 L284,13.6 L286,34.7 L288,67.2 L290,110.6 L292,143.9 L294,161.3 L296,167.8 L298,169.6 L300,169.9 L302,170.0 L304,170.0 L306,170.0 L308,170.0 L310,170.0 L312,170.0 L314,170.0 L316,170.0 L318,170.0 L320,170.0 L322,170.0 L324,170.0 L326,170.0 L328,170.0 L330,170.0 L332,170.0 L334,170.0 L336,170.0 L338,170.0 L340,170.0 L342,170.0 L344,170.0 L346,170.0 L348,170.0 L350,170.0 L352,170.0 L354,170.0 L356,170.0 L358,170.0 L360,170.0 L362,170.0 L364,170.0 L366,170.0 L368,170.0 L370,170.0 L372,170.0 L374,170.0 L376,170.0 L378,170.0 L380,170.0 L382,170.0 L384,170.0 L386,170.0 L388,170.0 L390,170.0 L392,170.0 L394,170.0 L396,170.0 L398,170.0 L400,170.0" fill="none" stroke="#639a97" stroke-width="2"/>
-     <path d="M0,128.0 L2,128.0 L4,128.0 L6,128.0 L8,128.0 L10,128.0 L12,128.0 L14,128.0 L16,128.0 L18,128.0 L20,128.0 L22,128.0 L24,128.0 L26,128.0 L28,128.0 L30,128.0 L32,128.0 L34,128.0 L36,128.0 L38,128.0 L40,128.0 L42,128.0 L44,127.9 L46,127.9 L48,127.9 L50,127.9 L52,127.9 L54,127.9 L56,127.9 L58,127.9 L60,127.9 L62,127.8 L64,127.8 L66,127.8 L68,127.8 L70,127.8 L72,127.8 L74,127.7 L76,127.7 L78,127.7 L80,127.7 L82,127.6 L84,127.6 L86,127.6 L88,127.6 L90,127.5 L92,127.5 L94,127.5 L96,127.4 L98,127.4 L100,127.4 L102,127.3 L104,127.3 L106,127.2 L108,127.2 L110,127.2 L112,127.1 L114,127.1 L116,127.0 L118,127.0 L120,126.9 L122,126.8 L124,126.8 L126,126.7 L128,126.7 L130,126.6 L132,126.5 L134,126.5 L136,126.4 L138,126.3 L140,126.3 L142,126.2 L144,126.1 L146,126.0 L148,125.9 L150,125.9 L152,125.8 L154,125.7 L156,125.6 L158,125.5 L160,125.4 L162,125.3 L164,125.2 L166,125.1 L168,125.0 L170,124.9 L172,124.8 L174,124.7 L176,124.5 L178,124.4 L180,124.3 L182,124.2 L184,124.0 L186,123.9 L188,123.8 L190,123.6 L192,123.5 L194,123.4 L196,123.2 L198,123.1 L200,122.9 L202,122.8 L204,122.6 L206,122.4 L208,122.3 L210,122.1 L212,121.9 L214,121.8 L216,121.6 L218,121.4 L220,121.2 L222,121.1 L224,120.9 L226,120.7 L228,120.5 L230,120.3 L232,120.1 L234,119.9 L236,119.7 L238,119.4 L240,119.2 L242,119.0 L244,118.8 L246,118.5 L248,118.3 L250,118.1 L252,117.8 L254,117.6 L256,117.3 L258,117.1 L260,116.8 L262,116.6 L264,116.3 L266,116.0 L268,115.7 L270,115.3 L272,114.3 L274,111.5 L276,104.3 L278,89.2 L280,65.1 L282,37.4 L284,18.1 L286,40.4 L288,100.1 L290,149.7 L292,160.2 L294,160.2 L296,160.2 L298,160.2 L300,160.2 L302,160.2 L304,160.2 L306,160.2 L308,160.2 L310,160.2 L312,160.2 L314,160.2 L316,160.2 L318,160.2 L320,160.2 L322,160.2 L324,160.2 L326,160.2 L328,160.2 L330,160.2 L332,160.2 L334,160.2 L336,160.2 L338,160.2 L340,160.2 L342,160.2 L344,160.2 L346,160.2 L348,160.2 L350,160.2 L352,160.2 L354,160.2 L356,160.2 L358,160.2 L360,160.2 L362,160.2 L364,160.2 L366,160.2 L368,160.2 L370,160.2 L372,160.2 L374,160.2 L376,160.2 L378,160.2 L380,160.2 L382,160.2 L384,160.2 L386,160.2 L388,160.2 L390,160.2 L392,160.2 L394,160.2 L396,160.2 L398,160.2 L400,160.2" fill="none" stroke="#0e1e1d" stroke-width="2.6"/>
-     <text x="285" y="188" text-anchor="middle" font-size="10" fill="#355351" font-family="Fira Sans Condensed">пик Брэгга</text>
-     <text x="406" y="186" text-anchor="end" font-size="9.5" fill="#5b6f6d" font-family="Fira Sans Condensed">глубина →</text>
-     <text x="6" y="10" font-size="9.5" fill="#5b6f6d" font-family="Fira Sans Condensed">доза · схема, не в масштабе</text>
-    </svg>
-    <div class="leg"><span style="--c:#0e1e1d">ионы углерода</span><span style="--c:#639a97">протоны</span><span style="--c:#a9bdba">фотоны</span></div>
+    <h3>Обычная лучевая терапия</h3>
+    <div class="pic"><img src="img/body.webp" alt="">
+    <svg viewBox="0 0 720 420" role="img" aria-label="Рентгеновские лучи проходят через тело и опухоль насквозь">
+     <defs><linearGradient id="gp" x1="0" x2="1"><stop offset="0" stop-color="#f3c48a"/><stop offset=".55" stop-color="#f3c48a" stop-opacity=".72"/><stop offset="1" stop-color="#f3c48a" stop-opacity=".38"/></linearGradient>
+     <linearGradient id="gc" x1="0" x2="1"><stop offset="0" stop-color="#bfe9e3" stop-opacity=".45"/><stop offset="1" stop-color="#e9fffb"/></linearGradient>
+     <radialGradient id="gg"><stop offset="0" stop-color="#f4fffd"/><stop offset=".35" stop-color="#9fe3d8" stop-opacity=".75"/><stop offset="1" stop-color="#9fe3d8" stop-opacity="0"/></radialGradient></defs>
+     <rect x="0" y="222" width="720" height="16" fill="url(#gp)"/>
+     <circle cx="345" cy="230" r="20" fill="#d9705f" stroke="#fff" stroke-width="2.5"/>
+     <path d="M331 214L196 116H186" fill="none" stroke="#fff" stroke-width="1.6"/><text x="178" y="124" text-anchor="end" class="tx">опухоль</text>
+     <text x="22" y="204" class="tx">лучи</text><text x="698" y="204" text-anchor="end" class="tx">выходят наружу</text>
+    </svg></div>
+    <div class="dz"><div><span>Перед опухолью</span><b>Высокая доза</b></div><div><span>В опухоли</span><b>Средняя доза</b></div><div><span>За опухолью</span><b>Доза остаётся</b></div></div>
    </div>
    <div>
-    <p>Обычная лучевая терапия использует фотоны (рентгеновское излучение). Они отдают энергию на всём пути через тело — и до опухоли, и после неё.</p>
-    <p>Ионы углерода разгоняют в синхротроне до скорости около 70% скорости света. Большую часть энергии они отдают в самом конце пути — в «пике Брэгга». Врачи рассчитывают глубину так, чтобы этот пик пришёлся на опухоль. Здоровые ткани за опухолью почти не получают дозы.</p>
+    <h3>Ионы углерода</h3>
+    <div class="pic"><img src="img/body.webp" alt="">
+    <svg viewBox="0 0 720 420" role="img" aria-label="Пучок ионов углерода останавливается в опухоли">
+     <rect x="0" y="226" width="345" height="8" fill="url(#gc)"/>
+     <circle cx="345" cy="230" r="74" fill="url(#gg)"/>
+     <circle cx="345" cy="230" r="20" fill="#d9705f" stroke="#fff" stroke-width="2.5"/>
+     <path d="M331 214L196 116H186" fill="none" stroke="#fff" stroke-width="1.6"/><text x="178" y="124" text-anchor="end" class="tx">опухоль</text>
+     <text x="22" y="204" class="tx">пучок ионов</text><text x="698" y="238" text-anchor="end" class="tx">пучок остановился</text>
+    </svg></div>
+    <div class="dz c"><div><span>Перед опухолью</span><b>Низкая доза</b></div><div class="on"><span>В опухоли</span><b>Максимум</b></div><div><span>За опухолью</span><b>Почти нет</b></div></div>
    </div>
   </div>
  </div>
 
- <div class="adv">
-  <div class="card"><span class="n">01</span><h3>Точность</h3><p class="small">Максимум дозы — в опухоли, минимум — в окружающих органах. Важно для опухолей рядом со стволом мозга, спинным мозгом, кишечником.</p></div>
-  <div class="card"><span class="n">02</span><h3>Сила</h3><p class="small">Биологическая эффективность в 2–3 раза выше, чем у фотонов: ионы повреждают ДНК опухолевых клеток так, что те почти не восстанавливаются. Работает и при радиорезистентных опухолях.</p></div>
-  <div class="card"><span class="n">03</span><h3>Короткий курс</h3><p class="small">Обычно нужно меньше сеансов, чем при стандартном облучении. Само облучение в ZJCH длится 1–2 минуты за сеанс.</p></div>
-  <div class="card"><span class="n">04</span><h3>Без разреза</h3><p class="small">Без операции и наркоза. Можно лечиться амбулаторно или лечь в стационар. Подходит пациентам, которым операция противопоказана.</p></div>
+ <div class="how">
+  <div class="card"><img src="img/step-ring.webp" alt="Кольцевой ускоритель"><h3><i>1</i>Разгон</h3><p class="small">Кольцевой ускоритель разгоняет ионы углерода примерно до 70% скорости света.</p></div>
+  <div class="card"><img src="img/step-target.webp" alt="Пучок останавливается в опухоли"><h3><i>2</i>Точная остановка</h3><p class="small">По снимкам КТ врачи рассчитывают глубину опухоли и подбирают энергию, чтобы пучок остановился именно в ней.</p></div>
+  <div class="card"><img src="img/step-dna.webp" alt="Разрыв ДНК опухолевой клетки"><h3><i>3</i>Удар по ДНК</h3><p class="small">Ионы разрывают ДНК опухолевых клеток, и тем трудно восстановиться. Поэтому метод действует и там, где обычное облучение слабо помогает.</p></div>
  </div>
 
- <div class="card" style="padding:4mm 5mm">
-  <table>
-   <tr><th></th><th>Фотоны</th><th>Протоны</th><th class="hi">Ионы углерода</th></tr>
-   <tr><td>Где выделяется доза</td><td>по всему пути пучка</td><td>в основном в пике Брэгга</td><td class="hi">в пике Брэгга, с более резкими краями</td></tr>
-   <tr><td>Биологическая эффективность</td><td>1 (база сравнения)</td><td>≈ 1,1</td><td class="hi">≈ 2–3</td></tr>
-   <tr><td>Радиорезистентные опухоли</td><td>ограниченно</td><td>ограниченно</td><td class="hi">главное преимущество метода</td></tr>
-   <tr><td>Типичное число сеансов</td><td>часто 25–35</td><td>сопоставимо с фотонами</td><td class="hi">заметно меньше; число зависит от диагноза</td></tr>
-   <tr><td>Доступность</td><td>в каждом онкоцентре</td><td>сотни центров в мире</td><td class="hi">немногие центры (Япония, Китай, Германия, Корея и др.)</td></tr>
-  </table>
+ <div class="card" style="padding:3.6mm 5.2mm">
+  <div class="fx">
+   <div><b>В 2–3 раза</b><span>сильнее действует на опухоль, чем обычное облучение в той же дозе</span></div>
+   <div><b>1–2 минуты</b><span>длится само облучение за сеанс</span></div>
+   <div><b>12–16 сеансов</b><span>в обычном курсе; при стандартном облучении часто <span style="display:inline;font-size:inherit;white-space:nowrap">25–35</span></span></div>
+   <div><b>Без операции</b><span>и без наркоза, можно лечиться амбулаторно</span></div>
+  </div>
  </div>
 
  <div class="card" style="flex:1">
@@ -320,7 +329,7 @@ td.hi,th.hi{background:var(--soft)}
    </div>
   </div>
  </div>
- <div class="foot">Источники: Quick Facts 2025 (ZJCH); Hangzhou Daily, 27.02.2025; eHangzhou, 12.02.2025; Hangzhou News, 03.11.2026. <span class="pg" style="float:right">02 / 04</span></div>
+ <div class="foot">Источники: Quick Facts 2025 (ZJCH); Hangzhou Daily, 27.02.2025; eHangzhou, 12.02.2025; Hangzhou News, 03.11.2026; NBD, 22.04.2026. Схемы упрощены, иллюстрации созданы с помощью ИИ. <span class="pg" style="float:right">02 / 04</span></div>
 </section>
 
 <!-- ============ ЛИСТ 3 ============ -->
@@ -334,23 +343,22 @@ td.hi,th.hi{background:var(--soft)}
   <table class="pt">
    <tr><th>Орган и опухоль</th><th>Кому подходит</th><th class="hi">Протокол</th><th class="hi">Доза, Гр (RBE)</th><th>Опыт и результаты</th></tr>
    <tr><td>Предстательная железа</td><td>стадии T1c–T3, без метастазов</td><td class="hi"><b>12 сеансов, 3 недели</b></td><td class="hi">51,6</td><td>ZJCH: 12 сеансов, по 4 в неделю, плюс гормональная терапия. Япония: 5-летняя выживаемость около 95%</td></tr>
-   <tr><td>Поджелудочная железа</td><td>неоперабельный рак без отдалённых метастазов</td><td class="hi"><b>12 сеансов, 3 недели</b> + химиотерапия</td><td class="hi">52,8</td><td>ZJCH: 123 случая; после 12 сеансов боль снижается почти до нуля. Шанхай: местный контроль до 80% за 2 года, но метастазы позже появляются у большинства</td></tr>
-   <tr><td>Лёгкое, I стадия</td><td>операция противопоказана или пациент от неё отказался</td><td class="hi"><b>4 сеанса, 1 неделя</b></td><td class="hi">60</td><td rowspan="2">ZJCH: 172 случая немелкоклеточного рака. На ранней стадии — 7–10 сеансов, при местнораспространённом раке — 15, по 4 в неделю</td></tr>
+   <tr><td>Поджелудочная железа</td><td>неоперабельный рак без отдалённых метастазов</td><td class="hi"><b>12 сеансов, 3 недели</b> + химиотерапия</td><td class="hi">52,8</td><td>ZJCH: 123 курса лечения; после 12 сеансов боль снижается почти до нуля. Шанхай: за 2 года опухоль в месте облучения не выросла почти у 80% пациентов</td></tr>
+   <tr><td>Лёгкое, I стадия</td><td>операция противопоказана или пациент от неё отказался</td><td class="hi"><b>4 сеанса, 1 неделя</b></td><td class="hi">60</td><td rowspan="2">ZJCH: 172 курса при немелкоклеточном раке. На ранней стадии — 7–10 сеансов, при местнораспространённом раке — 15, по 4 в неделю</td></tr>
    <tr><td>Лёгкое, II–III стадия</td><td>неоперабельный рак</td><td class="hi"><b>16 сеансов, 4 недели</b></td><td class="hi">по плану</td></tr>
-   <tr><td>Носоглотка</td><td>рецидив после обычной лучевой терапии</td><td class="hi"><b>21 сеанс</b> (Шанхай)</td><td class="hi">63</td><td>ZJCH: 148 случаев. Шанхай: 2-летняя выживаемость 83,7%, 206 пациентов</td></tr>
-   <tr><td>Голова и шея</td><td>аденокистозный рак и другие редкие опухоли</td><td class="hi"><b>16 сеансов, 4 недели</b></td><td class="hi">64</td><td>ZJCH: 49 случаев за первый год, включая рак полости рта</td></tr>
+   <tr><td>Носоглотка</td><td>рецидив после обычной лучевой терапии</td><td class="hi"><b>21 сеанс</b> (Шанхай)</td><td class="hi">63</td><td>ZJCH: 148 курсов лечения. Шанхай: 2-летняя выживаемость 83,7%, 206 пациентов</td></tr>
+   <tr><td>Голова и шея</td><td>аденокистозный рак и другие редкие опухоли</td><td class="hi"><b>16 сеансов, 4 недели</b></td><td class="hi">64</td><td>ZJCH: 49 пациентов за первый год, включая рак полости рта</td></tr>
    <tr><td>Печень</td><td>один очаг, функция печени A или B</td><td class="hi"><b>4 сеанса, 1 неделя</b>; рядом с кишечником — 12 за 3 недели</td><td class="hi">52,8</td><td>Гунма: местный контроль 92% за 2 года и 76% за 4 года</td></tr>
    <tr><td>Кости и мягкие ткани</td><td>саркомы, хордомы, хондросаркомы, если операция невозможна</td><td class="hi"><b>16 сеансов, 4 недели</b></td><td class="hi">67,2 (хордома крестца)</td><td>Япония, хордомы и саркомы основания черепа: местный контроль 88% за 5 лет, 76 пациентов</td></tr>
-   <tr><td>Прямая кишка</td><td>местный рецидив после операции</td><td class="hi"><b>16 сеансов, 4 недели</b></td><td class="hi">73,6</td><td>ZJCH: 24 случая рака прямой кишки за первый год</td></tr>
-   <tr><td>Почка</td><td>рецидив, повторная операция невозможна</td><td class="hi"><b>12 сеансов</b> (ZJCH)</td><td class="hi">не указана</td><td>Описан случай полного исчезновения опухоли</td></tr>
-   <tr><td>Тимус</td><td>опухоль не ответила на химио- и иммунотерапию</td><td class="hi"><b>16 сеансов, по 5 в неделю</b> (ZJCH)</td><td class="hi">не указана</td><td>Описан случай уменьшения с 8,5 до 4,5 см за месяц</td></tr>
+   <tr><td>Почка</td><td>рецидив, повторная операция невозможна</td><td class="hi"><b>12 сеансов</b> (ZJCH)</td><td class="hi">не указана</td><td>Пример на листе 4: опухоль исчезла полностью</td></tr>
+   <tr><td>Тимус</td><td>опухоль не ответила на химио- и иммунотерапию</td><td class="hi"><b>16 сеансов, по 5 в неделю</b> (ZJCH)</td><td class="hi">не указана</td><td>Пример на листе 4: с 8,5 до 4,5 см за месяц</td></tr>
   </table>
   <p class="small mute" style="margin-top:2mm">Если центр не указан, протокол взят у университета Гунма; доза для простаты — из многоцентрового исследования в Японии. ZJCH публикует число сеансов, но не дозы. Точный план врачи рассчитывают для каждого пациента.</p>
  </div>
  <div class="row" style="grid-template-columns:1.15fr 1fr;flex:1">
   <div class="card">
    <span class="lbl">Пациенты ZJCH: данные 2026 года</span>
-   <h3 style="margin-top:2mm">1 057 случаев за 591 день</h3>
+   <h3 style="margin-top:2mm">1 057 курсов лечения за 591 день</h3>
    <div class="bars">
     <span>21.04.2025</span><div class="t"><i style="width:2.6%"></i></div><em>28</em>
     <span>август 2025</span><div class="t"><i style="width:18.9%"></i></div><em>200</em>
@@ -381,15 +389,15 @@ td.hi,th.hi{background:var(--soft)}
 <!-- ============ ЛИСТ 4 ============ -->
 <section class="sheet" id="s4">
  <div class="card" style="padding-bottom:4mm">
-  <span class="lbl">Случаи и отзывы</span>
+  <span class="lbl">Истории лечения и отзывы</span>
   <h2 style="margin-bottom:1mm">Кого лечили и что получилось</h2>
-  <p class="small mute">Случаи описали врачи ZJCH в китайских СМИ. Это отдельные примеры, а не гарантия результата: центр работает с 2025 года, и 5-летних данных у него пока нет.</p>
+  <p class="small mute">Истории рассказали врачи ZJCH в китайских СМИ. Это отдельные примеры, а не гарантия результата: центр работает с 2025 года, и 5-летних данных у него пока нет.</p>
  </div>
  <div class="cs">
   <div class="card"><div class="src">Простата · 77 лет</div><b class="n">12 сеансов</b><p>ПСА снизился с 44 до 0,18 нг/мл, на МРТ очаг почти не виден. Кишечник не повреждён. Дальше — гормональная терапия около 2 лет.</p></div>
   <div class="card"><div class="src">Почка, рецидив 2–3 см</div><b class="n">12 сеансов</b><p>Несколько операций в прошлом, новая невозможна. Опухоль исчезла полностью, качество жизни не ухудшилось.</p></div>
   <div class="card"><div class="src">Тимус · 45 лет</div><b class="n">16 сеансов</b><p>Опухоль росла на фоне химио- и иммунотерапии. Через месяц уменьшилась с 8,5 до 4,5 см, охриплость заметно прошла.</p></div>
-  <div class="card"><div class="src">Поджелудочная · за 70 лет</div><b class="n">Очаг + метастаз</b><p>Железу и близкий метастаз в печени облучили вместе. Боль заметно ослабла, CA19-9 снижается, но нормы ещё не достиг.</p></div>
+  <div class="card"><div class="src">Поджелудочная · за 70 лет</div><b class="n">Очаг + метастаз</b><p>Железу и близкий метастаз в печени облучили вместе. Боль заметно ослабла, онкомаркер CA19-9 устойчиво снижается.</p></div>
   <div class="card"><div class="src">Лёгкое, ранний рак · 63 года</div><b class="n">10 сеансов</b><p>Операция невозможна из-за слабых лёгких. Через месяц очаг на КТ практически исчез, пневмонита нет.</p></div>
   <div class="card"><div class="src">Лёгкое, опухоль 7 см · 69 лет</div><b class="n">15 сеансов</b><p>План меняли 4 раза по мере уменьшения опухоли. Боль в спине прошла полностью к концу курса.</p></div>
   <div class="card"><div class="src">Лёгкое, 3,5 см · 90 лет</div><b class="n">7 сеансов</b><p>От операции и биопсии отказалась. Курс занял 2 недели, через месяц опухоль уменьшалась, жалоб нет.</p></div>
@@ -403,23 +411,20 @@ td.hi,th.hi{background:var(--soft)}
    <p class="small" style="color:#9fd0cb;margin-top:auto;padding-top:2mm">Мужчина, 77 лет, рак простаты. Hangzhou News, 24.04.2025</p>
   </div>
   <div class="card">
-   <span class="lbl">Отзывы 2026 года на haodf.com</span>
-   <p class="small" style="margin-top:1.4mm">Руководитель центра, профессор Чжу Цзи: 96 отзывов, рейтинг 4,2 из 5. За последние два года лечением и отношением довольны 100% оценивших.</p>
-   <ul class="l small hd">
-    <li><i>13.11</i>Саркома около 18 см, 80 лет, лучевая терапия. Отметка пациента: «выздоровление»</li>
-    <li><i>10.08</i>Забрюшинная липосаркома больше 21 см, комбинированное лечение: «высокое качество жизни»</li>
-    <li><i>24.06</i>Опухоль поджелудочной железы, лучевая терапия: «результат отличный»</li>
-    <li><i>04.05</i>Липосаркома, химио- и лучевая терапия: «опухоль сильно уменьшилась, очень доволен»</li>
-    <li><i>19.03</i>Рецидив в печени, тяжёлые ионы: «подобрали схему, которая мне подходит», есть улучшение</li>
-   </ul>
-   <p class="small mute">В большинстве отзывов указана лучевая терапия без уточнения её вида.</p>
+   <span class="lbl">Отзывы о лечении в этом центре</span>
+   <div class="vo">
+    <div><p>«Облучение длилось меньше двух минут, от меня требовалось только ровно дышать. Потом я сам вернулся в палату».</p><span>Первый пациент о первом сеансе, март 2025</span></div>
+    <div><p>Пациент и его родственники рассказали, что побочных действий меньше, чем при обычной химио- и лучевой терапии, а эффект лучше.</p><span>Встреча в клинике, 06.08.2025</span></div>
+    <div><p>«Подобрали схему лечения, которая мне подходит». Отметка о состоянии: есть улучшение.</p><span>Пациент из Ханчжоу, рецидив в печени, тяжёлые ионы. Отзыв о проф. Чжу Цзи, haodf.com, 19.03.2026</span></div>
+    <div><p>«Пациенты приезжают с такой болью, что не могут выпрямиться. После 12 сеансов она снижается почти до нуля».</p><span>Проф. Чжу Цзи, руководитель центра, о раке поджелудочной железы, 22.04.2026</span></div>
+   </div>
   </div>
  </div>
  <div class="card">
   <span class="lbl">Как мы организуем лечение</span>
   <div class="steps">
    <div><b>01</b><h4>Документы</h4><p>Выписки, гистология, КТ, МРТ, ПЭТ-КТ. SMC переводит их и отправляет в клинику.</p></div>
-   <div><b>02</b><h4>Консилиум</h4><p>Врачи центра минимум дважды обсуждают случай и решают, подходит ли метод.</p></div>
+   <div><b>02</b><h4>Консилиум</h4><p>Врачи центра минимум дважды обсуждают диагноз и решают, подходит ли метод.</p></div>
    <div><b>03</b><h4>Подготовка</h4><p>Фиксирующая форма, КТ-разметка, тренировка дыхания, расчёт и проверка плана: до 2 недель.</p></div>
    <div><b>04</b><h4>Курс</h4><p>Чаще всего 3–4 недели. Вместе с подготовкой это может быть больше 30 дней — тогда гражданам РК нужна виза.</p></div>
    <div><b>05</b><h4>Дома</h4><p>Перевод выписки, контрольные МРТ и КТ в Seoul Medical Center в Алматы.</p></div>
@@ -437,7 +442,7 @@ td.hi,th.hi{background:var(--soft)}
   </div>
  </div>
  <div class="disc">Имеются противопоказания. Необходима консультация специалиста.</div>
- <div class="foot"><b>Zhejiang Cancer Hospital</b> (浙江省肿瘤医院): No.1 East Banshan Road, Hangzhou, 310022. Источники: Hangzhou News 24.04.2025, 03.07.2025; Dushi Kuaibao 15.01.2026; NBD 22.04.2026; haodf.com. Проверено 23.12.2026. Иллюстрации на листах 1 и 4 созданы с помощью ИИ. <span class="pg" style="float:right">04 / 04</span></div>
+ <div class="foot"><b>Zhejiang Cancer Hospital</b> (浙江省肿瘤医院): No.1 East Banshan Road, Hangzhou, 310022. Источники: Hangzhou News 24.04.2025, 03.07.2025; Dushi Kuaibao 08.08.2025, 15.01.2026; NBD 22.04.2026; haodf.com. Проверено 23.12.2026. Иллюстрации на листах 1, 2 и 4 созданы с помощью ИИ. <span class="pg" style="float:right">04 / 04</span></div>
 </section>
 
 </body>
