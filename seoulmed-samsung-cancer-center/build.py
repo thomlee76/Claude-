@@ -180,12 +180,12 @@ H=f'''<!DOCTYPE html>
   <div class="card"><span class="lbl">Меньше побочных действий</span><p class="small" style="margin-top:2mm">Рак ротоглотки: томотерапия и томотерапия вместе с протонами</p>
    <div class="bars" style="grid-template-columns:auto 1fr auto"><span style="grid-column:1/-1"><b>Воспаление слизистой</b></span><span>без протонов</span><div class="t"><i style="width:83.4%"></i></div><em>41,7%</em><span>с протонами</span><div class="t"><i class="top" style="width:27.8%"></i></div><em>13,9%</em><span style="grid-column:1/-1"><b>Нужны сильные обезболивающие</b></span><span>без протонов</span><div class="t"><i style="width:100%"></i></div><em>50,0%</em><span>с протонами</span><div class="t"><i class="top" style="width:50%"></i></div><em>25,0%</em></div></div>
  </div>
- <div class="g2"><div class="ph" style="height:34mm"><img src="img/proton-room.webp" alt="Зал протонной терапии"><span>Зал облучения. Фото: Samsung Medical Center</span></div><div class="ph" style="height:34mm"><img src="img/gantry.webp" alt="Поворотная установка гантри"><span>Гантри вращается вокруг пациента на 360°</span></div></div>
+ <div class="g2"><div class="ph" style="height:34mm"><img src="img/proton-room.webp" alt="Зал протонной терапии"><span>Зал облучения. Фото: Samsung Medical Center</span></div><div class="ph" style="height:34mm"><img src="img/gantry.webp" alt="Схема: две поворотные установки гантри"><span>Два гантри, вращение 360°. Иллюстрация: ИИ по схеме клиники</span></div></div>
  <div class="row" style="grid-template-columns:1.25fr 1fr;flex:1">
   <div class="card"><span class="lbl">Сеансов протонной терапии в год</span><div class="cols">{cols}</div></div>
   <div class="card"><span class="lbl">Оборудование</span><ul class="l small" style="margin-top:1.6mm"><li><i>360°</i>гантри с конусно-лучевой КТ, первая в Корее</li><li><i>Дыхание</i>пучок включается в нужный момент вдоха и выдоха</li><li><i>2 режима</i>широкий пучок или точное сканирование</li><li><i>&gt; 7 000</i>пациентов с декабря 2015 года</li></ul></div>
  </div>
- {foot(6,"Источники: SCCC Outcomes Book 2026; брошюра клиники 2026 (число сеансов, данные 2024); Kim et al., Cancers 2021; сайт клиники. Рисунок: ИИ.")}
+ {foot(6,"Источники: SCCC Outcomes Book 2026; брошюра клиники 2026 (число сеансов, данные 2024); Kim et al., Cancers 2021; сайт клиники. Рисунки: ИИ.")}
 
 <section class="sheet" id="s7">
  <div class="card" style="padding-bottom:3.8mm"><span class="lbl">Новые методы</span><h2 style="margin-bottom:1mm">Когда обычного лечения недостаточно</h2><p>Эти методы предлагают прежде всего пациентам, у которых болезнь вернулась или не ответила на стандартную терапию.</p></div>
