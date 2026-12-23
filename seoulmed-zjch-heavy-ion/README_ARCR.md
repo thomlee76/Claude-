@@ -8,7 +8,8 @@
 | `src.html` | Исходник: из него `index.html` собирается скриптом |
 | `img/beam.webp`, `img/lake.webp` | Иллюстрации, сделаны в Recraft (ИИ) |
 | `img/body.webp`, `img/step-ring.webp`, `img/step-target.webp`, `img/step-dna.webp` | Иллюстрации к листу 2, сделаны в Recraft (ИИ). Лучи, опухоль и подписи нарисованы поверх в SVG |
-| `img/building.webp`, `img/cutaway.webp` | Фото здания и схема центра из брошюры ZJCH Quick Facts 2025 |
+| `img/building.webp` | Фото здания из брошюры ZJCH Quick Facts 2025 |
+| `img/cutaway.webp` | Схема центра: перерисована в Recraft (ИИ) по рисунку из той же брошюры. Планировку должна подтвердить клиника |
 | `img/logo.svg` | Логотип SMC с сайта |
 
 ## Размещение

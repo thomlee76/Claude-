@@ -77,14 +77,13 @@ th,td{text-align:left;padding:1.05mm 2mm;border-top:1px solid var(--line);vertic
 th{font-family:var(--mid);font-weight:500;text-transform:uppercase;font-size:7.4pt;color:var(--deep);border-top:0}
 td:first-child{font-family:var(--mid);font-weight:500;width:27%}
 td.hi,th.hi{background:var(--soft)}
-.ctr{display:grid;grid-template-columns:1.05fr 1fr;gap:5mm}
-.fig{position:relative}
-.fig .im{position:relative;width:88%}
-.fig .im b,.key b{display:inline-block;width:4.2mm;height:4.2mm;border-radius:50%;background:var(--ink);color:#fff;font-family:var(--mid);font-weight:500;font-size:6.8pt;text-align:center;line-height:4.2mm}
-.fig .im b{position:absolute;right:-4.4mm;transform:translateY(-50%)}
-.key{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:1mm 3mm;font-size:7.5pt;line-height:1.2;margin-top:2mm}
-.key li{display:flex;gap:1.4mm;align-items:flex-start}
-.key b{flex:none}
+.ctr{display:grid;grid-template-columns:1.4fr 1fr;gap:5mm;align-items:center}
+.sch{position:relative}.sch img{width:100%}
+.sch b,.key b{display:inline-block;width:5.4mm;height:5.4mm;border-radius:50%;background:var(--ink);color:#fff;font-size:9pt;text-align:center;line-height:5.4mm;flex:none}
+.sch b,.sch span{position:absolute;transform:translate(-50%,-50%);box-shadow:0 0 0 1.5px #fff}
+.sch span{background:var(--ink);color:#fff;font-family:var(--mid);font-weight:500;font-size:8.4pt;line-height:1;padding:1.5mm 2.4mm;border-radius:5px}
+.key{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:1.6mm 3mm;font-size:8pt;line-height:1.25;margin:0 0 1mm;padding-bottom:2mm;border-bottom:1px solid var(--line)}
+.key li{display:flex;gap:1.8mm;align-items:flex-start}
 .bld{border-radius:8px;overflow:hidden;position:relative;margin-top:3mm}
 .bld img{width:100%;height:34mm;object-fit:cover;object-position:50% 60%;filter:saturate(.8)}
 .bld span{position:absolute;left:2mm;bottom:2mm;background:rgba(14,30,29,.72);color:#fff;font-size:6.8pt;padding:.8mm 2mm;border-radius:4px}
@@ -150,7 +149,7 @@ td.hi,th.hi{background:var(--soft)}
 .dz{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:4px}
 .dz div{background:var(--soft);border-radius:6px;padding:1.6mm 2.2mm}.dz span{display:block;font-size:7.4pt;line-height:1.2;color:var(--deep)}.dz b{display:block;font-size:9pt;line-height:1.25}
 .dz .on{background:var(--ink);color:#fff}.dz .on span{color:#cfe3df}
-.how{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}.how .card{padding:2.4mm 2.4mm 3.4mm}.how img{width:100%;border-radius:7px;height:22mm;object-fit:cover}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}.how .card{padding:2.2mm 2.2mm 2.4mm}#s2>.card:first-child{padding:4.2mm 5.2mm 3.6mm}.how img{width:100%;border-radius:7px;height:20mm;object-fit:cover}
 .how h3{margin:2.6mm 1.6mm 1.2mm}.how h3 i{font-style:normal;color:var(--sage);margin-right:2mm}.how p{padding:0 1.6mm}
 .fx{display:grid;grid-template-columns:repeat(4,1fr)}.fx div{border-left:1px solid var(--line);padding:0 3mm}.fx div:first-child{border:0;padding-left:0}
 .fx b{display:block;font-family:var(--eng);font-weight:500;font-size:15pt;line-height:1;text-transform:uppercase}.fx span{display:block;font-size:7.8pt;line-height:1.25;margin-top:1mm}
@@ -171,9 +170,9 @@ td.hi,th.hi{background:var(--soft)}
  .ctr,.cta,.rev{grid-template-columns:1fr}
  .ind{grid-template-columns:1fr}
  .cmp,.how,.vo{grid-template-columns:1fr}.how .card{padding:10px 10px 16px}.how img{height:130px}.dz span{font-size:11.5px}.dz b{font-size:14px}.dz div{padding:8px}.fx{grid-template-columns:1fr 1fr;gap:14px 0}.fx div:nth-child(odd){border:0;padding-left:0}.fx b{font-size:23px}.fx span,.vo span{font-size:12.5px}.vo p{font-size:14.5px}
- .cs{grid-template-columns:1fr}.cs p,.src,.pt,.gr{font-size:13px}.cs .n{font-size:24px}.qt .q{font-size:28px}.no li i{min-width:18px!important}.pt{min-width:0}.pt td:first-child{min-width:110px}.pt td{min-width:130px}#s3 .bld img{height:120px}#s4 .cta h2{font-size:30px}#s4 .card,#s4 .cs .card,#s4 .cta{padding:16px}#s4 .cta .btn{padding:12px 14px}
+ .cs{grid-template-columns:1fr}.cs p,.src,.pt,.gr{font-size:13px}.cs .n{font-size:24px}.qt .q{font-size:28px}.no li i{min-width:18px!important}.pt{min-width:0}.pt td:first-child{min-width:110px}.pt td{min-width:130px}#s3 .bld img{height:120px}#s2>.card:first-child{padding:16px}#s4 .cta h2{font-size:30px}#s4 .card,#s4 .cs .card,#s4 .cta{padding:16px}#s4 .cta .btn{padding:12px 14px}
  .steps{grid-template-columns:1fr;gap:12px}.steps div{border-left:0;border-top:1px solid var(--line);padding:10px 0 0}
- .small,.ind p,.rev p,.steps p,.bars,table,.fig .lab{font-size:13px}
+ .small,.ind p,.rev p,.steps p,.bars,table,.key{font-size:13px}
  .steps h4{font-size:13px}.price b{font-size:20px}
  .foot{font-size:11.5px}.disc{font-size:11px}
  .bar img{height:24px}.bar .m .pill:not(.d){display:none}
@@ -305,31 +304,28 @@ td.hi,th.hi{background:var(--soft)}
   <div class="fx">
    <div><b>В 2–3 раза</b><span>сильнее действует на опухоль, чем обычное облучение в той же дозе</span></div>
    <div><b>1–2 минуты</b><span>длится само облучение за сеанс</span></div>
-   <div><b>12–16 сеансов</b><span>в обычном курсе; при стандартном облучении часто <span style="display:inline;font-size:inherit;white-space:nowrap">25–35</span></span></div>
+   <div><b>12–16 сеансов</b><span>в обычном курсе; при обычном облучении часто&nbsp;<span style="display:inline;font-size:inherit;white-space:nowrap">25–35</span></span></div>
    <div><b>Без операции</b><span>и без наркоза, можно лечиться амбулаторно</span></div>
   </div>
  </div>
 
- <div class="card" style="flex:1">
+ <div class="card" style="flex:1;padding:4mm 5.2mm 3mm">
   <span class="lbl">Центр тяжёлых ионов ZJCH</span>
-  <div class="ctr" style="margin-top:2mm">
-   <div class="fig">
-    <div class="im"><img src="img/cutaway.webp" alt="Схема Центра тяжёлых ионов: ускоритель и 4 процедурных зала">
-     <b style="top:27%">1</b><b style="top:59%">5</b><b style="top:71%">4</b><b style="top:81%">3</b><b style="top:90%">2</b></div>
-   </div>
+  <div class="ctr">
+   <div class="sch"><img src="img/cutaway.webp" alt="Схема Центра тяжёлых ионов в разрезе: кольцевой ускоритель и 4 зала облучения">
+    <span style="left:23.8%;top:68.4%">Ускоритель</span><b style="left:50.8%;top:54.9%">1</b><b style="left:59.6%;top:50.0%">2</b><b style="left:68.0%;top:45.6%">3</b><b style="left:78.8%;top:39.7%">4</b></div>
    <div>
+    <ol class="key"><li><b>1</b><span><strong>Зал 1.</strong> Пучок идёт сбоку</span></li><li><b>2</b><span><strong>Зал 2.</strong> Сбоку и сверху</span></li><li><b>3</b><span><strong>Зал 3.</strong> Под углом 45°</span></li><li><b>4</b><span><strong>Зал 4.</strong> Сбоку; возможна установка гантри — поворотной системы</span></li></ol>
     <ul class="l small">
      <li><i>2025</i>открыт 13 февраля, первый пациент — 11 марта; первая в Восточном Китае установка китайского производства</li>
-     <li><i>Здание</i>13 693 м², 4 зала облучения</li>
-     <li><i>Кампус</i>на главном кампусе онкобольницы: обследования и консилиумы — рядом</li>
-     <li><i>Техника</i>установка разработана Институтом современной физики Академии наук Китая (Ланьчжоу)</li>
+     <li><i>Место</i>на главном кампусе онкобольницы, здание 13 693 м²; обследования и консилиумы рядом</li>
+     <li><i>Техника</i>разработка Института современной физики Академии наук Китая (Ланьчжоу)</li>
      <li><i>Контроль</i>в 2026 году первым в Китае прошёл дозиметрический аудит IROC (MD Anderson, США)</li>
     </ul>
-    <ol class="key" style="margin-top:2.4mm;padding-top:2.4mm;border-top:1px solid var(--line)"><li><b>1</b>Синхротрон — ускоритель ионов</li><li><b>2</b>Зал 1: горизонтальный пучок</li><li><b>3</b>Зал 2: горизонтальный и вертикальный</li><li><b>4</b>Зал 3: пучок под углом 45°</li><li><b>5</b>Зал 4: горизонтальный, с возможностью установки гантри</li></ol>
    </div>
   </div>
  </div>
- <div class="foot">Источники: Quick Facts 2025 (ZJCH); Hangzhou Daily, 27.02.2025; eHangzhou, 12.02.2025; Hangzhou News, 03.11.2026; NBD, 22.04.2026. Схемы упрощены, иллюстрации созданы с помощью ИИ. <span class="pg" style="float:right">02 / 04</span></div>
+ <div class="foot">Источники: Quick Facts 2025 (ZJCH); Hangzhou Daily, 27.02.2025; eHangzhou, 12.02.2025; Hangzhou News, 03.11.2026; NBD, 22.04.2026. Иллюстрации: ИИ; схема центра — по рисунку клиники. <span class="pg" style="float:right">02 / 04</span></div>
 </section>
 
 <!-- ============ ЛИСТ 3 ============ -->
