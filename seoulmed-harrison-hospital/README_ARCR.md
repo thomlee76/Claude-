@@ -3,7 +3,8 @@
 ## Файлы
 | Файл | Что это |
 |---|---|
-| `index.html` | Страница на 4 листа (A4), на телефоне — одна колонка |
+| `index.html` | Страница для сайта: сплошная, без номеров листов. Собирается: `python3 seoulmed-tools/site.py` |
+| `print.html` | Печатная версия на листах A4, из неё сделан PDF |
 | `harrison-hospital-brochure.pdf` | Готовый PDF, 4 страницы A4 |
 | `build.py` | Собирает `index.html`. Стиль берёт из `../seoulmed-samsung-cancer-center/index.html` |
 | `img/building, lobby, surgery, rehab, imaging, room .webp` | Фото клиники с портала медтуризма района Каннам |

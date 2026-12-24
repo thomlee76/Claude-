@@ -3,7 +3,8 @@
 ## Файлы
 | Файл | Что это |
 |---|---|
-| `index.html` | Страница на 8 листов (A4). На телефоне — одна колонка, при печати — ровно 8 страниц |
+| `index.html` | Страница для сайта: сплошная, без номеров листов. Собирается: `python3 seoulmed-tools/site.py` |
+| `print.html` | Печатная версия на листах A4, из неё сделан PDF |
 | `samsung-cancer-center-brochure.pdf` | Готовый PDF, 8 страниц A4 |
 | `build.py` | Собирает `index.html`: `python3 build.py`. Стиль берёт из `../seoulmed-zjch-heavy-ion/src.html` |
 | `img/building, surgery, lounge, room .webp` | Фото из официальной брошюры клиники 2026 |

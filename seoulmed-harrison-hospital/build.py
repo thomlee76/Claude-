@@ -1,6 +1,6 @@
 import re,os
 D=os.path.dirname(os.path.abspath(__file__))+'/'
-css=re.search(r'<style>(.*?)</style>',open(D+'../seoulmed-samsung-cancer-center/index.html').read(),re.S).group(1)
+css=re.search(r'<style>(.*?)</style>',open(D+'../seoulmed-samsung-cancer-center/print.html').read(),re.S).group(1)
 own='''
 .hero{background-position:100% 50%!important;background-size:cover!important}
 .ops{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm;margin-top:2.6mm}.ops svg{display:block;width:100%;border-radius:8px;background:#04100f}.ops h3{font-size:14pt;margin:2mm 0 .8mm}.ops text{font-family:var(--mid),"Fira Sans Condensed";font-weight:500;font-size:20px;fill:#fff;paint-order:stroke;stroke:#04100f;stroke-width:5px;stroke-linejoin:round}
@@ -91,4 +91,4 @@ H=f'''<!DOCTYPE html>
  {foot(4,'<b>Cheongdam Harrison Hospital</b> (청담해리슨병원): 646 Samseong-ro, Gangnam-gu, Seoul. Пн–пт 9:00–18:00, сб 9:00–13:00. Источники: порталы медтуризма Каннама и Сеула, Vegan News 31.10.2024. Проверено 24.12.2026. Фон блока контактов создан с помощью ИИ.')}
 </body></html>'''
 h0,b0=H.split('</head>');H=h0+'</head>'+re.sub(r'(<[^>]*>)|(?<=\d) (?=\d{3}(?!\d))',lambda m:m.group(1) or '\u00a0',b0)
-open(D+'index.html','w').write(H)
+open(D+'print.html','w').write(H)

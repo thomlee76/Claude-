@@ -180,7 +180,7 @@ td.hi,th.hi{background:var(--soft)}
  table{display:block;overflow-x:auto}.gr{display:table}
  .cta h2{font-size:34px}.cta .btn{font-size:12.5px;padding:12px 14px}
 }
-@page{size:A4;margin:0}
+
 @media print{
  html,body{background:#fff}
  .tool,.noprint{display:none!important}
@@ -188,21 +188,27 @@ td.hi,th.hi{background:var(--soft)}
  .sheet:last-child{page-break-after:auto;break-after:auto}
  .glass div{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(231,240,238,.16)}
 }
+
+main{display:block}.sheet{width:auto!important;height:auto!important;min-height:0;margin:0!important;padding:0!important;overflow:visible!important;background:none!important;border-radius:0!important}
+main{width:210mm;margin:0 auto;padding:16px 0 28px;display:flex;flex-direction:column;gap:5px}
+.sheet{scroll-margin-top:56px}
+.bc{font-size:9.4pt;color:var(--mute);padding:1mm 1mm 2mm}.bc b{color:var(--ink);font-family:var(--mid);font-weight:500}
+.nav{position:sticky;top:0;z-index:9;display:flex;gap:4px;overflow-x:auto;background:var(--bg);padding:6px 0;scrollbar-width:none}.nav::-webkit-scrollbar{display:none}
+.nav a{flex:none;background:#fff;color:var(--ink);text-decoration:none;border-radius:6px;padding:2mm 3.2mm;font-family:var(--mid);font-weight:500;font-size:9pt;line-height:1.2}.nav a:hover,.nav a:focus-visible{background:var(--ink);color:#fff}
+.note{font-size:8pt;line-height:1.35;color:var(--mute);padding:0 1mm}
+.src{font-size:8pt;line-height:1.45;color:var(--mute);padding:1mm}.src summary{cursor:pointer;font-family:var(--mid);font-weight:500}.src p{margin-top:1.4mm;max-width:170mm}
+.sheet>.ph.f,.sheet .row>.ph.f{min-height:52mm!important}.sheet>.cta{min-height:58mm}
+@media (min-width:841px){.one ul.l{columns:2;column-gap:8mm}.one ul.l li{break-inside:avoid}}
+@media (min-width:1000px){main{zoom:1.25}}@media (min-width:1240px){main{zoom:1.5}}
+@media (max-width:840px){main{width:auto;padding:10px;gap:5px}.sheet{gap:5px}.bc{font-size:13px}.nav a{font-size:13.5px;padding:10px 13px}.note,.src{font-size:12px}.src p{max-width:none}}
 </style>
 </head>
 <body>
 
-<div class="tool noprint">
- <span class="t">Брошюра · 4 листа · A4</span>
- <div><a class="btn l" href="zjch-heavy-ion-brochure.pdf" download>Скачать PDF ↓</a><button class="btn" onclick="window.print()">Печать</button></div>
-</div>
-
-<!-- ============ ЛИСТ 1 ============ -->
+<main><div class="bc">Медтуризм / Китай / <b>Zhejiang Cancer Hospital</b></div>
+<nav class="nav" aria-label="Разделы страницы"><a href="#s1">О клинике</a><a href="#s2">Как работает метод</a><a href="#s3">Что лечат</a><a href="#s4">Результаты и запись</a></nav>
 <section class="sheet" id="s1">
- <div class="bar">
-  <img src="img/logo.svg" alt="Seoul Medical Center">
-  <div class="m"><span class="pill">Медтуризм</span><span class="pill d">Китай · Ханчжоу</span></div>
- </div>
+ 
 
  <div class="hero">
   <div>
@@ -255,10 +261,10 @@ td.hi,th.hi{background:var(--soft)}
    </ul>
   </div>
  </div>
- <div class="foot">* Данные центра, опубликованы 25.10.2026. Остальные цифры: Quick Facts 2025 (ZJCH). <span class="pg" style="float:right">01 / 04</span></div>
+ <p class="note">* Данные центра на 22.10.2026.</p>
 </section>
 
-<!-- ============ ЛИСТ 2 ============ -->
+
 <section class="sheet" id="s2">
  <div class="card">
   <span class="lbl">Метод</span>
@@ -325,10 +331,10 @@ td.hi,th.hi{background:var(--soft)}
    </div>
   </div>
  </div>
- <div class="foot">Источники: Quick Facts 2025 (ZJCH); Hangzhou Daily, 27.02.2025; eHangzhou, 12.02.2025; Hangzhou News, 03.11.2026; NBD, 22.04.2026. Иллюстрации: ИИ; схема центра — по рисунку клиники. <span class="pg" style="float:right">02 / 04</span></div>
+ 
 </section>
 
-<!-- ============ ЛИСТ 3 ============ -->
+
 <section class="sheet" id="s3">
  <div class="card" style="padding-bottom:4mm">
   <span class="lbl">Показания и протоколы</span>
@@ -346,8 +352,8 @@ td.hi,th.hi{background:var(--soft)}
    <tr><td>Голова и шея</td><td>аденокистозный рак и другие редкие опухоли</td><td class="hi"><b>16 сеансов, 4 недели</b></td><td class="hi">64</td><td>ZJCH: 49 пациентов за первый год, включая рак полости рта</td></tr>
    <tr><td>Печень</td><td>один очаг, функция печени A или B</td><td class="hi"><b>4 сеанса, 1 неделя</b>; рядом с кишечником — 12 за 3 недели</td><td class="hi">52,8</td><td>Гунма: местный контроль 92% за 2 года и 76% за 4 года</td></tr>
    <tr><td>Кости и мягкие ткани</td><td>саркомы, хордомы, хондросаркомы, если операция невозможна</td><td class="hi"><b>16 сеансов, 4 недели</b></td><td class="hi">67,2 (хордома крестца)</td><td>Япония, хордомы и саркомы основания черепа: местный контроль 88% за 5 лет, 76 пациентов</td></tr>
-   <tr><td>Почка</td><td>рецидив, повторная операция невозможна</td><td class="hi"><b>12 сеансов</b> (ZJCH)</td><td class="hi">не указана</td><td>Пример на листе 4: опухоль исчезла полностью</td></tr>
-   <tr><td>Тимус</td><td>опухоль не ответила на химио- и иммунотерапию</td><td class="hi"><b>16 сеансов, по 5 в неделю</b> (ZJCH)</td><td class="hi">не указана</td><td>Пример на листе 4: с 8,5 до 4,5 см за месяц</td></tr>
+   <tr><td>Почка</td><td>рецидив, повторная операция невозможна</td><td class="hi"><b>12 сеансов</b> (ZJCH)</td><td class="hi">не указана</td><td>Пример ниже: опухоль исчезла полностью</td></tr>
+   <tr><td>Тимус</td><td>опухоль не ответила на химио- и иммунотерапию</td><td class="hi"><b>16 сеансов, по 5 в неделю</b> (ZJCH)</td><td class="hi">не указана</td><td>Пример ниже: с 8,5 до 4,5 см за месяц</td></tr>
   </table>
   <p class="small mute" style="margin-top:2mm">Если центр не указан, протокол взят у университета Гунма; доза для простаты — из многоцентрового исследования в Японии. ZJCH публикует число сеансов, но не дозы. Точный план врачи рассчитывают для каждого пациента.</p>
  </div>
@@ -379,10 +385,10 @@ td.hi,th.hi{background:var(--soft)}
    <div class="bld"><img src="img/building.webp" alt="Здание Центра тяжёлых ионов Zhejiang Cancer Hospital"><span>Центр тяжёлых ионов. Фото: Zhejiang Cancer Hospital</span></div>
   </div>
  </div>
- <div class="foot">Источники: Gunma University (протоколы 2017, брошюра 03.2025); J-CROS (простата); Шанхайский центр протонной и ионной терапии, 2020; NBD, 22.04.2026; «Ханчжоу Цзунхэ», 25.10.2026; Quick Facts 2025. <span class="pg" style="float:right">03 / 04</span></div>
+ 
 </section>
 
-<!-- ============ ЛИСТ 4 ============ -->
+
 <section class="sheet" id="s4">
  <div class="card" style="padding-bottom:4mm">
   <span class="lbl">Истории лечения и отзывы</span>
@@ -438,8 +444,9 @@ td.hi,th.hi{background:var(--soft)}
   </div>
  </div>
  <div class="disc">Имеются противопоказания. Необходима консультация специалиста.</div>
- <div class="foot"><b>Zhejiang Cancer Hospital</b> (浙江省肿瘤医院): No.1 East Banshan Road, Hangzhou, 310022. Источники: Hangzhou News 24.04.2025, 03.07.2025; Dushi Kuaibao 08.08.2025, 15.01.2026; NBD 22.04.2026; haodf.com. Проверено 23.12.2026. Иллюстрации на листах 1, 2 и 4 созданы с помощью ИИ. <span class="pg" style="float:right">04 / 04</span></div>
+ 
 </section>
 
-</body>
+<details class="src"><summary>Источники и примечания</summary><p>Данные клиники: Zhejiang Cancer Hospital, Quick Facts 2025. Новости центра: Hangzhou Daily, Hangzhou News, eHangzhou, Dushi Kuaibao, NBD, «Ханчжоу Цзунхэ», 2025–2026; haodf.com. Протоколы лечения: Gunma University, J-CROS, Шанхайский центр протонной и ионной терапии. Часть иллюстраций создана с помощью ИИ, схема центра — по рисунку клиники. Адрес: No.1 East Banshan Road, Hangzhou, 310022. Данные на декабрь 2026 года.</p></details>
+</main></body>
 </html>

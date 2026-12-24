@@ -220,4 +220,4 @@ H=f'''<!DOCTYPE html>
  {foot(8,"<b>Samsung Medical Center</b> (삼성서울병원): 81 Irwon-ro, Gangnam-gu, Seoul 06351. Источники: брошюра клиники 2026, SCCC Outcomes Book 2026. Проверено 23.12.2026. Иллюстрации на листах 6 и 7 и фон на листе 8 созданы с помощью ИИ.")}
 </body></html>'''
 h0,b0=H.split('</head>'); H=h0+'</head>'+re.sub(r'(<[^>]*>)|(?<=\d) (?=\d{3}(?!\d))',lambda m:m.group(1) or '\u00a0',b0)
-open(N+'index.html','w').write(H)
+open(D+'print.html','w').write(H)
