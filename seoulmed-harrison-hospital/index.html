@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Клиника Чхондам Харрисон, Сеул — Seoul Medical Center</title>
+<meta name="description" content="Лечение позвоночника и суставов в клинике Cheongdam Harrison Hospital, Сеул: эндоскопические операции, роботическое эндопротезирование, реабилитация и порядок лечения для пациентов из Казахстана.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans+Condensed:wght@300;400;500&family=Fira+Sans+Extra+Condensed:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e7f0ee;--card:#fff;--ink:#0e1e1d;--deep:#355351;--sage:#639a97;--soft:#eef4f3;--line:#d3e0dd;--mute:#5b6f6d;
+--eng:"Engshrift Medium","Fira Sans Extra Condensed","Arial Narrow",sans-serif;
+--mid:"Mittel Medium","Fira Sans Condensed",Arial,sans-serif;
+--light:"Mittel Light","Fira Sans Condensed",Arial,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg)}
+body{font-family:var(--light);font-weight:300;color:var(--ink);font-size:9.6pt;line-height:1.38;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+b,strong{font-family:var(--mid);font-weight:500}
+
+/* web toolbar */
+.tool{max-width:210mm;margin:16px auto 0;display:flex;gap:6px;align-items:center;justify-content:space-between;padding:0 2px}
+.tool .t{font-family:var(--mid);font-weight:500;text-transform:uppercase;font-size:13px;letter-spacing:.02em}
+.tool .t:before{content:"● "}
+.tool div{display:flex;gap:6px}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:#fff;border-radius:6px;padding:10px 16px;font-family:var(--mid);font-weight:500;text-transform:uppercase;font-size:12.5px;letter-spacing:.02em;border:0;cursor:pointer}
+.btn.l{background:#fff;color:var(--ink)}
+
+/* sheets */
+.sheet{width:210mm;height:297mm;margin:12px auto;background:var(--bg);padding:7mm;display:flex;flex-direction:column;gap:5px;overflow:hidden;position:relative;border-radius:10px}
+.card{background:var(--card);border-radius:10px;padding:5.2mm}
+.dk{background:var(--ink);color:#fff}
+.lbl{font-family:var(--mid);font-weight:500;text-transform:uppercase;font-size:8.4pt;letter-spacing:.03em}
+.lbl:before{content:"● "}
+h1,h2,h3{font-family:var(--eng);font-weight:500;text-transform:uppercase;line-height:.9;letter-spacing:.005em}
+h2{font-size:27pt;margin:1.5mm 0 2.5mm}
+h3{font-size:14pt;margin-bottom:1.4mm}
+p+p{margin-top:1.6mm}
+.mute{color:var(--mute)}
+.small{font-size:8pt;line-height:1.32}
+.row{display:grid;gap:5px}
+
+/* header bar */
+.bar{display:flex;align-items:center;justify-content:space-between;background:#fff;border-radius:8px;padding:2.6mm 4mm}
+.bar img{height:7mm;width:auto}
+.bar .m{display:flex;gap:2mm;align-items:center}
+.pill{font-family:var(--mid);font-weight:500;text-transform:uppercase;font-size:7.6pt;padding:1.6mm 3mm;border-radius:6px;background:var(--bg)}
+.pill.d{background:var(--ink);color:#fff}
+.pg{font-family:var(--mid);font-weight:500;font-size:7.6pt;color:var(--mute);letter-spacing:.04em}
+
+/* hero */
+.hero{position:relative;border-radius:10px;overflow:hidden;background:#071312 url(img/building.webp) 72% 60%/cover no-repeat;color:#fff;padding:7mm 6mm 5mm;display:flex;flex-direction:column;justify-content:space-between;min-height:104mm}
+.hero h1{font-size:50pt;margin:3mm 0 3mm;max-width:150mm}
+.hero h1 small{display:block;font-size:22pt;line-height:1;margin-top:2.4mm;color:#cfe3df}
+.hero .lead{max-width:105mm;font-size:10.2pt;color:#e3eeec}
+.glass{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:6mm}
+.glass div{background:rgba(231,240,238,.14);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.16);border-radius:8px;padding:3mm}
+.glass b{display:block;font-family:var(--eng);font-size:21pt;line-height:.95;font-weight:500}
+.glass span{font-size:7.8pt;line-height:1.25;display:block;margin-top:1mm;color:#e3eeec}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:3mm}
+.stats div{background:var(--soft);border-radius:8px;padding:2.6mm 3mm}
+.stats b{display:block;font-family:var(--eng);font-weight:500;font-size:20pt;line-height:.95}
+.stats span{font-size:7.8pt;line-height:1.25;display:block;margin-top:.8mm;color:var(--deep)}
+ul.l{list-style:none}
+ul.l li{padding:1.3mm 0;border-top:1px solid var(--line);display:flex;gap:2mm}
+ul.l li:first-child{border-top:0}
+ul.l li i{font-style:normal;color:var(--sage);font-family:var(--mid);font-weight:500;min-width:13mm}
+
+/* method */
+table{width:100%;border-collapse:collapse;font-size:8.2pt}
+th,td{text-align:left;padding:1.05mm 2mm;border-top:1px solid var(--line);vertical-align:top}
+th{font-family:var(--mid);font-weight:500;text-transform:uppercase;font-size:7.4pt;color:var(--deep);border-top:0}
+td:first-child{font-family:var(--mid);font-weight:500;width:27%}
+td.hi,th.hi{background:var(--soft)}
+.ctr{display:grid;grid-template-columns:1.4fr 1fr;gap:5mm;align-items:center}
+.sch{position:relative}.sch img{width:100%}
+.sch b,.key b{display:inline-block;width:5.4mm;height:5.4mm;border-radius:50%;background:var(--ink);color:#fff;font-size:9pt;text-align:center;line-height:5.4mm;flex:none}
+.sch b,.sch span{position:absolute;transform:translate(-50%,-50%);box-shadow:0 0 0 1.5px #fff}
+.sch span{background:var(--ink);color:#fff;font-family:var(--mid);font-weight:500;font-size:8.4pt;line-height:1;padding:1.5mm 2.4mm;border-radius:5px}
+.key{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:1.6mm 3mm;font-size:8pt;line-height:1.25;margin:0 0 1mm;padding-bottom:2mm;border-bottom:1px solid var(--line)}
+.key li{display:flex;gap:1.8mm;align-items:flex-start}
+.bld{border-radius:8px;overflow:hidden;position:relative;margin-top:3mm}
+.bld img{width:100%;height:34mm;object-fit:cover;object-position:50% 60%;filter:saturate(.8)}
+.bld span{position:absolute;left:2mm;bottom:2mm;background:rgba(14,30,29,.72);color:#fff;font-size:6.8pt;padding:.8mm 2mm;border-radius:4px}
+
+/* indications */
+.ind{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.ind .card{padding:3.6mm 4mm;display:flex;flex-direction:column;gap:1.2mm}
+.ind h3{font-size:13pt;margin:0}
+.tag{align-self:flex-start;font-family:var(--mid);font-weight:500;text-transform:uppercase;font-size:6.6pt;letter-spacing:.03em;border-radius:5px;padding:.8mm 2mm;background:var(--soft);color:var(--deep)}
+.tag.a{background:var(--ink);color:#fff}
+.tag.b{background:var(--sage);color:#fff}
+.ind p{font-size:8pt;line-height:1.3}
+.bars{display:grid;grid-template-columns:auto 1fr auto;gap:1.7mm 3mm;align-items:center;font-size:7.9pt;margin-top:2.5mm}
+.bars .t{height:3.2mm;background:var(--soft);border-radius:3px;overflow:hidden}
+.bars .t i{display:block;height:100%;background:var(--sage);border-radius:3px}
+.bars .t i.top{background:var(--ink)}
+.bars em{font-style:normal;font-family:var(--mid);font-weight:500;text-align:right}
+
+/* sheet 4 */
+.rev{display:grid;grid-template-columns:repeat(2,1fr);gap:5px}
+.rev .card{padding:4mm}
+.rev .src{font-family:var(--mid);font-weight:500;font-size:7pt;text-transform:uppercase;color:var(--sage);letter-spacing:.03em;margin-bottom:1.2mm}
+.rev p{font-size:8.4pt}
+.price{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:2.6mm}
+.price div{background:var(--soft);border-radius:8px;padding:3mm;display:flex;flex-direction:column;justify-content:space-between;min-height:21mm}
+.price span{font-size:7.9pt;line-height:1.2}
+.price b{font-family:var(--mid);font-weight:400;font-size:13.5pt;line-height:1.05;margin-top:2mm}
+.price div.d{background:var(--ink);color:#fff}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-top:2.6mm}
+.steps div{border-left:1px solid var(--line);padding:0 2.6mm}
+.steps div:first-child{border-left:0;padding-left:0}
+.steps b{display:block;font-family:var(--eng);font-weight:500;font-size:20pt;line-height:.9;color:var(--sage)}
+.steps h4{font-family:var(--mid);font-weight:500;text-transform:uppercase;font-size:7.8pt;margin:1.2mm 0 .8mm}
+.steps p{font-size:7.7pt;line-height:1.28}
+.cta{display:grid;grid-template-columns:1.25fr 1fr;gap:5mm;align-items:end;background:var(--ink) url(img/seoul.webp) center 55%/cover no-repeat;position:relative;overflow:hidden}
+.cta:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,30,29,.92) 0%,rgba(14,30,29,.78) 55%,rgba(14,30,29,.35) 100%)}
+.cta>*{position:relative}
+.cta h2{font-size:25pt;color:#fff;margin:1.5mm 0 2mm}
+.cta p{color:#e3eeec;font-size:8.6pt}
+.cta .c{display:flex;flex-direction:column;gap:1.6mm}
+.cta .btn{justify-content:space-between;font-size:8pt;padding:2.4mm 3.4mm}
+.cta .btn.l{background:#fff}
+.foot{font-size:6.7pt;line-height:1.3;color:var(--mute);padding:0 1mm}
+.foot b{color:var(--ink)}
+.disc{font-family:var(--mid);font-weight:500;text-transform:uppercase;font-size:7.2pt;color:var(--ink);text-align:center;padding:1.6mm;border:1px solid var(--line);border-radius:6px;background:#fff}
+
+.pt{font-size:8pt;line-height:1.25}.pt td,.pt th{padding:1mm 1.8mm}.pt td:first-child{width:17%}.pt td:nth-child(2){width:23%}.pt td.hi b{font-weight:500}
+.gr{margin-top:2.6mm;font-size:7.9pt}.gr td,.gr th{padding:.9mm 0}.gr td:first-child{width:56%;font-family:var(--light);font-weight:300}.gr td:not(:first-child),.gr th:not(:first-child){text-align:right}
+.no li{border-color:rgba(255,255,255,.18)!important}.no li i{color:#9fd0cb!important;min-width:4mm!important}
+#s3 .bld img{height:27mm}
+#s4 .card{padding-top:4mm;padding-bottom:4mm}#s4 .cs .card{padding:2.8mm 3.4mm}
+#s4 .cta{align-items:center;padding:3.6mm 5.2mm}#s4 .cta h2{font-size:17pt;margin:1mm 0}#s4 .cta .btn{padding:2mm 3.4mm}#s4 h2{margin-top:1mm}
+.cs{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}.cs .card{padding:3.2mm 3.4mm}
+.src{font-family:var(--mid);font-weight:500;font-size:7pt;text-transform:uppercase;color:#4a7d7a;letter-spacing:.02em}
+.cs .n{display:block;font-family:var(--eng);font-weight:500;font-size:15pt;line-height:1;text-transform:uppercase;margin:1.2mm 0}
+.cs p{font-size:7.8pt;line-height:1.28}
+.qt{display:flex;flex-direction:column}.qt .q{font-family:var(--eng);font-weight:500;font-size:17pt;line-height:1;text-transform:uppercase;margin:2.4mm 0 2mm}
+.hd{margin:1mm 0}.hd li{padding:.9mm 0}.hd li i{min-width:9mm}
+
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:4mm;margin-top:3mm}
+.pic{position:relative;border-radius:8px;overflow:hidden;background:#04110f}.pic img{width:100%;height:auto}.pic svg{position:absolute;inset:0;width:100%;height:100%}
+.tx{font-family:"Mittel Medium","Fira Sans Condensed",Arial,sans-serif;font-weight:500;font-size:23px;fill:#fff}
+.dz{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:4px}
+.dz div{background:var(--soft);border-radius:6px;padding:1.6mm 2.2mm}.dz span{display:block;font-size:7.4pt;line-height:1.2;color:var(--deep)}.dz b{display:block;font-size:9pt;line-height:1.25}
+.dz .on{background:var(--ink);color:#fff}.dz .on span{color:#cfe3df}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}.how .card{padding:2.2mm 2.2mm 2.4mm}#s2>.card:first-child{padding:4.2mm 5.2mm 3.6mm}.how img{width:100%;border-radius:7px;height:20mm;object-fit:cover}
+.how h3{margin:2.6mm 1.6mm 1.2mm}.how h3 i{font-style:normal;color:var(--sage);margin-right:2mm}.how p{padding:0 1.6mm}
+.fx{display:grid;grid-template-columns:repeat(4,1fr)}.fx div{border-left:1px solid var(--line);padding:0 3mm}.fx div:first-child{border:0;padding-left:0}
+.fx b{display:block;font-family:var(--eng);font-weight:500;font-size:15pt;line-height:1;text-transform:uppercase}.fx span{display:block;font-size:7.8pt;line-height:1.25;margin-top:1mm}
+.vo{display:grid;grid-template-columns:1fr 1fr;gap:3mm 5mm;margin-top:2.4mm}.vo>div{border-top:1px solid var(--line);padding-top:2mm}.vo p{font-size:8.6pt;line-height:1.32}.vo span{display:block;font-size:7.2pt;line-height:1.25;color:var(--mute);margin-top:1.2mm}
+
+
+.hero{min-height:126mm;flex:none;background-color:#0e1e1d}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(9,22,21,.93) 0%,rgba(9,22,21,.8) 40%,rgba(9,22,21,.18) 72%,rgba(9,22,21,.05) 100%),linear-gradient(0deg,rgba(9,22,21,.75) 0%,rgba(9,22,21,0) 45%)}
+.hero>*{position:relative}.hero h1{max-width:118mm}.hero .lead{max-width:92mm}
+.glass div{background:rgba(9,22,21,.62)}
+h2{font-size:25pt}
+.tl{display:grid;grid-template-columns:repeat(6,1fr);margin-top:2.6mm}.tl div{border-top:2px solid var(--sage);padding:2mm 2.4mm 0 0;position:relative}.tl div:before{content:"";position:absolute;left:0;top:-5px;width:8px;height:8px;border-radius:50%;background:var(--ink)}
+.tl b{display:block;font-family:var(--eng);font-weight:500;font-size:15pt;line-height:1}.tl span{display:block;font-size:7.8pt;line-height:1.25;margin-top:1mm}
+.chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:2.6mm}.chips span{background:var(--soft);border-radius:6px;padding:1.5mm 2.6mm;font-size:8.4pt;line-height:1.2}.chips .d{background:var(--ink);color:#fff}
+.sv{display:grid;grid-template-columns:42mm 1fr 15mm 13mm 13mm;align-items:center;font-size:8.6pt}
+.sv>div{border-top:1px solid var(--line);height:8.2mm;display:flex;align-items:center}
+.sv .h{border-top:0;height:7mm;font-family:var(--mid);font-weight:500;font-size:7.4pt;text-transform:uppercase;color:var(--deep)}
+.sv .n{justify-content:flex-end}.sv b{font-size:10pt}.sv .nm{font-family:var(--mid);font-weight:500}
+.sv .tr{position:relative;margin:0 3mm}.sv .tr:before{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:var(--line)}
+.sv .rg{position:absolute;top:50%;height:4px;margin-top:-2px;background:#c5d8d5;border-radius:2px}
+.dot{width:3.4mm;height:3.4mm;border-radius:50%;box-shadow:0 0 0 1.5px #fff;display:inline-block;flex:none}.sv .dot{position:absolute;top:50%;transform:translate(-50%,-50%)}
+.d1{background:var(--ink)}.d2{background:var(--sage)}.d3{background:#fff;border:1.6px solid var(--deep);box-sizing:border-box}
+.lg{display:flex;gap:5mm;font-size:8.2pt;flex-wrap:wrap}.lg span{display:flex;gap:1.6mm;align-items:center}
+.org{display:grid;grid-template-columns:1fr 1fr;gap:5px;flex:1}.org .card{padding:4.2mm 4.6mm;display:flex;flex-direction:column}
+.org .top{display:flex;justify-content:space-between;gap:3mm;align-items:flex-start;margin-bottom:1.6mm}.org h3{font-size:16pt;margin:0}
+.org .sr{text-align:right;flex:none;font-size:7.2pt;line-height:1.2;color:var(--deep)}.org .sr b{display:block;font-family:var(--eng);font-weight:500;font-size:18pt;line-height:.9;color:var(--ink)}
+.org p{font-size:8.7pt;line-height:1.34}.org ul{list-style:none;margin-top:1.8mm}.org li{font-size:8.3pt;line-height:1.28;padding:1.15mm 0;border-top:1px solid var(--line);display:flex;gap:2.4mm}
+.org li b{min-width:17mm;font-size:9.4pt;white-space:nowrap}
+.cols{display:flex;align-items:flex-end;gap:2mm;height:30mm;margin-top:3mm}.cols div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center;font-size:7pt;line-height:1.25}.cols i{display:block;background:var(--sage);border-radius:4px 4px 0 0;margin:.6mm 0}.cols .l i{background:var(--ink)}.cols .l{font-family:var(--mid);font-weight:500}
+.ph{border-radius:8px;overflow:hidden;position:relative}.ph img{width:100%;height:100%;object-fit:cover}.ph span{position:absolute;left:2mm;bottom:2mm;background:rgba(14,30,29,.74);color:#fff;font-size:6.8pt;padding:.8mm 2mm;border-radius:4px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.pr{display:grid;grid-template-columns:1fr 1fr;gap:2mm 5mm;margin-top:2.6mm;font-size:8.2pt}
+.seq{list-style:none;counter-reset:s;margin-top:2mm}.seq li{counter-increment:s;display:flex;gap:2.4mm;font-size:8.4pt;line-height:1.3;padding:1.1mm 0;border-top:1px solid var(--line)}.seq li:first-child{border-top:0}.seq li:before{content:counter(s);font-family:var(--eng);font-weight:500;font-size:12pt;line-height:1;color:var(--sage);min-width:4mm}
+.sheet .foot{margin-top:auto;font-size:7.2pt}
+body{font-size:10.6pt}.small{font-size:9.5pt;line-height:1.36}.lbl{font-size:8.8pt}
+ul.l li{padding:1.75mm 0}ul.l li i{min-width:16mm}
+.stats span,.glass span{font-size:8.8pt}.stats b{font-size:23pt}
+.tl b{font-size:17pt}.tl span{font-size:8.8pt}.chips span{font-size:9.4pt}
+.steps h4{font-size:8.6pt}.steps p{font-size:9pt}.fx b{font-size:18pt}.fx span{font-size:9pt}
+.org p{font-size:10pt;line-height:1.38}.org li{font-size:9.7pt;line-height:1.32;padding:1.75mm 0}.org li b{font-size:11.5pt;min-width:19mm}.org h3{font-size:18pt}.org .sr{font-size:8.2pt}.org .sr b{font-size:23pt}
+.bars{font-size:9.2pt;gap:2.4mm 3mm}.bars .t{height:4.2mm}
+table{font-size:9.8pt}th{font-size:8pt}td,th{padding:1.45mm 2mm}
+.seq li{font-size:9.3pt}.cols{height:41mm}.cols div{font-size:8pt}
+.hero h1 small{font-size:20pt}.hero .lead{font-size:11pt}
+.sv .nm{font-size:9pt}
+#s1 .card{padding:4.4mm 5mm}#s2 .card{padding:4.2mm 5mm}#s7 .card{padding:4mm 5mm}#s6 .card{padding:4mm 5mm}#s6 .cols{height:43mm}
+.cta h2{font-size:22pt}
+
+
+.hero{background-position:100% 50%!important;background-size:cover!important}
+.ops{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm;margin-top:2.6mm}.ops svg{display:block;width:100%;border-radius:8px;background:#04100f}.ops h3{font-size:14pt;margin:2mm 0 .8mm}.ops text{font-family:var(--mid),"Fira Sans Condensed";font-weight:500;font-size:20px;fill:#fff;paint-order:stroke;stroke:#04100f;stroke-width:5px;stroke-linejoin:round}
+#s1 ul.l{font-size:10.4pt}#s1 ul.l li{padding:2.1mm 0}#s1 ul.l li i{min-width:27mm}#s3 ul.l li i,#s4 .l li i{min-width:20mm}#s2 ul.l li i{min-width:20mm}.hero h1 small{font-size:17pt!important}
+.res{display:grid;grid-template-columns:repeat(3,1fr);gap:5mm;margin-top:3.4mm}.res div{border-top:1px solid rgba(255,255,255,.25);padding-top:2.4mm}.res b{display:block;font-family:var(--eng);font-weight:500;font-size:15pt;line-height:1.05;text-transform:uppercase;color:#9fd0cb}.res span{font-size:9.4pt;line-height:1.35;display:block;margin-top:1mm}
+.doc{display:grid;grid-template-columns:1fr 1fr;gap:5px}.doc .card{padding:3.8mm 5mm}.doc h3{font-size:16pt;margin:0 0 .4mm}.doc .ro{font-size:9pt;color:var(--deep);font-family:var(--mid);font-weight:500}.doc ul{list-style:none;margin-top:1.4mm}.doc li{font-size:9.3pt;line-height:1.32;padding:1.2mm 0;border-top:1px solid var(--line)}
+.sheet .card{padding:4.4mm 5mm}
+@media screen and (max-width:840px){
+ body{font-size:15px}.tool{padding:0 10px;flex-wrap:wrap;gap:8px}
+ .sheet .foot{margin-top:0}.sheet{width:auto;height:auto;margin:10px;padding:0;border-radius:0;overflow:visible;background:transparent}
+ .card{padding:16px!important}.hero{min-height:0;padding:22px 16px 14px;background-position:62% 50%}
+ .hero:before{background:linear-gradient(180deg,rgba(9,22,21,.72),rgba(9,22,21,.82))}
+ .hero h1{font-size:44px}.hero h1 small{font-size:22px}
+ .glass,.stats{grid-template-columns:repeat(2,1fr)}.glass b,.stats b{font-size:28px}.glass span,.stats span{font-size:12.5px}
+ h2{font-size:34px}h3,.org h3{font-size:23px}.lbl{font-size:13px}.pill,.pg{font-size:11px}
+ .row,.org,.g2,.cmp,.cta,.pr{grid-template-columns:1fr!important}
+ .small,.org p,.org li,.seq li,.chips span,.lg,.pr{font-size:14px}.org .sr{font-size:12px}.org .sr b{font-size:28px}.org li b{min-width:74px;font-size:15px}
+ .tl{grid-template-columns:1fr 1fr;gap:16px 0}.tl b{font-size:23px}.tl span{font-size:13px}
+ .sv{grid-template-columns:112px 1fr 44px 38px 38px;font-size:12.5px}.sv>div{height:38px;line-height:1.15}.sv .h{font-size:9.5px;letter-spacing:0}.sv b{font-size:14px}.sv .tr{margin:0 8px}.dot{width:11px;height:11px}
+ .fx{grid-template-columns:1fr 1fr;gap:14px 0}.fx div:nth-child(odd){border:0;padding-left:0}.fx b{font-size:23px}.fx span{font-size:13px}.bars{font-size:13.5px}ul.l li i{min-width:74px}
+ .steps{grid-template-columns:1fr;gap:12px}.steps div{border-left:0;border-top:1px solid var(--line);padding:10px 0 0}.steps p,.steps h4{font-size:14px}
+ table{font-size:13px}th{font-size:11px}.dz span{font-size:11.5px}.dz b{font-size:14px}.dz div{padding:8px}
+ .cols{height:130px;gap:4px}.cols div{font-size:9.5px}.ph{height:190px!important}.ph span{font-size:11px}
+ .foot{font-size:11.5px;padding:0 6px}.disc{font-size:11px}.bar img{height:24px}.bar .m .pill:not(.d){display:none}
+ .cta h2{font-size:32px}.cta p{font-size:14px}.cta .btn{font-size:12.5px;padding:12px 14px}
+}
+@media screen and (max-width:840px){.ops,.doc,.res{grid-template-columns:1fr!important}.ops h3{font-size:21px}.doc h3{font-size:22px}.doc li,.doc .ro{font-size:14px}.hero{background-position:72% 50%!important}}
+@page{size:A4;margin:0}
+@media print{html,body{background:#fff}.tool,.noprint{display:none!important}.sheet{margin:0;border-radius:0;break-after:page}.sheet:last-child{break-after:auto}.glass div{backdrop-filter:none;-webkit-backdrop-filter:none}}
+</style></head><body>
+<div class="tool noprint"><span class="t">Брошюра · 4 листа · A4</span><div><a class="btn l" href="harrison-hospital-brochure.pdf" download>Скачать PDF ↓</a><button class="btn" onclick="window.print()">Печать</button></div></div>
+
+<section class="sheet" id="s1">
+ <div class="bar"><img src="img/logo.svg" alt="Seoul Medical Center"><div class="m"><span class="pill">Медтуризм</span><span class="pill d">Корея · Сеул</span></div></div>
+ <div class="hero"><div><span class="lbl">Позвоночник и суставы</span>
+  <h1>Чхондам Харрисон<small>Cheongdam Harrison Hospital, Сеул</small></h1>
+  <p class="lead">Клиника в районе Каннам, где позвоночник оперируют через проколы, под контролем эндоскопа. Seoul Medical Center помогает пациентам из Казахстана получить мнение корейских врачей и организовать лечение.</p></div>
+  <div class="glass"><div><b>1 000+</b><span>эндоскопических операций на позвоночнике за первые 9 месяцев*</span></div><div><b>8</b><span>врачей-специалистов ведут пациентов совместно</span></div><div><b>51</b><span>койка в стационаре</span></div><div><b>с 2023</b><span>года принимает пациентов</span></div></div></div>
+ <div class="card"><span class="lbl">О клинике</span><h2>Одна специализация, полный цикл</h2>
+  <p>Здесь занимаются позвоночником и суставами: от диагностики и лечения боли без операции до сложной хирургии и восстановления. Врачи каждое утро вместе обсуждают планы операций и состояние пациентов после них. Клиника обучает эндоскопической хирургии врачей из других стран.</p></div>
+ <div class="row" style="grid-template-columns:1.12fr 1fr;flex:1">
+  <div class="card"><span class="lbl">Направления</span><ul class="l small" style="margin-top:2mm"><li><i>Позвоночник</i><span>грыжа диска, стеноз, смещение позвонков, сложные операции</span></li><li><i>Суставы</i><span>артроскопия, эндопротезирование с роботом, спортивные травмы, переломы</span></li><li><i>Боль</i><span>лечение без операции в отдельном центре</span></li><li><i>Восстановление</i><span>реабилитация после операции, мануальная терапия</span></li><li><i>Обследование</i><span>свой центр лучевой диагностики, внутренние болезни, генетический анализ</span></li></ul></div>
+  <div class="ph" style="min-height:60mm"><img src="img/lobby.webp" alt="Регистратура клиники" style="position:absolute;inset:0"><span>Регистратура. Фото: Cheongdam Harrison Hospital</span></div>
+ </div>
+ <div class="foot">* Август 2023 – апрель 2024, данные клиники. Число врачей и коек: Visit Seoul Medical, проверено 24.12.2026. <span class="pg" style="float:right">01 / 04</span></div></section>
+
+<section class="sheet" id="s2">
+ <div class="card"><span class="lbl">Операции на позвоночнике</span><h2>Через прокол вместо большого разреза</h2>
+  <p>Хирург вводит тонкую камеру и видит нерв на экране с увеличением. Разрез меньше, чем при открытой операции, поэтому меньше травма тканей и кровопотеря.</p>
+  <div class="ops"><div><svg viewBox="318 385 390 345" role="img"><image href="img/spine.webp" x="0" y="0" width="1024" height="755" preserveAspectRatio="none"/><line x1="512" y1="480" x2="512" y2="630" stroke="#e2705c" stroke-width="9" stroke-linecap="round"/><line x1="526" y1="500" x2="585" y2="470" stroke="#fff" stroke-width="1.5"/><text x="590" y="474">разрез</text></svg><h3>Открытая операция</h3><p class="small">Кожу и мышцы раздвигают, чтобы увидеть позвонок.</p></div><div><svg viewBox="318 385 390 345" role="img"><image href="img/spine.webp" x="0" y="0" width="1024" height="755" preserveAspectRatio="none"/><circle cx="544" cy="556" r="10" fill="#e2705c" stroke="#fff" stroke-width="2.5"/><line x1="556" y1="549" x2="590" y2="520" stroke="#fff" stroke-width="1.5"/><text x="592" y="496">камера и</text><text x="592" y="518">инструмент</text></svg><h3>Эндоскоп, один прокол</h3><p class="small">Камера и инструмент проходят через одну трубку.</p></div><div><svg viewBox="318 385 390 345" role="img"><image href="img/spine.webp" x="0" y="0" width="1024" height="755" preserveAspectRatio="none"/><circle cx="544" cy="528" r="8" fill="#e2705c" stroke="#fff" stroke-width="2.5"/><circle cx="544" cy="584" r="8" fill="#e2705c" stroke="#fff" stroke-width="2.5"/><line x1="554" y1="523" x2="596" y2="498" stroke="#fff" stroke-width="1.5"/><text x="600" y="502">камера</text><line x1="554" y1="588" x2="592" y2="606" stroke="#fff" stroke-width="1.5"/><text x="570" y="632">инструмент</text></svg><h3>Эндоскоп, два прокола</h3><p class="small">Через один входит камера, через другой инструмент.</p></div></div></div>
+ <div class="row" style="grid-template-columns:1fr 1fr">
+  <div class="card"><span class="lbl">Что лечат</span><ul class="l small" style="margin-top:2mm"><li>Грыжи шейного и поясничного отделов</li><li>Стеноз: сужение позвоночного канала</li><li>Смещение позвонков (спондилолистез)</li><li>Окостенение жёлтой связки в грудном отделе</li><li>Сдавление спинного мозга и корешков в шее</li></ul></div>
+  <div class="card"><span class="lbl">Кому подходит</span><h3 style="margin-top:2mm">Возраст не всегда помеха</h3><p class="small">Часть операций проводят без общего наркоза. Поэтому метод рассматривают и для пожилых людей, и при хронических болезнях. Метод и наркоз врач выбирает после МРТ и осмотра.</p><p class="small mute" style="margin-top:2mm">Эндоскоп подходит не всем: при некоторых диагнозах нужна открытая операция.</p></div></div>
+ <div class="row" style="grid-template-columns:1.05fr 1fr">
+  <div class="ph" style="min-height:56mm"><img src="img/surgery.webp" alt="Операционная клиники" style="position:absolute;inset:0"><span>Операционная. Фото: Cheongdam Harrison Hospital</span></div>
+  <div class="card"><span class="lbl">Свои разработки</span><ul class="l small" style="margin-top:2mm"><li><i>Harrison Glider</i><span>инструмент доктора Ким Хён Сона для скрепления позвонков через один прокол</span></li><li><i>Держатель камеры</i><span>доктор Хо Дон Хва фиксирует камеру и работает двумя руками; метод опубликован в Clinical Spine Surgery в 2026 году</span></li></ul></div></div>
+ <div class="card dk" style="flex:1"><span class="lbl">Что показало исследование</span><h3 style="font-size:20pt;margin:2mm 0 1.4mm">Эндоскоп сравнили с открытой операцией</h3><p class="small">В 2024 году врачи клиники и университетских больниц Сеула сравнили открытую и две эндоскопические операции при стенозе поясницы. Работа вышла в журнале Scientific Reports. Результаты эндоскопических операций:</p><div class="res"><div><b>Мышцы</b><span>повреждаются меньше, чем при открытой операции</span></div><div><b>Восстановление</b><span>проходит быстрее</span></div><div><b>Боль</b><span>после операции уменьшается сильнее</span></div></div></div>
+ <div class="foot">Источники: карточка клиники на портале медтуризма Каннама; Newswire, 2024; Seoul Shinmun, 18.08.2026 и 30.11.2026. Схема: Seoul Medical Center, рисунок ИИ. <span class="pg" style="float:right">02 / 04</span></div></section>
+
+<section class="sheet" id="s3">
+ <div class="row" style="grid-template-columns:1fr 1fr">
+  <div class="card"><span class="lbl">Суставы</span><h2 style="font-size:22pt">Колено, плечо, травмы</h2><p class="small">Центр суставов открылся 1 июня 2026 года.</p><ul class="l small" style="margin-top:2mm"><li><i>Артроскопия</i><span>операция на суставе через проколы</span></li><li><i>Робот</i><span>помогает точно установить искусственный сустав</span></li><li><i>Остеотомия</i><span>выравнивает ось ноги, сохраняя свой сустав</span></li><li><i>Травмы</i><span>спортивные повреждения, переломы, вращательная манжета плеча</span></li></ul></div>
+  <div class="card"><span class="lbl">Без операции</span><h2 style="font-size:22pt">Лечение боли</h2><p class="small">Операцию предлагают не каждому. В клинике работает отдельный центр лечения боли без операции.</p><ul class="l small" style="margin-top:2mm"><li><i>Диагноз</i><span>причину боли ищут по снимкам и осмотру</span></li><li><i>План</i><span>лечение подбирают под состояние пациента</span></li><li><i>Движение</i><span>мануальная терапия и упражнения</span></li></ul></div></div>
+ <div class="row" style="grid-template-columns:1fr 1fr">
+  <div class="ph" style="height:50mm"><img src="img/rehab.webp" alt="Зал реабилитации с подвесной системой" style="object-position:30% 60%"><span>Зал «Ходьба по небу». Фото: Cheongdam Harrison Hospital</span></div>
+  <div class="ph" style="height:50mm"><img src="img/imaging.webp" alt="Центр диагностики" style=""><span>Центр диагностики. Фото: Cheongdam Harrison Hospital</span></div></div>
+ <div class="row" style="grid-template-columns:1fr 1fr">
+  <div class="card"><h3>Ранняя реабилитация</h3><p class="small">Подвесная система поддерживает вес тела, и пациент учится ходить без страха упасть. Занятия проходят с виртуальной реальностью. Для быстрого восстановления после операции есть программа ERAS.</p></div>
+  <div class="card"><h3>Точная диагностика</h3><p class="small">В клинике свой центр лучевой диагностики. С 2024 года она участвует в развитии RadiSpine: программа на основе ИИ измеряет изменения позвоночника на снимках и помогает врачу.</p></div></div>
+ <div class="card" style="padding:3.6mm 5mm"><span class="lbl">Врачи</span><h2 style="margin-bottom:0">Кто оперирует</h2></div>
+ <div class="doc" style="flex:1">
+  <div class="card"><h3>Ким Хён Сон</h3><div class="ro">Главный врач · эндоскопия позвоночника</div><ul><li>Более 25 лет опыта, 10 000+ операций на позвоночнике</li><li>Президент корейского общества малоинвазивной хирургии позвоночника (KOMISS)</li><li>Премия Parviz Kambin, 2018 год</li></ul></div>
+  <div class="card"><h3>Хо Дон Хва</h3><div class="ro">Ведущий врач · эндоскопия через два прокола</div><ul><li>Более 20 лет опыта, 10 000+ операций на позвоночнике</li><li>Работал профессором в клинике Severance в Каннаме и в больнице CHA Bundang</li><li>Премия общества ISASS за лучшую научную работу</li></ul></div>
+  <div class="card"><h3>Рю Сын Ёль</h3><div class="ro">Руководитель центра суставов</div><ul><li>3 000+ операций по замене коленного сустава</li><li>5 000+ артроскопий</li><li>Работал в больнице Сеульского национального университета</li></ul></div>
+  <div class="card"><h3>О Сон Хун</h3><div class="ro">Почётный директор · позвоночник</div><ul><li>Более 40 лет опыта</li><li>Бывший профессор нейрохирургии университетов Ёнсе и Ханян</li><li>Малоинвазивное лечение пожилых пациентов</li></ul></div></div>
+ <div class="foot">Источники: портал медтуризма Каннама (данные врачей указаны клиникой), Seoul Shinmun 27.04.2026, Newswire 2024. Проверено 24.12.2026. <span class="pg" style="float:right">03 / 04</span></div></section>
+
+<section class="sheet" id="s4">
+ <div class="card"><span class="lbl">Для пациентов из Казахстана</span><h2>Как проходит лечение</h2>
+  <div class="steps" style="margin-top:1mm"><div><b>01</b><h4>Документы</h4><p>Вы передаёте выписки и снимки МРТ, КТ, рентген. SMC переводит их и отправляет в клинику.</p></div><div><b>02</b><h4>Мнение врача</h4><p>Врач изучает снимки и отвечает, нужна ли операция и какая.</p></div><div><b>03</b><h4>План и смета</h4><p>Клиника сообщает план, сроки и предварительную стоимость. Вы решаете, ехать или нет.</p></div><div><b>04</b><h4>Лечение</h4><p>Встреча в аэропорту, обследование, лечение и первые занятия реабилитацией.</p></div><div><b>05</b><h4>Дома</h4><p>Перевод выписки и контрольные снимки в Seoul Medical Center в Алматы.</p></div></div></div>
+ <div class="row" style="grid-template-columns:1fr 1.1fr">
+  <div class="ph" style="min-height:74mm"><img src="img/room.webp" alt="Палата клиники" style="position:absolute;inset:0;object-position:40% 50%"><span>Палата. Фото: Cheongdam Harrison Hospital</span></div>
+  <div class="card"><span class="lbl">Помощь иностранным пациентам</span><ul class="l small" style="margin-top:2mm"><li><i>Координатор</i><span>сопровождает от прилёта до отъезда</span></li><li><i>Язык</i><span>в клинике говорят на английском и немецком; переводчика на русский можно заказать через службу района Каннам, минимум за неделю</span></li><li><i>Дорога</i><span>встреча в аэропорту</span></li><li><i>Жильё</i><span>отели-партнёры клиники</span></li><li><i>После</i><span>связь с клиникой после выписки</span></li><li><i>Статус</i><span>регистрация для приёма иностранных пациентов, партнёр медтуризма Сеула</span></li></ul></div></div>
+ <div class="card dk"><span class="lbl">Опыт пациента</span><h3 style="font-size:17pt;margin:1.8mm 0 1.2mm">«Меня глубоко впечатлили корейские медицинские технологии»</h3><p class="small">Пациент из России. В октябре 2024 года перенёс эндоскопическую операцию на шейном отделе и через два дня гулял по дворцу Кёнбоккун. Рассказ опубликовала клиника; у каждого восстановление идёт по-своему.</p></div>
+ <div class="row" style="grid-template-columns:1fr 1fr">
+  <div class="card"><span class="lbl">Что подготовить</span><ul class="l small" style="margin-top:2mm"><li>МРТ на диске, в формате DICOM; КТ и рентген, если есть</li><li>Выписку с диагнозом и списком пройденного лечения</li><li>Описание прошлых операций на позвоночнике и суставах</li><li>Список лекарств, особенно разжижающих кровь</li><li>Сведения об аллергии и хронических болезнях</li></ul></div>
+  <div class="card"><span class="lbl">Въезд в Корею</span><ul class="l small" style="margin-top:2mm"><li><i>30 дней</i><span>без визы для граждан Казахстана, не больше 60 дней за 180</span></li><li><i>K-ETA</i><span>электронное разрешение нужно оформить до вылета</span></li><li><i>Дольше</i><span>если лечение займёт больше 30 дней, нужна виза</span></li></ul><p class="small mute" style="margin-top:1.4mm">Данные на декабрь 2026 года. Перед покупкой билетов проверьте правила в консульстве Кореи.</p></div></div>
+ <div class="card cta" style="flex:1"><div><span class="lbl" style="color:#cfe3df">Seoul Medical Center</span><h2>Покажите снимки врачам в Сеуле</h2><p>Отправьте МРТ и выписку, мы ответим, какие данные ещё нужны.<br>Алматы: ул. Сатпаева, 90/26 · пр. Гагарина, 93</p></div>
+  <div class="c"><a class="btn l" href="https://wa.me/77717999526">WhatsApp +7 771 799 95 26 <span>↗</span></a><a class="btn l" href="tel:+77719333939">Телефон +7 771 933 39 39 <span>↗</span></a></div></div>
+ <div class="disc">Имеются противопоказания. Необходима консультация специалиста.</div>
+ <div class="foot"><b>Cheongdam Harrison Hospital</b> (청담해리슨병원): 646 Samseong-ro, Gangnam-gu, Seoul. Пн–пт 9:00–18:00, сб 9:00–13:00. Источники: порталы медтуризма Каннама и Сеула, Vegan News 31.10.2024. Проверено 24.12.2026. Фон блока контактов создан с помощью ИИ. <span class="pg" style="float:right">04 / 04</span></div></section>
+</body></html>
