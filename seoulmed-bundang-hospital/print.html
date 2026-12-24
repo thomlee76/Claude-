@@ -199,7 +199,7 @@ table{font-size:9.8pt}th{font-size:8pt}td,th{padding:1.45mm 2mm}
 .st td:not(:first-child),.st th:not(:first-child){text-align:right}.st td b{font-weight:500}
 .bars.w{grid-template-columns:34mm 1fr 14mm}
 .rv{display:grid;grid-template-columns:1fr 1fr;gap:5px}.rv .card{display:flex;flex-direction:column}.rv p{font-size:9.6pt;line-height:1.36}.rv .by{margin-top:auto;padding-top:1.8mm;font-size:8.4pt;color:var(--deep);font-family:var(--mid);font-weight:500}
-.sheet#s2 .cols{height:33mm}#s3 .card{padding:3.7mm 5mm}#s5 .bars{gap:2mm 3mm}#s5 .card{padding:3.9mm 5mm}.two{display:grid;grid-template-columns:1fr 1fr;gap:0 6mm}.nar ul.l li i{min-width:22mm}
+.sheet#s2 .cols{height:33mm}#s3 .card{padding:3.7mm 5mm}#s5 .bars{gap:2mm 3mm}#s5 .card{padding:3.9mm 5mm}.one ul.l{columns:2;column-gap:8mm}.one ul.l li{break-inside:avoid}.two{display:grid;grid-template-columns:1fr 1fr;gap:0 6mm}.nar ul.l li i{min-width:22mm}
 .res{display:grid;grid-template-columns:repeat(3,1fr);gap:5mm;margin-top:3mm}.res div{border-top:1px solid rgba(255,255,255,.25);padding-top:2mm}.res b{display:block;font-family:var(--eng);font-weight:500;font-size:15pt;line-height:1.05;color:#9fd0cb}.res span{font-size:9.2pt;line-height:1.35;display:block;margin-top:1mm}
 .ph.f img{position:absolute;inset:0}
 @media screen and (max-width:840px){
@@ -221,11 +221,11 @@ table{font-size:9.8pt}th{font-size:8pt}td,th{padding:1.45mm 2mm}
  .foot{font-size:11.5px;padding:0 6px}.disc{font-size:11px}.bar img{height:24px}.bar .m .pill:not(.d){display:none}
  .cta h2{font-size:32px}.cta p{font-size:14px}.cta .btn{font-size:12.5px;padding:12px 14px}
 }
-@media screen and (max-width:840px){.rv,.two,.res{grid-template-columns:1fr!important}.rv p{font-size:14.5px}.rv .by{font-size:12.5px}.res span{font-size:14px}.bars.w{grid-template-columns:118px 1fr 48px}.hero{background-position:70% 50%!important}.nar ul.l li i{min-width:92px}}
+@media screen and (max-width:840px){.one ul.l{columns:1}.rv,.two,.res{grid-template-columns:1fr!important}.rv p{font-size:14.5px}.rv .by{font-size:12.5px}.res span{font-size:14px}.bars.w{grid-template-columns:118px 1fr 48px}.hero{background-position:70% 50%!important}.nar ul.l li i{min-width:92px}}
 @page{size:A4;margin:0}
 @media print{html,body{background:#fff}.tool,.noprint{display:none!important}.sheet{margin:0;border-radius:0;break-after:page}.sheet:last-child{break-after:auto}.glass div{backdrop-filter:none;-webkit-backdrop-filter:none}}
 </style></head><body>
-<div class="tool noprint"><span class="t">Брошюра · 6 листов · A4</span><div><a class="btn l" href="bundang-hospital-brochure.pdf" download>Скачать PDF ↓</a><button class="btn" onclick="window.print()">Печать</button></div></div>
+<div class="tool noprint"><span class="t">Больница Бундан</span><div><a class="btn l" href="bundang-hospital.pdf" download>Скачать PDF ↓</a><button class="btn" onclick="window.print()">Печать</button></div></div>
 
 <section class="sheet" id="s1">
  <div class="bar"><img src="img/logo.svg" alt="Seoul Medical Center"><div class="m"><span class="pill">Медтуризм</span><span class="pill d">Корея · Соннам</span></div></div>
@@ -236,13 +236,11 @@ table{font-size:9.8pt}th{font-size:8pt}td,th{padding:1.45mm 2mm}
  <div class="card"><span class="lbl">О больнице</span><h2>Всё лечение в одном месте</h2>
   <p>Больница открылась в 2003 году и сразу работала без бумажных карт. Все врачи видят одни и те же снимки и анализы. В 2013 году открыт отдельный корпус для неврологии и онкологии. Поэтому человека с больным сердцем и опухолью ведут вместе, без переездов между клиниками.</p></div>
  <div class="ph f" style="min-height:20mm;flex:1"><img src="img/atrium.webp" alt="Холл больницы" style="object-position:50% 72%"><span>Холл больницы. Фото: SNU Bundang Hospital</span></div>
- <div class="row" style="grid-template-columns:1fr 1fr">
+ <div class="row one" style="grid-template-columns:1fr">
   <div class="card"><span class="lbl">Место в мире по направлениям</span>
    <ul class="l small" style="margin-top:1.8mm"><li><i>46</i><span>неврология</span></li><li><i>112</i><span>нейрохирургия</span></li><li><i>176</i><span>кардиология</span></li><li><i>68</i><span>онкология</span></li><li><i>23</i><span>урология</span></li><li><i>106</i><span>гастроэнтерология</span></li></ul></div>
-  <div class="card"><span class="lbl">Что в брошюре</span>
-   <ul class="l small" style="margin-top:1.8mm"><li><i>Лист 2</i><span>Сердце и сосуды, отзыв</span></li><li><i>Лист 3</i><span>Инсульт и аневризма, отзыв</span></li><li><i>Лист 4</i><span>Онкоцентр: как оперируют</span></li><li><i>Лист 5</i><span>Результаты лечения рака, отзывы</span></li><li><i>Лист 6</i><span>Порядок лечения для пациентов из Казахстана</span></li></ul>
-   <p class="small mute" style="margin-top:1.4mm">Цифры больницы взяты из её книги результатов, выпуск декабря 2026 года.</p></div></div>
- <div class="foot">Места по направлениям: Newsweek World’s Best Specialized Hospitals 2027. Источники: Newsweek 2026; брошюра больницы на русском, 2025. Фото: SNU Bundang Hospital. <span class="pg" style="float:right">01 / 06</span></div></section>
+ </div>
+ <div class="foot">Места по направлениям: Newsweek World’s Best Specialized Hospitals 2027. Источники: Newsweek 2026; материалы Международного центра, 2025. Фото: SNU Bundang Hospital.</div></section>
 
 <section class="sheet" id="s2">
  <div class="card"><span class="lbl">Кардиоцентр</span><h2>Сердце: от стента до пересадки</h2>
@@ -257,7 +255,7 @@ table{font-size:9.8pt}th{font-size:8pt}td,th{padding:1.45mm 2mm}
   <div class="card"><span class="lbl">Операций на сердце и аорте в год</span><div class="cols"><div class="">452<i style="height:58.6%"></i>2016</div><div class="">467<i style="height:60.5%"></i>2017</div><div class="">469<i style="height:60.8%"></i>2018</div><div class="">563<i style="height:72.9%"></i>2019</div><div class="">540<i style="height:70.0%"></i>2020</div><div class="">570<i style="height:73.8%"></i>2021</div><div class="">609<i style="height:78.9%"></i>2022</div><div class="">633<i style="height:82.0%"></i>2023</div><div class="">409<i style="height:53.0%"></i>2024</div><div class="l">602<i style="height:78.0%"></i>2025</div></div><p class="small mute" style="margin-top:2mm">В 2024 году плановых операций было меньше из-за забастовки врачей по всей Корее.</p></div>
   <div class="card"><span class="lbl">Инфаркт: счёт на минуты</span><h3 style="font-size:28pt;margin:2.4mm 0 1mm">64–72 мин</h3><p class="small">проходило в 2025 году от входа в больницу до открытия артерии (медиана по кварталам). Международная норма: до 90 минут.</p><p class="small" style="margin-top:2.4mm">В ноябре 2025 года здесь впервые применили насос Impella: он сутки помогал сердцу пациента во время и после сложного стентирования.</p></div></div>
  <div class="card dk" style="flex:1;display:flex;flex-direction:column;justify-content:center"><span class="lbl">Отзыв · боль в сердце</span><p style="margin-top:1.6mm">«У него резко заболело сердце. Мы не на шутку перепугались и приехали в отделение неотложной помощи клиники… Осмотр папы, диагностика и лечение было проведено в течение часа, может чуть больше.»</p><p class="small" style="margin-top:1.6mm"><b>Киара, Австрия · май 2021</b></p></div>
- <div class="foot">Отзыв: Clinics on Call, сокращён; личный опыт не гарантирует такой же результат. Источники: Outcomes Book 2026 больницы; брошюра на русском 2025; Korea Biomedical Review, 2025. Снимок обработан для чёткости. <span class="pg" style="float:right">02 / 06</span></div></section>
+ <div class="foot">Отзыв: Clinics on Call, сокращён; личный опыт не гарантирует такой же результат. Источники: Outcomes Book 2026 больницы; материалы Международного центра 2025; Korea Biomedical Review, 2025.</div></section>
 
 <section class="sheet" id="s3">
  <div class="card"><span class="lbl">Сосуды мозга</span><h2>Инсульт и аневризма</h2>
@@ -274,7 +272,7 @@ table{font-size:9.8pt}th{font-size:8pt}td,th{padding:1.45mm 2mm}
   <div class="card"><span class="lbl">С чем едут планово</span><ul class="l small" style="margin-top:1.8mm"><li>Аневризма, найденная на МРТ или КТ</li><li>Сужение сонной артерии</li><li>Сосудистые мальформации мозга и спинного мозга</li><li>Опухоли мозга, в том числе глубокие</li><li>Восстановление после инсульта</li></ul></div>
   <div class="card dk"><span class="lbl">Признаки инсульта</span><ul class="l small" style="margin-top:1.8mm"><li>Перекосило лицо или опустился угол рта</li><li>Ослабла рука или нога с одной стороны</li><li>Речь стала невнятной</li><li>Резко ухудшилось зрение или равновесие</li></ul><p class="small" style="margin-top:2mm"><b>Сразу звоните 103.</b> Острый инсульт лечат там, где он случился, дорога в Корею отнимет время.</p></div></div>
  <div class="card" style="flex:1;display:flex;flex-direction:column;justify-content:center"><span class="lbl">История пациента · восстановление после тяжёлой травмы</span><p style="margin-top:1.4mm">«Теперь я могу есть без помощи и ходить шаг за шагом. Кажется, что живу новой жизнью.»</p><p class="small" style="margin-top:1.4mm"><b>Энхжин, 19 лет, Монголия · июль 2025.</b> После аварии и нескольких операций в других странах в Бундане восстановили кишечник и брюшную стенку, а врачи-реабилитологи помогли встать на протез.</p></div>
- <div class="foot">История: Rapportian, 2025, перевод с корейского. Источники: Outcomes Book 2026 больницы; Asia Today 22.12.2026; брошюра на русском 2025; Newsweek 2027. Снимок обработан для чёткости. <span class="pg" style="float:right">03 / 06</span></div></section>
+ <div class="foot">История: Rapportian, 2025, перевод с корейского. Источники: Outcomes Book 2026 больницы; Asia Today 22.12.2026; материалы Международного центра 2025; Newsweek 2027.</div></section>
 
 <section class="sheet" id="s4">
  <div class="card"><span class="lbl">Онкоцентр</span><h2>20 центров для разных видов рака</h2>
@@ -294,7 +292,7 @@ table{font-size:9.8pt}th{font-size:8pt}td,th{padding:1.45mm 2mm}
  <div class="row" style="grid-template-columns:1fr 1fr">
   <div class="card dk"><h3>Проколы не хуже разреза</h3><p class="small">Врачи больницы участвовали в большом исследовании COREAN при раке прямой кишки. Выживаемость после операций через проколы и через разрез не различалась.</p></div>
   <div class="card dk"><h3>Обычная жизнь через 7 недель</h3><p class="small">После операции через проколы при раке толстой кишки пациенты возвращались к прежнему качеству жизни в среднем за 6,4 недели.</p></div></div>
- <div class="foot">Источники: Outcomes Book 2026 больницы (данные 2025 года), сайт онкоцентра, брошюра на русском 2025, Journal of Robotic Surgery 2026, Colorectal Disease 2025. Снимки обработаны для чёткости. <span class="pg" style="float:right">04 / 06</span></div></section>
+ <div class="foot">Источники: Outcomes Book 2026 больницы (данные 2025 года), сайт онкоцентра, материалы Международного центра 2025, Journal of Robotic Surgery 2026, Colorectal Disease 2025.</div></section>
 
 <section class="sheet" id="s5">
  <div class="card"><span class="lbl">Результаты лечения рака</span><h2>Сколько пациентов живы через 5 лет</h2>
@@ -312,7 +310,7 @@ table{font-size:9.8pt}th{font-size:8pt}td,th{padding:1.45mm 2mm}
  <div class="rv" style="flex:1">
   <div class="card"><span class="lbl">Отзыв · рак поджелудочной железы</span><p style="margin-top:1.6mm">«Здесь врачи предлагают несколько вариантов и вместе с пациентом выбирают оптимальный. Условия в больнице просто отличные, все современное и технологичное, а врачи и медсестры – внимательные и заботливые.»</p><div class="by">Павел, Россия · апрель 2021</div></div>
   <div class="card"><span class="lbl">Отзыв · рак кишечника</span><p style="margin-top:1.6mm">«В больнице Бундан брата оперативно обследовали, провели операцию. Сейчас он проходит дополнительное лечение рака, но в целом, чувствует себя намного лучше.»</p><div class="by">Вильям, Россия · август 2021</div></div></div>
- <div class="foot">Отзывы: Clinics on Call, сокращены; личный опыт не гарантирует такой же результат. * Если удалось удалить и опухоль, и метастазы. Источники: Outcomes Book 2026 больницы; по странам — CONCORD-3, Lancet 2018; простата — брошюра больницы 2025. <span class="pg" style="float:right">05 / 06</span></div></section>
+ <div class="foot">Отзывы: Clinics on Call, сокращены; личный опыт не гарантирует такой же результат. * Если удалось удалить и опухоль, и метастазы. Источники: Outcomes Book 2026 больницы; по странам — CONCORD-3, Lancet 2018; простата — материалы Международного центра 2025.</div></section>
 
 <section class="sheet" id="s6">
  <div class="card"><span class="lbl">Для пациентов из Казахстана</span><h2>Как проходит лечение</h2>
@@ -326,5 +324,5 @@ table{font-size:9.8pt}th{font-size:8pt}td,th{padding:1.45mm 2mm}
  <div class="card cta" style="flex:1"><div><span class="lbl" style="color:#cfe3df">Seoul Medical Center</span><h2>Узнайте мнение врачей из Кореи</h2><p>Алматы: ул. Сатпаева, 90/26 · пр. Гагарина, 93</p></div>
   <div class="c"><a class="btn l" href="https://wa.me/77717999526">WhatsApp +7 771 799 95 26 <span>↗</span></a><a class="btn l" href="tel:+77719333939">Телефон +7 771 933 39 39 <span>↗</span></a></div></div>
  <div class="disc">Имеются противопоказания. Необходима консультация специалиста.</div>
- <div class="foot"><b>SNU Bundang Hospital</b> (분당서울대학교병원): 82 Gumi-ro 173beon-gil, Bundang-gu, Seongnam. Проверено 24.12.2026. Фон контактов: ИИ. <span class="pg" style="float:right">06 / 06</span></div></section>
+ <div class="foot"><b>SNU Bundang Hospital</b> (분당서울대학교병원): 82 Gumi-ro 173beon-gil, Bundang-gu, Seongnam. Проверено 24.12.2026. Фон контактов: ИИ.</div></section>
 </body></html>

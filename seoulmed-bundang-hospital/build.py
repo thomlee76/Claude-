@@ -7,12 +7,12 @@ own='''
 .st td:not(:first-child),.st th:not(:first-child){text-align:right}.st td b{font-weight:500}
 .bars.w{grid-template-columns:34mm 1fr 14mm}
 .rv{display:grid;grid-template-columns:1fr 1fr;gap:5px}.rv .card{display:flex;flex-direction:column}.rv p{font-size:9.6pt;line-height:1.36}.rv .by{margin-top:auto;padding-top:1.8mm;font-size:8.4pt;color:var(--deep);font-family:var(--mid);font-weight:500}
-.sheet#s2 .cols{height:33mm}#s3 .card{padding:3.7mm 5mm}#s5 .bars{gap:2mm 3mm}#s5 .card{padding:3.9mm 5mm}.two{display:grid;grid-template-columns:1fr 1fr;gap:0 6mm}.nar ul.l li i{min-width:22mm}
+.sheet#s2 .cols{height:33mm}#s3 .card{padding:3.7mm 5mm}#s5 .bars{gap:2mm 3mm}#s5 .card{padding:3.9mm 5mm}.one ul.l{columns:2;column-gap:8mm}.one ul.l li{break-inside:avoid}.two{display:grid;grid-template-columns:1fr 1fr;gap:0 6mm}.nar ul.l li i{min-width:22mm}
 .res{display:grid;grid-template-columns:repeat(3,1fr);gap:5mm;margin-top:3mm}.res div{border-top:1px solid rgba(255,255,255,.25);padding-top:2mm}.res b{display:block;font-family:var(--eng);font-weight:500;font-size:15pt;line-height:1.05;color:#9fd0cb}.res span{font-size:9.2pt;line-height:1.35;display:block;margin-top:1mm}
 .ph.f img{position:absolute;inset:0}
 '''
 k=css.find('@media screen');css=css[:k]+own+css[k:]
-css=css.replace('@page{',"@media screen and (max-width:840px){.rv,.two,.res{grid-template-columns:1fr!important}.rv p{font-size:14.5px}.rv .by{font-size:12.5px}.res span{font-size:14px}.bars.w{grid-template-columns:118px 1fr 48px}.hero{background-position:70% 50%!important}.nar ul.l li i{min-width:92px}}\n@page{",1)
+css=css.replace('@page{',"@media screen and (max-width:840px){.one ul.l{columns:1}.rv,.two,.res{grid-template-columns:1fr!important}.rv p{font-size:14.5px}.rv .by{font-size:12.5px}.res span{font-size:14px}.bars.w{grid-template-columns:118px 1fr 48px}.hero{background-position:70% 50%!important}.nar ul.l li i{min-width:92px}}\n@page{",1)
 f=lambda v:(f'{v:.1f}' if v!=int(v) else f'{int(v)}').replace('.',',')
 def bars(xs,top=(),suf='%',mx=100): return '<div class="bars w">'+''.join(f'<span>{n}</span><div class="t"><i class="{"top" if n in top or not top else ""}" style="width:{v/mx*100:.1f}%"></i></div><em>{f(v)}{suf}</em>' for n,v in xs)+'</div>'
 def cols(xs): 
@@ -20,7 +20,7 @@ def cols(xs):
 CR='Фото: SNU Bundang Hospital'
 ph=lambda n,a,c,h,s='':f'<div class="ph f" style="min-height:{h}"><img src="img/{n}.webp" alt="{a}" style="{s}"><span>{c}. {CR}</span></div>'
 ul=lambda xs:'<ul class="l small" style="margin-top:1.8mm">'+''.join(f'<li><i>{a}</i><span>{b}</span></li>' if a else f'<li>{b}</li>' for a,b in xs)+'</ul>'
-foot=lambda n,t:f'<div class="foot">{t} <span class="pg" style="float:right">0{n} / 06</span></div></section>'
+foot=lambda n,t:f'<div class="foot">{t}</div></section>'
 rv=lambda t,q,b:f'<div class="card"><span class="lbl">{t}</span><p style="margin-top:1.6mm">«{q}»</p><div class="by">{b}</div></div>'
 tb=lambda h,rows:'<table class="st"><tr>'+''.join(f'<th>{x}</th>' for x in h)+'</tr>'+''.join('<tr>'+''.join(f'<td>{"<b>"+c+"</b>" if i==1 else c}</td>' for i,c in enumerate(r))+'</tr>' for r in rows)+'</table>'
 H=f'''<!DOCTYPE html>
@@ -30,7 +30,7 @@ H=f'''<!DOCTYPE html>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fira+Sans+Condensed:wght@300;400;500&family=Fira+Sans+Extra+Condensed:wght@500&display=swap" rel="stylesheet">
 <style>{css}</style></head><body>
-<div class="tool noprint"><span class="t">Брошюра · 6 листов · A4</span><div><a class="btn l" href="bundang-hospital-brochure.pdf" download>Скачать PDF ↓</a><button class="btn" onclick="window.print()">Печать</button></div></div>
+<div class="tool noprint"><span class="t">Больница Бундан</span><div><a class="btn l" href="bundang-hospital.pdf" download>Скачать PDF ↓</a><button class="btn" onclick="window.print()">Печать</button></div></div>
 
 <section class="sheet" id="s1">
  <div class="bar"><img src="img/logo.svg" alt="Seoul Medical Center"><div class="m"><span class="pill">Медтуризм</span><span class="pill d">Корея · Соннам</span></div></div>
@@ -41,13 +41,11 @@ H=f'''<!DOCTYPE html>
  <div class="card"><span class="lbl">О больнице</span><h2>Всё лечение в одном месте</h2>
   <p>Больница открылась в 2003 году и сразу работала без бумажных карт. Все врачи видят одни и те же снимки и анализы. В 2013 году открыт отдельный корпус для неврологии и онкологии. Поэтому человека с больным сердцем и опухолью ведут вместе, без переездов между клиниками.</p></div>
  <div class="ph f" style="min-height:20mm;flex:1"><img src="img/atrium.webp" alt="Холл больницы" style="object-position:50% 72%"><span>Холл больницы. {CR}</span></div>
- <div class="row" style="grid-template-columns:1fr 1fr">
+ <div class="row one" style="grid-template-columns:1fr">
   <div class="card"><span class="lbl">Место в мире по направлениям</span>
    {ul([('46','неврология'),('112','нейрохирургия'),('176','кардиология'),('68','онкология'),('23','урология'),('106','гастроэнтерология')])}</div>
-  <div class="card"><span class="lbl">Что в брошюре</span>
-   {ul([('Лист 2','Сердце и сосуды, отзыв'),('Лист 3','Инсульт и аневризма, отзыв'),('Лист 4','Онкоцентр: как оперируют'),('Лист 5','Результаты лечения рака, отзывы'),('Лист 6','Порядок лечения для пациентов из Казахстана')])}
-   <p class="small mute" style="margin-top:1.4mm">Цифры больницы взяты из её книги результатов, выпуск декабря 2026 года.</p></div></div>
- {foot(1,'Места по направлениям: Newsweek World’s Best Specialized Hospitals 2027. Источники: Newsweek 2026; брошюра больницы на русском, 2025. '+CR+'.')}
+ </div>
+ {foot(1,'Места по направлениям: Newsweek World’s Best Specialized Hospitals 2027. Источники: Newsweek 2026; материалы Международного центра, 2025. '+CR+'.')}
 
 <section class="sheet" id="s2">
  <div class="card"><span class="lbl">Кардиоцентр</span><h2>Сердце: от стента до пересадки</h2>
@@ -62,7 +60,7 @@ H=f'''<!DOCTYPE html>
   <div class="card"><span class="lbl">Операций на сердце и аорте в год</span>{cols([('2016',452),('2017',467),('2018',469),('2019',563),('2020',540),('2021',570),('2022',609),('2023',633),('2024',409),('2025',602)])}<p class="small mute" style="margin-top:2mm">В 2024 году плановых операций было меньше из-за забастовки врачей по всей Корее.</p></div>
   <div class="card"><span class="lbl">Инфаркт: счёт на минуты</span><h3 style="font-size:28pt;margin:2.4mm 0 1mm">64–72 мин</h3><p class="small">проходило в 2025 году от входа в больницу до открытия артерии (медиана по кварталам). Международная норма: до 90 минут.</p><p class="small" style="margin-top:2.4mm">В ноябре 2025 года здесь впервые применили насос Impella: он сутки помогал сердцу пациента во время и после сложного стентирования.</p></div></div>
  <div class="card dk" style="flex:1;display:flex;flex-direction:column;justify-content:center"><span class="lbl">Отзыв · боль в сердце</span><p style="margin-top:1.6mm">«У него резко заболело сердце. Мы не на шутку перепугались и приехали в отделение неотложной помощи клиники… Осмотр папы, диагностика и лечение было проведено в течение часа, может чуть больше.»</p><p class="small" style="margin-top:1.6mm"><b>Киара, Австрия · май 2021</b></p></div>
- {foot(2,'Отзыв: Clinics on Call, сокращён; личный опыт не гарантирует такой же результат. Источники: Outcomes Book 2026 больницы; брошюра на русском 2025; Korea Biomedical Review, 2025. Снимок обработан для чёткости.')}
+ {foot(2,'Отзыв: Clinics on Call, сокращён; личный опыт не гарантирует такой же результат. Источники: Outcomes Book 2026 больницы; материалы Международного центра 2025; Korea Biomedical Review, 2025.')}
 
 <section class="sheet" id="s3">
  <div class="card"><span class="lbl">Сосуды мозга</span><h2>Инсульт и аневризма</h2>
@@ -79,7 +77,7 @@ H=f'''<!DOCTYPE html>
   <div class="card"><span class="lbl">С чем едут планово</span>{ul([('','Аневризма, найденная на МРТ или КТ'),('','Сужение сонной артерии'),('','Сосудистые мальформации мозга и спинного мозга'),('','Опухоли мозга, в том числе глубокие'),('','Восстановление после инсульта')])}</div>
   <div class="card dk"><span class="lbl">Признаки инсульта</span><ul class="l small" style="margin-top:1.8mm"><li>Перекосило лицо или опустился угол рта</li><li>Ослабла рука или нога с одной стороны</li><li>Речь стала невнятной</li><li>Резко ухудшилось зрение или равновесие</li></ul><p class="small" style="margin-top:2mm"><b>Сразу звоните 103.</b> Острый инсульт лечат там, где он случился, дорога в Корею отнимет время.</p></div></div>
  <div class="card" style="flex:1;display:flex;flex-direction:column;justify-content:center"><span class="lbl">История пациента · восстановление после тяжёлой травмы</span><p style="margin-top:1.4mm">«Теперь я могу есть без помощи и ходить шаг за шагом. Кажется, что живу новой жизнью.»</p><p class="small" style="margin-top:1.4mm"><b>Энхжин, 19 лет, Монголия · июль 2025.</b> После аварии и нескольких операций в других странах в Бундане восстановили кишечник и брюшную стенку, а врачи-реабилитологи помогли встать на протез.</p></div>
- {foot(3,'История: Rapportian, 2025, перевод с корейского. Источники: Outcomes Book 2026 больницы; Asia Today 22.12.2026; брошюра на русском 2025; Newsweek 2027. Снимок обработан для чёткости.')}
+ {foot(3,'История: Rapportian, 2025, перевод с корейского. Источники: Outcomes Book 2026 больницы; Asia Today 22.12.2026; материалы Международного центра 2025; Newsweek 2027.')}
 
 <section class="sheet" id="s4">
  <div class="card"><span class="lbl">Онкоцентр</span><h2>20 центров для разных видов рака</h2>
@@ -99,7 +97,7 @@ H=f'''<!DOCTYPE html>
  <div class="row" style="grid-template-columns:1fr 1fr">
   <div class="card dk"><h3>Проколы не хуже разреза</h3><p class="small">Врачи больницы участвовали в большом исследовании COREAN при раке прямой кишки. Выживаемость после операций через проколы и через разрез не различалась.</p></div>
   <div class="card dk"><h3>Обычная жизнь через 7 недель</h3><p class="small">После операции через проколы при раке толстой кишки пациенты возвращались к прежнему качеству жизни в среднем за 6,4 недели.</p></div></div>
- {foot(4,'Источники: Outcomes Book 2026 больницы (данные 2025 года), сайт онкоцентра, брошюра на русском 2025, Journal of Robotic Surgery 2026, Colorectal Disease 2025. Снимки обработаны для чёткости.')}
+ {foot(4,'Источники: Outcomes Book 2026 больницы (данные 2025 года), сайт онкоцентра, материалы Международного центра 2025, Journal of Robotic Surgery 2026, Colorectal Disease 2025.')}
 
 <section class="sheet" id="s5">
  <div class="card"><span class="lbl">Результаты лечения рака</span><h2>Сколько пациентов живы через 5 лет</h2>
@@ -117,7 +115,7 @@ H=f'''<!DOCTYPE html>
  <div class="rv" style="flex:1">
   {rv('Отзыв · рак поджелудочной железы','Здесь врачи предлагают несколько вариантов и вместе с пациентом выбирают оптимальный. Условия в больнице просто отличные, все современное и технологичное, а врачи и медсестры – внимательные и заботливые.','Павел, Россия · апрель 2021')}
   {rv('Отзыв · рак кишечника','В больнице Бундан брата оперативно обследовали, провели операцию. Сейчас он проходит дополнительное лечение рака, но в целом, чувствует себя намного лучше.','Вильям, Россия · август 2021')}</div>
- {foot(5,'Отзывы: Clinics on Call, сокращены; личный опыт не гарантирует такой же результат. * Если удалось удалить и опухоль, и метастазы. Источники: Outcomes Book 2026 больницы; по странам — CONCORD-3, Lancet 2018; простата — брошюра больницы 2025.')}
+ {foot(5,'Отзывы: Clinics on Call, сокращены; личный опыт не гарантирует такой же результат. * Если удалось удалить и опухоль, и метастазы. Источники: Outcomes Book 2026 больницы; по странам — CONCORD-3, Lancet 2018; простата — материалы Международного центра 2025.')}
 
 <section class="sheet" id="s6">
  <div class="card"><span class="lbl">Для пациентов из Казахстана</span><h2>Как проходит лечение</h2>

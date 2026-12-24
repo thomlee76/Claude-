@@ -4,7 +4,7 @@
 |---|---|
 | `index.html` | Страница для сайта: сплошная, без номеров листов. Собирается: `python3 seoulmed-tools/site.py` |
 | `print.html` | Печатная версия на листах A4, из неё сделан PDF |
-| `bundang-hospital-brochure.pdf` | Готовый PDF, 6 страниц A4 |
+| `bundang-hospital.pdf` | Готовый PDF, 6 страниц A4 |
 | `build.py` | Собирает `index.html`. Стиль берёт из `../seoulmed-samsung-cancer-center/index.html` |
 | `img/building, atrium, room .webp` | Фото с сайта и из брошюры больницы |
 | `img/robot, linac, cathlab, neuro .webp` | Фото из русской брошюры больницы (2025), увеличены в Recraft; лица и надписи оставлены из оригинала |
