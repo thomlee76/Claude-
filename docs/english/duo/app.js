@@ -166,7 +166,13 @@ var UI = {
   lessonVid:  ["🎬 Видео с этого урока", "🎬 이 레슨부터 영상"],
   st_talk:    ["Small Talk", "Small Talk"],
   st_notes:   ["Further Studies", "Further Studies"],
-  st_quiz:    ["Тест", "테스트"]
+  st_quiz:    ["Тест", "테스트"],
+  quizHint:   ["Ответьте на все задания теста — тогда урок можно завершить", "테스트를 모두 풀어야 레슨을 마칠 수 있습니다"],
+  prevLesson: ["Пред.", "이전"],
+  nextLesson: ["След.", "다음"],
+  mapSearch:  ["Поиск: день, глагол, выражение…", "검색: DAY·동사·표현…"],
+  mapJump:    ["◎ К текущему дню", "◎ 오늘 DAY로"],
+  mapNone:    ["Ничего не нашлось", "검색 결과가 없습니다"]
 };
 function ui(k, a, b) {
   var s = UI[k][S.lang === "ko" ? 1 : 0];
@@ -498,10 +504,13 @@ function viewMap() {
   var id = S.mapTab || "expr", c = COURSES[id], chs = c.chapters(), days = c.days(), cur = currentDay(id), html = "", i = 0;
   html += '<div class="pad"><h1 class="title sm">' + ui("map") + "</h1>" +
     '<div class="tabs"><button class="sticker ' + (id === "verb" ? "on red" : "") + '" data-tab="verb">① ' + ui("cVerb") + "</button>" +
-    '<button class="sticker ' + (id === "expr" ? "on blue" : "") + '" data-tab="expr">② ' + ui("cExpr") + "</button></div>";
-  function chip(n, label) {
+    '<button class="sticker ' + (id === "expr" ? "on blue" : "") + '" data-tab="expr">② ' + ui("cExpr") + "</button></div>" +
+    '<div class="maptools"><input id="mapSearch" type="search" placeholder="' + ui("mapSearch") + '" autocomplete="off">' +
+    '<button class="sticker sm" data-map-jump="1">' + ui("mapJump") + '</button></div>' +
+    '<p class="fine" id="mapNone" hidden>' + ui("mapNone") + "</p>";
+  function chip(n, label, search) {
     var cls = S.done[id][n] ? " done" : (n === cur ? " next" : "");
-    return '<button class="chip b' + cls + '" data-lesson="' + id + ":" + n + '"><i>' + pad(n) + "</i>" + label + "</button>";
+    return '<button class="chip b' + cls + '" data-lesson="' + id + ":" + n + '" data-search="' + esc((n + " " + pad(n) + " day " + search).toLowerCase()) + '"><i>' + pad(n) + "</i>" + label + "</button>";
   }
   Object.keys(chs).forEach(function (k) {
     var ch = chs[k];
@@ -511,11 +520,11 @@ function viewMap() {
       while (i < days.length && days[i].day <= ch.to) {
         var verb = days[i].verb, group = [];
         while (i < days.length && days[i].verb === verb && days[i].day <= ch.to) group.push(days[i++]);
-        html += '<div class="grp"><b>' + esc(verb.toLowerCase()) + '</b><div class="chips">' + group.map(function (d) { return chip(d.day, c.label(d)); }).join("") + "</div></div>";
+        html += '<div class="grp"><b>' + esc(verb.toLowerCase()) + '</b><div class="chips">' + group.map(function (d) { return chip(d.day, c.label(d), verb + " " + (d.en || "") + " " + (d.ko || "") + " " + (d.ru || "")); }).join("") + "</div></div>";
       }
     } else {
       html += '<div class="chips col">' + days.filter(function (d) { return d.day >= ch.from && d.day <= ch.to; }).map(function (d) {
-        return chip(d.day, '<span class="pt">' + esc(d.pattern) + '</span><span class="gl">' + esc(gloss(d)) + "</span>");
+        return chip(d.day, '<span class="pt">' + esc(d.pattern) + '</span><span class="gl">' + esc(gloss(d)) + "</span>", d.pattern + " " + (d.ko || "") + " " + (d.ru || ""));
       }).join("") + "</div>";
     }
   });
@@ -554,7 +563,7 @@ function viewSettings() {
       '<a class="link" target="_blank" rel="noopener" href="' + v.url + '">▶ ' + ui("ytVerb", v.from, v.to) + "</a>" +
       '<a class="link" target="_blank" rel="noopener" href="' + ytExpr(currentDay("expr")) + '">▶ ' + ui("ytExpr") + "</a></div>" +
     '<button class="danger" id="reset">' + ui("reset") + "</button>" +
-    '<p class="fine">' + ui("footer") + ' · v14</p><p class="fine"><a href="../../">' + ui("otherApps") + " →</a></p></div>";
+    '<p class="fine">' + ui("footer") + ' · v15</p><p class="fine"><a href="../../">' + ui("otherApps") + " →</a></p></div>";
   render(html, "settings");
   wireSettings();
 }
@@ -641,9 +650,9 @@ function lessonNav(id, n) {   // ◀ предыдущий урок · следу
     var b = m >= 1 && m <= 100 ? c.base(m) : null;
     if (!b) return "<span></span>";
     var name = id === "verb" ? b.verb.toLowerCase() : b.pattern;
-    return '<button class="lnav' + (prev ? "" : " r") + '" data-lesson="' + id + ":" + m + '">' + (prev ? "◀ " : "") + d + m + " · <i>" + esc(name) + "</i>" + (prev ? "" : " ▶") + "</button>";
+    return '<button class="lnav' + (prev ? "" : " r") + '" data-lesson="' + id + ":" + m + '">' + (prev ? "◀ " + ui("prevLesson") + " " : ui("nextLesson") + " ") + d + m + " · <i>" + esc(name) + "</i>" + (prev ? "" : " ▶") + "</button>";
   }
-  return '<div class="lnavrow">' + btn(n - 1, true) + btn(n + 1, false) + "</div>";
+  return '<div class="lnavrow">' + btn(n - 1, true) + '<span class="lnav cur">' + d + n + "</span>" + btn(n + 1, false) + "</div>";
 }
 function renderLesson() {
   var id = lessonState.id, n = lessonState.day, c = COURSES[id], b = c.base(n), f = c.full(n);
@@ -707,9 +716,11 @@ function renderLesson() {
         '<div class="expl" id="v' + i + '"></div></div>';
     }).join("") + '<div id="result"></div>';
   }
+  var quizLeft = step === "quiz" && f ? f.quiz.length - Object.keys(lessonState.answered).length : 0;
   html += "</div>" +
-    '<div class="cta"><div class="ctarow">' + (k > 0 ? '<button class="b back" data-prev="1" aria-label="' + ui("back") + '">←</button>' : "") +
-    '<button class="b ' + col + '" data-' + (last ? "finish" : "next") + '="1">' + (last ? ui("finish") + " ✓" : ui("nextStep")) + "</button></div></div>";
+    '<div class="cta">' + (quizLeft > 0 ? '<div class="quizhint" id="quizHint">' + ui("quizHint") + "</div>" : "") +
+    '<div class="ctarow">' + (k > 0 ? '<button class="b back" data-prev="1" aria-label="' + ui("back") + '">←</button>' : "") +
+    '<button class="b ' + col + '"' + (last ? ' id="finishBtn"' : "") + (quizLeft > 0 ? " disabled" : "") + ' data-' + (last ? "finish" : "next") + '="1">' + (last ? ui("finish") + " ✓" : ui("nextStep")) + "</button></div></div>";
   render(html, null);
   if (step === "quiz") { f.quiz.forEach(function (q, i) { drawQ(i); }); drawResult(); }
 }
@@ -745,12 +756,16 @@ function answerBuild(i) {
 function drawResult() {
   var f = lessonFull(), box = document.getElementById("result"); if (!box) return;
   var keys = Object.keys(lessonState.answered);
+  var fb = document.getElementById("finishBtn"), qh = document.getElementById("quizHint");
+  if (fb) fb.disabled = keys.length < f.quiz.length;
+  if (qh) qh.hidden = keys.length >= f.quiz.length;
   if (keys.length < f.quiz.length) { box.innerHTML = ""; return; }
   var ok = keys.filter(function (k) { return lessonState.answered[k]; }).length;
   box.innerHTML = '<div class="result b"><div class="score">' + ok + "/" + f.quiz.length + "</div><p>" + (ok === f.quiz.length ? ui("allRight") : ui("someWrong")) + "</p></div>";
 }
 function finishLesson() {
   var id = lessonState.id, n = lessonState.day, f = COURSES[id].full(n);
+  if (f && Object.keys(lessonState.answered).length < f.quiz.length) { toast(ui("quizHint")); return; }
   if (!S.done[id][n]) S.done[id][n] = todayISO();
   if (f) f.examples.slice(0, 3).forEach(function (e) { pushCard(id, n, e.en); });
   save();
@@ -806,7 +821,7 @@ function grade(ok) {
 }
 
 /* ---------- офлайн ---------- */
-var CACHE = "duo100-v14";
+var CACHE = "duo100-v15";
 function offlineUrls() {
   var list = ["./", "index.html", "app.js", "duo.css", "expr-data.js", "manifest.webmanifest", "fonts/bhs.css", "fonts/BlackHanSans-subset.woff2",
     "../data.js", "../fonts.css", "../icons/alt/duo-180.png", "../icons/alt/duo-192.png", "../icons/alt/duo-512.png"];
@@ -1070,6 +1085,13 @@ document.addEventListener("click", function (e) {
   if ((el = e.target.closest("[data-tab-go]"))) { save(); go(el.dataset.tabGo); return; }
   if (e.target.closest("[data-home]")) { go(S.tab === "map" ? "map" : "today"); return; }
   if ((el = e.target.closest("[data-tab]"))) { S.mapTab = el.dataset.tab; save(); viewMap(); return; }
+  if (e.target.closest("[data-map-jump]")) {
+    var inp = document.getElementById("mapSearch");
+    if (inp && inp.value) { inp.value = ""; filterMap(""); }
+    var curChip = document.querySelector(".chip.next") || document.querySelector(".chip");
+    if (curChip) { curChip.scrollIntoView({ block: "center", behavior: "smooth" }); curChip.classList.add("flash"); setTimeout(function () { curChip.classList.remove("flash"); }, 1600); }
+    return;
+  }
   if ((el = e.target.closest("[data-lesson]"))) { p = el.dataset.lesson.split(":"); startLesson(p[0], +p[1]); return; }
   if ((el = e.target.closest("[data-vtest]"))) {
     var sel = document.getElementById(el.dataset.vtest), lg = sel.getAttribute("data-lang");
@@ -1130,6 +1152,30 @@ document.addEventListener("click", function (e) {
   if (e.target.closest("[data-reveal-card]")) { reviewState.revealed = true; renderCard(); return; }
   if ((el = e.target.closest("[data-grade]"))) { grade(el.dataset.grade === "1"); return; }
   if ((el = e.target.closest("[data-say]"))) { speak(el.dataset.say, el); return; }
+});
+function filterMap(q) {
+  q = (q || "").trim().toLowerCase();
+  var any = false;
+  document.querySelectorAll(".chip[data-search]").forEach(function (ch) {
+    var show = !q || ch.dataset.search.indexOf(q) >= 0;
+    ch.hidden = !show; if (show) any = true;
+  });
+  document.querySelectorAll(".grp").forEach(function (g) {
+    g.hidden = !g.querySelector(".chip:not([hidden])");
+  });
+  document.querySelectorAll(".chap").forEach(function (h) {
+    var show = false, el = h.nextElementSibling;
+    while (el && !el.classList.contains("chap")) {
+      if (el.querySelector && el.querySelector(".chip:not([hidden])")) { show = true; break; }
+      el = el.nextElementSibling;
+    }
+    h.hidden = !show;
+  });
+  var none = document.getElementById("mapNone");
+  if (none) none.hidden = any;
+}
+document.addEventListener("input", function (e) {
+  if (e.target.id === "mapSearch") filterMap(e.target.value);
 });
 document.addEventListener("keydown", function (e) {
   if (player) {
